@@ -21,23 +21,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bayt-elhana-shop.gptpay001.chatgpt.site/assets/og-image.jpg">
 <title>بيت الهنا | المتجر</title>
-<link rel="stylesheet" href="style.css?v=fresh-20">
+<link rel="stylesheet" href="style.css?v=redesign-22">
 <script src="catalog.js?v=fresh-20" defer></script>
 <script src="product-images.js?v=white-catalog-19" defer></script>
 <script src="product-content.js" defer></script>
-<script src="shop.js?v=fresh-20" defer></script>
+<script src="shop.js?v=redesign-22" defer></script>
 <script src="budget.js" defer></script>
 </head>
-<body>
+<body data-view="home">
 <div class="offers-strip" id="offers-strip"><span>الدفع عند الاستلام</span><i aria-hidden="true">·</i><span>شحن لكل المحافظات</span><i aria-hidden="true">·</i><a href="#honey-offers">شوف عروض العسل ←</a></div>
-<header>
+<header id="top">
   <div class="wrap top">
     <div class="menu-wrap">
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars"><i></i><i></i><i></i></span><b>القائمة</b></button>
       <div class="drawer-bg" id="drawer-bg"></div>
       <nav id="main-nav" aria-label="التنقل الرئيسي">
         <div class="drawer-head"><span>القائمة</span><button type="button" id="drawer-close" aria-label="إغلاق القائمة">&#10005;</button></div>
-        <a href="#featured">الرئيسية</a>
+        <a href="#top">الرئيسية</a>
         <a href="#shop">كل المنتجات</a>
         <a href="#honey-offers">عروض العسل</a>
         <a href="#categories">الأقسام</a>
@@ -57,14 +57,19 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">من بيت الهنا… لبيتك</p>
-      <h1 id="hero-title">أهلًا بيكم في بيت الهنا</h1>
-        <p>اختيارات طبيعية ومتنوعة للفطار والسناك والمطبخ، بنختارها بعناية عشان تلاقي اللي يناسب بيتك وميزانيتك. اطلب أونلاين أو دور علينا في منافذ البيع والإيفنتات.</p>
+      <h1 id="hero-title">كل اللي بيتك محتاجه، <em>طبيعي</em> وعلى قد ميزانيتك</h1>
+        <p>عسل وزيوت ومكسرات وأكتر من ٩٤ منتج بنختارهم بعناية لبيتك. اطلب أونلاين والدفع عند الاستلام، أو زورنا في أقرب فرع ليك.</p>
       <div class="hero-actions">
         <a class="primary" href="#shop">ابدأ طلبك <span aria-hidden="true">←</span></a>
         <a class="secondary" href="#budget">كوّن باكيج على ميزانيتك</a>
       </div>
+      <ul class="hero-points">
+        <li>الدفع عند الاستلام</li>
+        <li>شحن لكل المحافظات</li>
+        <li>٩٤ منتج طبيعي</li>
+      </ul>
     </div>
-    <a class="hero-visual" data-product="breakfast" href="#product=breakfast" aria-label="شوف باكدج فطار الهنا"><img class="hero-image" src="assets/hero-circle.webp" alt="عسل البردقوش وعسل حبة البركة وزيت زيتون من بيت الهنا" width="1000" height="900" fetchpriority="high"></a>
+    <a class="hero-visual" data-product="breakfast" href="#product=breakfast" aria-label="شوف باكدج فطار الهنا"><img class="hero-image" src="assets/hero-circle.webp" alt="عسل البردقوش وعسل حبة البركة وزيت زيتون من بيت الهنا" width="1000" height="900" fetchpriority="high"><span class="hero-chip">باكدج فطار الهنا · شوفه ←</span></a>
   </section>
   <section class="trust" aria-label="مميزات بيت الهنا">
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C9 3 4 9 4 15c0 2 .6 3.6 1.5 4.8C7 13.5 11 10.5 16 9c-4 2.500-7 6-8.500 11.200C9 20.700 10.500 21 12 21c6 0 8-6.500 8-18z"/></svg><span>طبيعي ١٠٠٪</span></div>
@@ -75,6 +80,70 @@
     <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
     <div class="featured-grid" id="featured-products"></div>
   </section>
+  <section class="budget" id="budget" aria-labelledby="budget-title">
+    <div class="budget-badge" aria-hidden="true"><span>على قد<br>ميزانيتك</span></div>
+    <div class="budget-head">
+      <p class="eyebrow">كوّنها بنفسك</p>
+      <h2 id="budget-title">باكيجك على قد ميزانيتك</h2>
+      <p>حرّك المؤشر بالصباع وشوف التشكيلة بتتغيّر قدامك: ميزانية صغيرة تجيب سناكس، وكل ما تزوّد تدخل أصناف أكتر. شيل أو ضيف أي صنف بسعره، وبعدها ضيف التشكيلة كلها للسلة بضغطة واحدة.</p>
+    </div>
+    <div class="budget-workspace">
+      <div class="budget-settings">
+        <div class="budget-slider-box">
+          <div class="budget-slider-head">
+            <label for="budget-range" class="budget-label">ميزانيتك للمنتجات</label>
+            <output id="budget-out" for="budget-range">٥٠٠ ج.م.</output>
+          </div>
+          <input type="range" id="budget-range" min="100" max="2000" step="25" value="500" aria-describedby="budget-feedback">
+          <div class="range-marks" aria-hidden="true"><span>١٠٠ ج.م.</span><span>٢٠٠٠ ج.م.</span></div>
+          <label for="budget-amount" class="budget-label budget-exact">أو اكتب الرقم بالظبط</label>
+          <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>نوع الطلب <small>اختار نوعًا أو أكتر</small></legend>
+          <div id="budget-needs" class="budget-choices"></div>
+        </fieldset>
+        <label for="budget-size" class="budget-label">تفضيل حجم العبوة</label>
+        <select id="budget-size">
+          <option value="">أي حجم</option>
+          <option value="small">عبوات أصغر</option>
+          <option value="large">عبوات أكبر لو الميزانية تسمح</option>
+        </select>
+        <details class="budget-exclusions">
+          <summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
+          <fieldset>
+            <legend>الفئات اللي مش عايزها</legend>
+            <div id="budget-excluded-categories" class="budget-choices"></div>
+          </fieldset>
+          <div class="budget-exclude-product">
+            <label for="budget-exclude-product" class="budget-label">استبعد منتج بكل أحجامه</label>
+            <select id="budget-exclude-product"></select>
+          </div>
+          <ul id="budget-excluded-products"></ul>
+        </details>
+      </div>
+      <div class="budget-result">
+        <h3>تشكيلتك المقترحة</h3>
+        <div class="budget-meter" aria-hidden="true"><div id="budget-meter-fill"></div></div>
+        <p id="budget-feedback" role="status"></p>
+        <ul id="budget-lines"></ul>
+        <div id="budget-add-choice" hidden>
+          <label for="budget-add-choice-select" class="budget-label">اختار عبوة تناسب المتبقي</label>
+          <select id="budget-add-choice-select"></select>
+          <button class="secondary" id="budget-add-item" type="button" disabled>أضف للتشكيلة</button>
+        </div>
+        <dl id="budget-totals" hidden>
+          <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
+          <div><dt>إجمالي التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
+          <div><dt id="budget-remaining-label">المتبقي من ميزانيتك</dt><dd id="budget-remaining"></dd></div>
+        </dl>
+        <div class="budget-actions">
+          <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة للسلة</button>
+          <button class="secondary" id="budget-reset" type="button" hidden>ارجع للاقتراح الأصلي</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="honey-offers" aria-labelledby="honey-offers-title">
     <div class="section-head"><h2 id="honey-offers-title">عروض العسل</h2></div>
     <div class="offer-grid" id="offer-grid"></div>
@@ -83,12 +152,8 @@
     <div class="section-head"><h2 id="category-title">تسوّق حسب القسم</h2></div>
     <div class="category-grid" id="category-grid"></div>
   </section>
-  <section class="budget" id="budget" aria-labelledby="budget-title">
-    <div class="budget-teaser"><p class="eyebrow">اختيارات على قد احتياجك</p><h2 id="budget-title">طلبية تناسب ميزانيتك</h2><p>فطار، مطبخ أو سناكس؟ اكتب ميزانيتك وسيب التشكيلة علينا.</p></div>
-    <button class="primary" type="button" id="open-budget">كوّن باكيجك الآن ←</button>
-  </section>
   <section id="shop" aria-labelledby="shop-title">
-    <div class="section-head catalog-head"><h2 id="shop-title">كل المنتجات</h2></div>
+    <div class="section-head catalog-head"><h2 id="shop-title">كل المنتجات</h2><a class="secondary shop-back" href="#top">الرئيسية →</a></div>
     <div class="catalog-toolbar">
       <p id="catalog-count" role="status"></p>
       <label for="catalog-sort">الترتيب <select id="catalog-sort"><option value="">حسب الكتالوج</option><option value="price-low">الأقل سعرًا</option><option value="price-high">الأعلى سعرًا</option></select></label>
@@ -122,71 +187,19 @@
     <a class="steps-cta" href="https://wa.me/201556099092" target="_blank" rel="noopener">ابدأ الطلب على واتساب</a>
   </section>
   <section class="locations" id="locations" aria-labelledby="locations-title">
-    <details class="loc-box" id="loc-box">
-    <summary class="loc-btn"><svg class="loc-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg><span>أماكننا</span><span class="loc-chev" aria-hidden="true"></span></summary>
     <div class="section-head"><h2 id="locations-title">فروعنا ومواعيد العمل</h2></div>
     <p class="locations-intro">موجودين معاك في أكتر من فرع، وتقدر تطلب أونلاين لأي مكان في مصر.</p>
     <div class="branch-grid">
-      <article class="branch"><p class="branch-area">بازار درة · فاميلي مول</p><h3>فرع 6 أكتوبر</h3><p class="branch-addr">6 أكتوبر - فاميلي مول أمام جهاز مدينة 6 أكتوبر - بازار درة - الدور الأول</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.google.com/?q=29.976561,30.954201" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
-      <article class="branch"><p class="branch-area">المهندسين</p><h3>جود بازار</h3><p class="branch-addr">٧ شارع فريد شوقي، متفرع من شارع جول جمال، خطوة واحدة من فاكسيرا (المصل واللقاح) بشارع البطل أحمد عبد العزيز بالمهندسين</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.app.goo.gl/HEF29zf48esUnwB49" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
-      <article class="branch"><p class="branch-area">التجمع الأول</p><h3>دو بازار</h3><p class="branch-addr">فيلا ٢١٣ البنفسج ٦، البوابة الجانبية (مش بوابة الفيلا الرئيسية)</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.google.com/?q=30.055576,31.465332" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
-      <article class="branch"><p class="branch-area">التجمع الخامس</p><h3>بازار البخاري</h3><p class="branch-addr">بلو مول التجمع الخامس، بجوار معاهد البخاري، البوابة الرئيسية</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.app.goo.gl/knQAiE7dMqUKvfQr9" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
-      <article class="branch"><p class="branch-area">المعادي</p><h3>روعة بازار</h3><p class="branch-addr">٨١٥٢ ش د. أشرف البدري، أمام نهاية سور الجيش، المعراج السفلي</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://www.google.com/maps/search/?api=1&query=29.973222,31.307917" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
+      <article class="branch"><p class="branch-area">بازار درة · فاميلي مول</p><h3>فرع 6 أكتوبر</h3><iframe class="branch-map" src="https://maps.google.com/maps?q=29.976561,30.954201&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة فرع 6 أكتوبر - فاميلي مول"></iframe><p class="branch-addr">6 أكتوبر - فاميلي مول أمام جهاز مدينة 6 أكتوبر - بازار درة - الدور الأول</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.google.com/?q=29.976561,30.954201" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
+      <article class="branch"><p class="branch-area">المهندسين</p><h3>جود بازار</h3><iframe class="branch-map" src="https://maps.google.com/maps?q=Joud+Bazaar,+7+Farid+Shawki,+Agouza,+Giza&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة جود بازار المهندسين"></iframe><p class="branch-addr">٧ شارع فريد شوقي، متفرع من شارع جول جمال، خطوة واحدة من فاكسيرا (المصل واللقاح) بشارع البطل أحمد عبد العزيز بالمهندسين</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.app.goo.gl/HEF29zf48esUnwB49" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
+      <article class="branch"><p class="branch-area">التجمع الأول</p><h3>دو بازار</h3><iframe class="branch-map" src="https://maps.google.com/maps?q=30.055576,31.465332&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة دو بازار التجمع الأول"></iframe><p class="branch-addr">فيلا ٢١٣ البنفسج ٦، البوابة الجانبية (مش بوابة الفيلا الرئيسية)</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.google.com/?q=30.055576,31.465332" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
+      <article class="branch"><p class="branch-area">التجمع الخامس</p><h3>بازار البخاري</h3><iframe class="branch-map" src="https://maps.google.com/maps?q=Blue+Mall,+New+Cairo&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة بازار البخاري التجمع الخامس - بلو مول"></iframe><p class="branch-addr">بلو مول التجمع الخامس، بجوار معاهد البخاري، البوابة الرئيسية</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://maps.app.goo.gl/knQAiE7dMqUKvfQr9" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
+      <article class="branch"><p class="branch-area">المعادي</p><h3>روعة بازار</h3><iframe class="branch-map" src="https://maps.google.com/maps?q=29.973222,31.307917&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة روعة بازار المعادي"></iframe><p class="branch-addr">٨١٥٢ ش د. أشرف البدري، أمام نهاية سور الجيش، المعراج السفلي</p><p class="branch-hours" data-hours="">مواعيد العمل: <span>هتتضاف قريبًا</span></p><a class="secondary" href="https://www.google.com/maps/search/?api=1&query=29.973222,31.307917" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></article>
     </div>
     <div class="online-order"><div><strong>اطلب أونلاين لأي مكان في مصر</strong><p>واتساب <bdi>01556099092</bdi></p></div><div class="online-actions"><a class="primary" href="https://wa.me/201556099092" target="_blank" rel="noopener">اطلب على واتساب</a><a class="secondary" href="https://wa.me/c/201556099092" target="_blank" rel="noopener">كتالوج واتساب بكل المنتجات</a></div></div>
-      </details>
   </section>
 </main>
 <footer><div class="wrap footer"><a class="brand" href="#">بيت الهنا</a><p>اختيارات تطمئن لها.. وطعم يحبه أهل البيت</p><a href="#locations">فروعنا</a><a href="#help">خدمة العملاء</a><div class="pay-badges footer-pay" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div></div></footer>
-<dialog id="budget-dialog" aria-labelledby="budget-dialog-title"><div class="dialog-head"><p>كوّن طلبك</p><button type="button" data-close="budget-dialog" aria-label="إغلاق تكوين الطلب">×</button></div><div class="budget-workspace">    <div class="budget-settings">
-      <p class="eyebrow">اختيارات على قد احتياجك</p>
-      <h2 id="budget-dialog-title">كوّن طلبك على ميزانيتك</h2>
-      <p>اكتب ميزانيتك، اختار نوع الطلب، وهنقترح تشكيلة تقدر تعدّلها قبل ما تضيفها للسلة.</p>
-      <label for="budget-amount" class="budget-label">ميزانية المنتجات بالجنيه</label>
-      <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٥٠٠" maxlength="18" autocomplete="off" aria-describedby="budget-feedback">
-      <fieldset>
-        <legend>نوع الطلب <small>اختار نوعًا أو أكثر</small></legend>
-        <div id="budget-needs" class="budget-choices"></div>
-      </fieldset>
-      <label for="budget-size" class="budget-label">تفضيل حجم العبوة</label>
-      <select id="budget-size">
-        <option value="">أي حجم</option>
-        <option value="small">عبوات أصغر</option>
-        <option value="large">عبوات أكبر لو الميزانية تسمح</option>
-      </select>
-      <details class="budget-exclusions">
-        <summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
-        <fieldset>
-          <legend>الفئات اللي مش عايزها</legend>
-          <div id="budget-excluded-categories" class="budget-choices"></div>
-        </fieldset>
-        <div class="budget-exclude-product">
-          <label for="budget-exclude-product" class="budget-label">استبعد منتج بكل أحجامه</label>
-          <select id="budget-exclude-product"></select>
-        </div>
-        <ul id="budget-excluded-products"></ul>
-      </details>
-    </div>
-    <div class="budget-result">
-      <h3>تشكيلتك المقترحة</h3>
-      <p id="budget-feedback" role="status"></p>
-      <ul id="budget-lines"></ul>
-      <div id="budget-add-choice" hidden>
-        <label for="budget-add-choice-select" class="budget-label">اختار عبوة تناسب المتبقي</label>
-        <select id="budget-add-choice-select"></select>
-        <button class="secondary" id="budget-add-item" type="button" disabled>أضف للتشكيلة</button>
-      </div>
-      <dl id="budget-totals" hidden>
-        <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
-        <div><dt>إجمالي التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
-        <div><dt id="budget-remaining-label">المتبقي من ميزانيتك</dt><dd id="budget-remaining"></dd></div>
-      </dl>
-      <div class="budget-actions">
-        <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة للسلة</button>
-        <button class="secondary" id="budget-reset" type="button" hidden>ارجع للاقتراح الأصلي</button>
-      </div>
-    </div>
-</div></dialog>
 <dialog id="product-dialog" aria-labelledby="product-title">
   <div class="dialog-head"><p>بيت الهنا</p><button type="button" data-close="product-dialog" aria-label="إغلاق تفاصيل المنتج">×</button></div>
   <div id="product-details"></div>
@@ -216,7 +229,7 @@
   </div>
 </dialog>
 <nav class="bottom-nav" aria-label="تنقل سريع">
-  <a href="#featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
   <a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/></svg><span>المنتجات</span></a>
   <a href="#honey-offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.500" cy="7.500" r="1.300"/></svg><span>العروض</span></a>
   <button type="button" id="bn-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 10h9.800l2-7.500H6.600M9.500 19.500a1.200 1.200 0 1 0 .01 0M16.500 19.500a1.200 1.200 0 1 0 .01 0"/></svg><span>السلة</span><b id="bn-count">٠</b></button>
