@@ -135,7 +135,7 @@ function renderCatalog() {
     return `
     <article class="product-card${product.components ? " catalog-offer" : ""}">
       <a class="product-photo" data-product="${product.id}" href="${href}" aria-label="تفاصيل ${product.name}">${photo(image)}${badgeFor(product) ? `<span class="card-badge">${badgeFor(product)}</span>` : ""}</a>
-      <div class="product-copy"><h3>${product.name}</h3>${product.content ? `<p class="card-description">${product.content.intro}</p>` : ""}<p>${options.map(([label]) => label).join(" / ")}</p>
+      <div class="product-copy"><h3>${product.name}</h3><p>${options.map(([label]) => label).join(" / ")}</p>
       <div class="product-action"><strong>${priceLabel}</strong><a class="secondary" data-product="${product.id}" href="${href}">${options.length > 1 ? "اختار العبوة" : "اطلب المنتج"}</a>${options.length === 1 ? `<button type="button" class="card-add" data-add-card="${skuFor(product, options[0])}" aria-label="أضف ${product.name} للسلة">+ أضف للسلة</button>` : ""}</div></div>
     </article>`;
   }).join("");
@@ -146,7 +146,25 @@ function renderCatalog() {
   get("no-results").hidden = !!visible.length;
 }
 
+function setView(view) {
+  document.body.dataset.view = view;
+}
+const homeAnchors = new Set(["#", "#top", "#featured", "#honey-offers", "#categories", "#budget", "#shipping", "#help", "#steps", "#locations"]);
+document.addEventListener("click", event => {
+  const a = event.target.closest('a[href^="#"]');
+  if (!a || a.hasAttribute("data-product")) return;
+  const hash = a.getAttribute("href");
+  if (hash === "#shop") {
+    event.preventDefault();
+    setView("shop");
+    get("shop").scrollIntoView({behavior: "smooth"});
+  } else if (homeAnchors.has(hash)) {
+    setView("home");
+  }
+});
+
 function selectCategory(id, scroll) {
+  if (scroll) setView("shop");
   activeCategory = id;
   get("catalog-category").value = id;
   if (scroll) {
@@ -429,7 +447,10 @@ function openCart() {
 get("open-cart").addEventListener("click", openCart);
 get("shipping-cart").addEventListener("click", openCart);
 get("shipping-zone").addEventListener("change", renderCart);
-get("search").addEventListener("input", renderCatalog);
+get("search").addEventListener("input", () => {
+  if (get("search").value.trim()) setView("shop");
+  renderCatalog();
+});
 get("catalog-sort").addEventListener("change", renderCatalog);
 get("price-min").addEventListener("input", renderCatalog);
 get("price-max").addEventListener("input", renderCatalog);
@@ -446,16 +467,7 @@ renderHoneyOffers();
 renderCatalog();
 renderCart();
 syncProductFromUrl();
-
-function openBudget() {
-  get("budget-dialog").showModal();
-  get("budget-amount").focus();
-}
-get("open-budget").addEventListener("click", openBudget);
-document.querySelectorAll('a[href="#budget"]').forEach(link => link.addEventListener("click", event => {
-  event.preventDefault();
-  openBudget();
-}));
+if (location.hash === "#shop") setView("shop");
 
 get("copy-order").addEventListener("click", async () => {
   const summary = get("order-summary");
