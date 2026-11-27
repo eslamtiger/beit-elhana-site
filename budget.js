@@ -27,6 +27,9 @@ const budgetAddItem = get("budget-add-item");
 const budgetAddCart = get("budget-add-cart");
 const budgetReset = get("budget-reset");
 const excludeProduct = get("budget-exclude-product");
+const budgetRange = get("budget-range");
+const budgetOut = get("budget-out");
+const setBudgetAmount = value => { budgetInput.value = number.format(value); budgetOut.textContent = money(value); };
 const excludedProducts = new Set();
 const budgetPrice = ({option}) => Math.round(option[1] * 100);
 const totalBudgetPrice = items => items.reduce((sum, item) => sum + budgetPrice(item), 0);
@@ -91,7 +94,7 @@ function chooseBudgetItems(candidates, needs, limit, sizePreference) {
 
   const usedProducts = new Set(items.map(item => item.product.id));
   const usedCategories = new Set(items.map(item => item.product.category));
-  while (items.length < 4) {
+  while (items.length < 8) {
     const next = baselines
       .filter(item => !usedProducts.has(item.product.id) && budgetPrice(item) <= remaining)
       .sort((a, b) => Number(usedCategories.has(a.product.category)) - Number(usedCategories.has(b.product.category)) ||
@@ -116,6 +119,31 @@ function chooseBudgetItems(candidates, needs, limit, sizePreference) {
   });
 }
 
+function fillBudget(items) {
+  const filled = [...items];
+  let guard = 80;
+  while (guard-- > 0) {
+    const remaining = budgetCeiling() - totalBudgetPrice(filled);
+    if (remaining <= 0) break;
+    let best = null;
+    filled.forEach((item, index) => {
+      const next = item.product.options[item.product.options.indexOf(item.option) + 1];
+      if (!next) return;
+      const delta = budgetPrice({option: next}) - budgetPrice(item);
+      if (delta > 0 && delta <= remaining && (!best || delta < best.delta)) best = {index, next, delta};
+    });
+    if (best) {
+      filled[best.index] = {product: filled[best.index].product, option: best.next};
+      continue;
+    }
+    const dup = filled.filter(item => budgetPrice(item) <= remaining)
+      .sort((a, b) => budgetPrice(a) - budgetPrice(b))[0];
+    if (!dup) break;
+    filled.push(dup);
+  }
+  return filled;
+}
+
 function renderExcludedProducts() {
   get("budget-excluded-products").innerHTML = [...excludedProducts].map(id => {
     const {name} = catalog.get(id);
@@ -129,13 +157,20 @@ function renderExcludedProducts() {
 function renderBudget() {
   const proposedTotal = totalBudgetPrice(budgetItems);
   const remaining = budgetCeiling() - proposedTotal;
-  budgetLines.innerHTML = budgetItems.map(item => {
+  const unitCount = new Map();
+  for (const item of budgetItems) unitCount.set(choiceKey(item), (unitCount.get(choiceKey(item)) ?? 0) + 1);
+  const uniqueItems = budgetItems.filter((item, index) =>
+    budgetItems.findIndex(candidate => choiceKey(candidate) === choiceKey(item)) === index);
+  budgetLines.innerHTML = uniqueItems.map(item => {
     const {product, option} = item;
     const key = choiceKey(item);
+    const units = unitCount.get(key);
     const eligibleSizes = product.options.filter(candidate => candidate === option ||
       Math.round(candidate[1] * 100) <= remaining + budgetPrice(item));
+    const image = option[4] ?? product.image ?? (product.options.find(candidate => candidate[4]) || [])[4] ?? "";
     return `<li class="budget-item">
-      <div><strong>${product.name}</strong><small>${option[0]} · ${money(option[1])}</small>
+      ${photo(image, "budget-thumb")}
+      <div><strong>${product.name}${units > 1 ? ` <span class="budget-qty">×${number.format(units)}</span>` : ""}</strong><small>${option[0]} · ${money(option[1] * units)}</small>
         ${eligibleSizes.length > 1 ? `<select data-budget-size="${key}" aria-label="غيّر حجم ${product.name}">
           ${eligibleSizes.map(candidate => `<option value="${skuFor(product, candidate)}"${candidate === option ? " selected" : ""}>${candidate[0]} · ${money(candidate[1])}</option>`).join("")}
         </select>` : ""}</div>
@@ -152,6 +187,9 @@ function renderBudget() {
   }
   budgetAddItem.disabled = true;
   get("budget-totals").hidden = budgetLimit === null;
+  const meterFill = get("budget-meter-fill");
+  meterFill.style.width = budgetLimit === null ? "0" : Math.min(100, Math.round(proposedTotal / budgetCeiling() * 100)) + "%";
+  meterFill.classList.toggle("over", budgetLimit !== null && proposedTotal > budgetLimit);
   get("budget-requested").textContent = money(budgetLimit / 100);
   get("budget-total").textContent = money(proposedTotal / 100);
   get("budget-remaining").textContent = proposedTotal > budgetLimit
@@ -193,9 +231,10 @@ function refreshBudget() {
   const selected = checkedValues("budget-needs");
   const needs = budgetNeeds.filter(need => selected.includes(need.id));
   const excludedCategories = new Set(checkedValues("budget-excluded-categories"));
+  const hasPhoto = product => Boolean(product.image) || product.options.some(option => option[4]);
   budgetChoices = budgetLimit === null || !needs.length ? [] : [...variants.values()]
-    .filter(({product}) => needs.some(need => forNeed(product, need)) && budgetEligible(product, excludedCategories));
-  budgetItems = budgetLimit === null || !needs.length ? [] : chooseBudgetItems(budgetChoices, needs, budgetCeiling(), budgetSize.value);
+    .filter(({product}) => hasPhoto(product) && needs.some(need => forNeed(product, need)) && budgetEligible(product, excludedCategories));
+  budgetItems = budgetLimit === null || !needs.length ? [] : fillBudget(chooseBudgetItems(budgetChoices, needs, budgetCeiling(), budgetSize.value));
   budgetEdited = false;
   checkBudgetCoverage();
   renderExcludedProducts();
@@ -221,7 +260,19 @@ renderBudgetCheckboxes("budget-excluded-categories", categories);
 excludeProduct.add(new Option("اختار منتج للاستبعاد", ""));
 for (const product of products) excludeProduct.add(new Option(product.name, product.id));
 
-budgetInput.addEventListener("input", refreshBudget);
+budgetInput.addEventListener("input", () => {
+  const parsed = parseBudget(budgetInput.value);
+  if (parsed !== null) {
+    const value = Math.round(parsed / 100);
+    if (value >= Number(budgetRange.min) && value <= Number(budgetRange.max)) budgetRange.value = value;
+    budgetOut.textContent = money(value);
+  }
+  refreshBudget();
+});
+budgetRange.addEventListener("input", () => {
+  setBudgetAmount(Number(budgetRange.value));
+  refreshBudget();
+});
 budgetSize.addEventListener("change", refreshBudget);
 budgetReset.addEventListener("click", () => {
   refreshBudget();
@@ -263,7 +314,6 @@ budgetAddItem.addEventListener("click", () => {
 budgetAddCart.addEventListener("click", () => {
   if (!budgetItems.length || totalBudgetPrice(budgetItems) > budgetCeiling()) return;
   if (addCartSelection(budgetItems.map(choiceKey))) {
-    get("budget-dialog").close();
     openCart();
   } else {
     budgetFeedback.hidden = false;
@@ -271,4 +321,6 @@ budgetAddCart.addEventListener("click", () => {
   }
 });
 
+get("budget-needs").querySelector('input[value="variety"]').checked = true;
+setBudgetAmount(Number(budgetRange.value));
 refreshBudget();
