@@ -2,6 +2,7 @@
 
 :root{color-scheme:light;--ink:#252d20;--green:#34462c;--olive:#526448;--cream:#fff;--line:#dedfd2;--muted:#5e6457;--wash:#fff;font-family:"Tajawal",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--cream);color:var(--ink);line-height:1.65}
 button,input,select{font:inherit}
 button{cursor:pointer}
@@ -835,7 +836,7 @@ body[data-view="shop"] main>section#shop{display:block;margin-top:10px}
 /* --- hero: stronger --- */
 .hero{background:linear-gradient(135deg,var(--cream) 0%,#fdf0cd 100%);border-radius:32px;overflow:visible}
 .hero h1{font-size:clamp(2.6rem,4.8vw,4.25rem);max-width:13ch}
-.hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 55%,var(--gold) 55%,var(--gold) 78%,transparent 78%)}
+.hero h1 em{font-style:normal;color:var(--green);padding-bottom:0.13em;background:linear-gradient(transparent 34%,var(--gold) 34%,var(--gold) 100%) right 0/calc(100% - 0.04em) 100% no-repeat}
 .hero-actions .primary{font-size:1.05rem;padding:13px 26px}
 .hero-actions .secondary{font-weight:800}
 .hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:20px 0 0}
@@ -902,7 +903,7 @@ body[data-view="shop"] main>section#shop{display:block;margin-top:10px}
 .budget-thumb.photo-pending{display:grid;place-items:center;font-size:.6rem;color:var(--muted);text-align:center}
 #budget-feedback{margin-top:8px;font-weight:700}
 #budget-add-choice{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-#budget-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;background:var(--cream);border-radius:16px;padding:12px 14px}
+#budget-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;background:var(--cream);border-radius:16px;padding:12px 14px}
 #budget-totals dt{font-size:.78rem;color:var(--muted);font-weight:700}
 #budget-totals dd{margin:2px 0 0;font-weight:900;color:var(--dark);font-size:1.08rem}
 .budget-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
@@ -927,5 +928,5 @@ body[data-view="shop"] main>section#shop{display:block;margin-top:10px}
 
 /* hero headline: fixed 3-line balance, highlight travels with طبيعي */
 .hero h1{max-width:none}
-.hero h1 .hl{display:block;white-space:nowrap}
+.hero h1 .hl{display:block;white-space:nowrap;padding-bottom:0.14em}
 @media(max-width:590px){.hero h1{font-size:2.35rem}}
