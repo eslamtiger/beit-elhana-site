@@ -1,22 +1,36 @@
 const budgetNeeds = [
-  {id: "breakfast", label: "فطار", categories: ["honey", "spread"], products: [
+  {id: "breakfast", label: "فطور", categories: ["honey", "spread"], products: [
     "breakfast", "clover", "citrus", "peanut", "sku-22", "sku-23", "sku-50",
     "sku-56", "sku-57", "sku-62", "sku-65", "sku-66", "dates", "sku-77"
   ]},
-  {id: "kitchen", label: "مطبخ وطبخ", categories: ["pantry", "flour", "spices", "sweeteners"], products: [
+  {id: "kitchen", label: "مطبخ وطهي", categories: ["pantry", "flour", "spices", "sweeteners"], products: [
     "sku-23", "sku-74", "sku-50", "sku-52", "sku-54", "sku-56", "sku-57"
   ]},
-  {id: "snacks", label: "سناكس", categories: ["nuts"], products: [
+  {id: "snacks", label: "وجبات خفيفة", categories: ["nuts"], products: [
     "dates", "sku-65", "sku-66", "peanut", "sku-22", "sku-77"
   ]},
-  {id: "lunchbox", label: "لانش بوكس", categories: ["spread", "nuts", "flour"], products: [
+  {id: "lunchbox", label: "علبة الغداء", categories: ["spread", "nuts", "flour"], products: [
     "dates", "sku-65", "sku-66", "peanut", "sku-22", "sku-21", "sku-77"
   ]},
-  {id: "hosting", label: "ضيافة وعزومات", categories: ["honey", "nuts", "spread"], products: [
+  {id: "hosting", label: "ضيافة ومناسبات", categories: ["honey", "nuts", "spread"], products: [
     "breakfast", "clover", "citrus", "dates", "sku-65", "sku-66", "peanut", "sku-23"
   ]},
   {id: "variety", label: "تشكيلة متنوعة", categories: [], products: products.map(product => product.id)},
 ];
+
+// Map the budget value to the order-type groups it can cover: whole groups
+// join and drop with the slider, never single items.
+function autoNeeds(value) {
+  if (value < 300) return ["snacks"];
+  if (value < 600) return ["breakfast"];
+  if (value < 1000) return ["breakfast", "kitchen"];
+  if (value < 1500) return ["breakfast", "kitchen", "snacks"];
+  return ["breakfast", "kitchen", "snacks", "lunchbox", "hosting"];
+}
+function applyAutoNeeds(value) {
+  const active = new Set(autoNeeds(value));
+  for (const input of get("budget-needs").querySelectorAll("input")) input.checked = active.has(input.value);
+}
 
 const budgetInput = get("budget-amount");
 const budgetSize = get("budget-size");
@@ -171,17 +185,17 @@ function renderBudget() {
     return `<li class="budget-item">
       ${photo(image, "budget-thumb")}
       <div><strong>${product.name}${units > 1 ? ` <span class="budget-qty">×${number.format(units)}</span>` : ""}</strong><small>${option[0]} · ${money(option[1] * units)}</small>
-        ${eligibleSizes.length > 1 ? `<select data-budget-size="${key}" aria-label="غيّر حجم ${product.name}">
+        ${eligibleSizes.length > 1 ? `<select data-budget-size="${key}" aria-label="تغيير حجم ${product.name}">
           ${eligibleSizes.map(candidate => `<option value="${skuFor(product, candidate)}"${candidate === option ? " selected" : ""}>${candidate[0]} · ${money(candidate[1])}</option>`).join("")}
         </select>` : ""}</div>
-      <button class="secondary" type="button" data-budget-remove="${key}" aria-label="شيل ${product.name} من التشكيلة">شيل</button>
+      <button class="secondary" type="button" data-budget-remove="${key}" aria-label="إلغاء ${product.name} من التشكيلة">إلغاء</button>
     </li>`;
   }).join("");
 
   const used = new Set(budgetItems.map(item => item.product.id));
   const addable = budgetChoices.filter(item => !used.has(item.product.id) && budgetPrice(item) <= remaining);
   get("budget-add-choice").hidden = !addable.length;
-  budgetAddChoice.replaceChildren(new Option("اختار منتج", ""));
+  budgetAddChoice.replaceChildren(new Option("اختر منتجًا", ""));
   for (const item of addable) {
     budgetAddChoice.add(new Option(`${item.product.name} · ${item.option[0]} · ${money(item.option[1])}`, choiceKey(item)));
   }
@@ -201,20 +215,20 @@ function renderBudget() {
 
   if (budgetLimit === null) {
     budgetFeedback.textContent = budgetInput.value.trim()
-      ? "اكتب ميزانية أكبر من صفر بالجنيه." : "اكتب الميزانية عشان تظهر التشكيلة هنا.";
+      ? "اكتب ميزانية أكبر من صفر بالجنيه." : "اكتب الميزانية لتظهر التشكيلة هنا.";
   } else if (!checkedValues("budget-needs").length) {
-    budgetFeedback.textContent = "اختار نوع الطلب عشان نكوّن لك التشكيلة المناسبة.";
+    budgetFeedback.textContent = "اختر نوع الطلب لتظهر لك التشكيلة المناسبة.";
   } else if (!budgetItems.length && !addable.length) {
     const minimum = Math.min(...budgetChoices.map(budgetPrice));
     budgetFeedback.textContent = Number.isFinite(minimum)
-      ? `أقل عبوة بتناسب اختياراتك سعرها ${money(minimum / 100)}`
-      : "مفيش منتجات مطابقة. جرّب تغيّر الاحتياجات أو الاستبعادات.";
+      ? `أقل عبوة تناسب اختياراتك سعرها ${money(minimum / 100)}`
+      : "لا توجد منتجات مطابقة. جرّب تغيير الاحتياجات أو الاستبعادات.";
   } else if (budgetUncovered.length) {
-    budgetFeedback.textContent = `الاحتياجات اللي لسه من غير اقتراح هي ${budgetUncovered.map(need => need.label).join("، ")}.`;
+    budgetFeedback.textContent = `الاحتياجات التي ما زالت دون اقتراح: ${budgetUncovered.map(need => need.label).join("، ")}.`;
   } else {
     budgetFeedback.textContent = proposedTotal > budgetLimit
-      ? `اقتراح قريب من ميزانيتك: زوّدناها بحوالي ${money((proposedTotal - budgetLimit) / 100)}. تقدر تعدّل التشكيلة أو تشيل أي منتج.`
-      : (budgetItems.length ? "" : "اختار عبوات تانية تناسب الميزانية.");
+      ? `اقتراح قريب من ميزانيتك: زدناها بنحو ${money((proposedTotal - budgetLimit) / 100)}. يمكنك تعديل التشكيلة أو إلغاء أي منتج.`
+      : (budgetItems.length ? "" : "اختر عبوات أخرى تناسب الميزانية.");
   }
   budgetFeedback.hidden = !budgetFeedback.textContent;
 }
@@ -257,7 +271,7 @@ function renderBudgetCheckboxes(id, choices) {
 
 renderBudgetCheckboxes("budget-needs", budgetNeeds.map(({id, label}) => [id, label]));
 renderBudgetCheckboxes("budget-excluded-categories", categories);
-excludeProduct.add(new Option("اختار منتج للاستبعاد", ""));
+excludeProduct.add(new Option("اختر منتجًا للاستبعاد", ""));
 for (const product of products) excludeProduct.add(new Option(product.name, product.id));
 
 budgetInput.addEventListener("input", () => {
@@ -266,11 +280,14 @@ budgetInput.addEventListener("input", () => {
     const value = Math.round(parsed / 100);
     if (value >= Number(budgetRange.min) && value <= Number(budgetRange.max)) budgetRange.value = value;
     budgetOut.textContent = money(value);
+    applyAutoNeeds(value);
   }
   refreshBudget();
 });
 budgetRange.addEventListener("input", () => {
-  setBudgetAmount(Number(budgetRange.value));
+  const value = Number(budgetRange.value);
+  setBudgetAmount(value);
+  applyAutoNeeds(value);
   refreshBudget();
 });
 budgetSize.addEventListener("change", refreshBudget);
@@ -317,10 +334,9 @@ budgetAddCart.addEventListener("click", () => {
     openCart();
   } else {
     budgetFeedback.hidden = false;
-    budgetFeedback.textContent = "في عبوة وصلت للحد الأقصى في السلة. عدّل الكمية قبل إضافة التشكيلة.";
+    budgetFeedback.textContent = "إحدى العبوات بلغت الحد الأقصى في السلة. عدّل الكمية قبل إضافة التشكيلة.";
   }
 });
 
-get("budget-needs").querySelector('input[value="variety"]').checked = true;
 setBudgetAmount(Number(budgetRange.value));
 refreshBudget();
