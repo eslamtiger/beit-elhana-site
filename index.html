@@ -29,6 +29,7 @@
 <script src="budget.js" defer></script>
 </head>
 <body data-view="home">
+<div class="top-bar"><div class="wrap top-bar-in"><button type="button" id="open-login" class="login-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button></div></div>
 <header id="top">
   <div class="wrap top">
     <a class="brand" href="#" aria-label="بيت الهنا، الرئيسية"><img class="brand-logo" src="assets/brand.webp" alt="" width="53" height="53"><span>بيت الهنا<small>BAYT EL HANA</small></span></a>
@@ -188,6 +189,18 @@
   </section>
 </main>
 <footer><div class="wrap footer"><a class="brand" href="#">بيت الهنا</a><p>اختيارات تطمئن إليها، وطعم يحبه أهل البيت</p><a href="#locations">فروعنا</a><a href="#help">خدمة العملاء</a><div class="pay-badges footer-pay" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div></div></footer>
+<dialog id="login-dialog" aria-labelledby="login-title">
+  <div class="dialog-head"><h2 id="login-title">تسجيل الدخول</h2><button type="button" data-close="login-dialog" aria-label="إغلاق تسجيل الدخول">×</button></div>
+  <form id="login-form" novalidate>
+    <label for="login-phone">رقم الهاتف</label>
+    <input id="login-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+    <label for="login-pass">كلمة المرور</label>
+    <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr">
+    <button class="primary" type="submit">دخول</button>
+    <p id="login-note" role="status" hidden>سيتوفر تسجيل الدخول قريبًا. يمكنك الطلب الآن دون حساب، والدفع عند الاستلام.</p>
+    <div class="login-links"><button type="button" class="login-alt" data-login-soon>إنشاء حساب جديد</button><button type="button" class="login-alt" data-login-soon>نسيت كلمة المرور؟</button></div>
+  </form>
+</dialog>
 <dialog id="product-dialog" aria-labelledby="product-title">
   <div class="dialog-head"><p>بيت الهنا</p><button type="button" data-close="product-dialog" aria-label="إغلاق تفاصيل المنتج">×</button></div>
   <div id="product-details"></div>
@@ -235,6 +248,13 @@
  });
  var s=document.getElementById('search'),t;
  if(s)s.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var sh=document.getElementById('shop');if(s.value.trim()&&sh){var r=sh.getBoundingClientRect();if(r.top>window.innerHeight*0.6||r.bottom<0)sh.scrollIntoView({behavior:'smooth'})}},350)});
+ var ld=document.getElementById('login-dialog'),ol=document.getElementById('open-login'),lf=document.getElementById('login-form'),ln=document.getElementById('login-note');
+ if(ld&&ol){
+   ol.addEventListener('click',function(){ld.showModal()});
+   ld.addEventListener('click',function(e){if(e.target===ld)ld.close()});
+   lf.addEventListener('submit',function(e){e.preventDefault();ln.hidden=false});
+   ld.querySelectorAll('[data-login-soon]').forEach(function(b){b.addEventListener('click',function(){ln.hidden=false})});
+ }
 })();
 </script>
 <script>
