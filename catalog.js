@@ -51,7 +51,7 @@ const categories = [
   ],
   [
     "bundles",
-    "الباكدجات",
+    "الباقات",
     "breakfast"
   ]
 ];
@@ -1273,7 +1273,7 @@ const products = [
     "id": "breakfast",
     "category": "bundles",
     "image": "breakfast",
-    "name": "باكدج فطار الهنا",
+    "name": "باقة فطور الهنا",
     "description": "شوفان ٥٠٠ جم، زبدة فول سوداني كريمي ٢٠٠ جم، عسل الموالح ٦٠٠ جم، وقرفة ٧٥ جم. إجمالي الأصناف منفردة ٤٧٠ جنيه.",
     "allergen": "يحتوي على فول سوداني.",
     "options": [
@@ -1292,7 +1292,7 @@ const products = [
 const honeyOffers = [
   {
     id: "honey-offer-duo",
-    name: "الاتنين اللي ما بنستغناش عنهم",
+    name: "الاثنان اللذان لا نستغني عنهما",
     description: "عسل برسيم ١ كجم + عسل موالح ١ كجم.",
     components: [30, 32],
     options: [["عبوتين · ٢ كجم", 569, 2000, null, null]]
