@@ -227,7 +227,7 @@ function renderBudget() {
     budgetFeedback.textContent = `الاحتياجات التي ما زالت دون اقتراح: ${budgetUncovered.map(need => need.label).join("، ")}.`;
   } else {
     budgetFeedback.textContent = proposedTotal > budgetLimit
-      ? `اقتراح قريب من ميزانيتك: زدناها بنحو ${money((proposedTotal - budgetLimit) / 100)}. يمكنك تعديل التشكيلة أو إلغاء أي منتج.`
+      ? `اقتراح قريب من ميزانيتك: زدناها بنحو ${money((proposedTotal - budgetLimit) / 100)} يمكنك تعديل التشكيلة أو إلغاء أي منتج.`
       : (budgetItems.length ? "" : "اختر عبوات أخرى تناسب الميزانية.");
   }
   budgetFeedback.hidden = !budgetFeedback.textContent;
@@ -339,4 +339,5 @@ budgetAddCart.addEventListener("click", () => {
 });
 
 setBudgetAmount(Number(budgetRange.value));
+applyAutoNeeds(Number(budgetRange.value));
 refreshBudget();
