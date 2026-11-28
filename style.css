@@ -955,3 +955,30 @@ body{font-weight:500}
 }
 /* home: the rail is the first thing under the hero */
 body[data-view="home"] main>section#featured{display:block;margin-top:4px}
+
+/* ===== v24: calm pass — rail cards on a pale field, category arches, no amber band ===== */
+.hero h1 em{background:none;padding-bottom:0}
+.hero h1 .hl{padding-bottom:0.06em}
+
+#featured-products>article{width:min(46vw,190px);border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.rail-card{display:flex;flex-direction:column}
+.rail-link{display:block;text-decoration:none;color:inherit}
+.rail-link:hover{text-decoration:none}
+.rail-photo{display:block;width:100%;height:clamp(120px,29vw,170px);object-fit:contain;background:#F1F7F6;border-radius:16px;padding:8px}
+.rail-card h3{margin:10px 0 0;font-size:.9rem;font-weight:500;line-height:1.5;color:#0F3D3E}
+.rail-link:hover h3,.rail-link:focus-visible h3{text-decoration:underline}
+.rail-size{margin:2px 0 0;font-size:.76rem;color:#6B8583}
+.rail-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.rail-foot strong{font-size:.95rem;color:#0F3D3E;white-space:nowrap}
+.rail-add{border:0;border-radius:999px;background:#0F3D3E;color:#FBFDFD;font-family:inherit;font-size:.76rem;font-weight:500;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.rail-add:hover,.rail-add:focus-visible{background:#07292A}
+
+.category{padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;color:#0F3D3E;font-weight:500;cursor:pointer}
+.category:hover,.category:focus-visible{border:0;box-shadow:none;transform:none}
+.category .cat-circle{width:100%;max-width:none;aspect-ratio:1/1.04;border-radius:50% 50% 12px 12px/72% 72% 12px 12px;background:#EDF4F3;overflow:hidden;display:grid;place-items:end center;transition:background .16s ease}
+.category:hover .cat-circle,.category:focus-visible .cat-circle{background:#E3EFEE}
+.category:not([data-category="bundles"]) .cat-circle img,.category[data-category="bundles"] .cat-circle img,.category .cat-circle img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply;background:transparent;border-radius:0;padding:0;aspect-ratio:auto;margin-bottom:7%}
+.category[data-category="bundles"] .cat-circle img{width:100%;height:100%;object-fit:cover;margin-bottom:0;mix-blend-mode:normal}
+.category span{display:block;padding:10px 4px 0;font-size:.86rem;font-weight:500;line-height:1.45;color:#0F3D3E}
+@media(max-width:590px){.category span{font-size:.8rem;padding:8px 2px 0}}
+@media(max-width:590px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}

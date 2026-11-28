@@ -83,11 +83,13 @@ function renderFeatured() {
     const {product, option} = variants.get(key);
     const [size, price, , , variantPhoto] = option;
     const image = variantPhoto ?? (product.options.length === 1 ? product.image : null);
-    return `<article class="product-card">
-      <a class="featured-link" data-product="${product.id}" href="${optionHash(product, option)}">
-        ${photo(image, "featured-photo")}
-        <div class="featured-copy"><h3>${product.name}</h3><p>${size}</p><strong>${money(price)}</strong><span class="card-cta">شاهد المنتج ←</span></div>
+    return `<article class="rail-card">
+      <a class="rail-link" data-product="${product.id}" href="${optionHash(product, option)}">
+        ${photo(image, "rail-photo")}
+        <h3>${product.name}</h3>
       </a>
+      <p class="rail-size">${size}</p>
+      <div class="rail-foot"><strong>${money(price)}</strong><button type="button" class="rail-add" data-add-card="${key}" aria-label="أضف ${product.name} إلى السلة">أضف للسلة</button></div>
     </article>`;
   }).join("");
 }
