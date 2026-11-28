@@ -953,3 +953,5 @@ body{font-weight:500}
   .hero-actions .secondary{font-size:.86rem}
   .section-head{margin:20px 0 12px}
 }
+/* home: the rail is the first thing under the hero */
+body[data-view="home"] main>section#featured{display:block;margin-top:4px}
