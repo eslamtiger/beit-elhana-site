@@ -980,7 +980,10 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 .category .cat-circle{width:100%;max-width:none;aspect-ratio:1/1.04;border-radius:50% 50% 12px 12px/72% 72% 12px 12px;background:#EDF4F3;overflow:hidden;display:grid;place-items:end center;transition:background .16s ease}
 .category:hover .cat-circle,.category:focus-visible .cat-circle{background:#E3EFEE}
 .category:not([data-category="bundles"]) .cat-circle img,.category[data-category="bundles"] .cat-circle img,.category .cat-circle img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply;background:transparent;border-radius:0;padding:0;aspect-ratio:auto;margin-bottom:7%}
-.category[data-category="bundles"] .cat-circle img{width:100%;height:100%;object-fit:cover;margin-bottom:0;mix-blend-mode:multiply}
+/* the bundles category only has a lifestyle photo, so it is muted into the pale field instead of showing as a bright photo */
+.category[data-category="bundles"] .cat-circle{position:relative;background:#EDF4F3}
+.category[data-category="bundles"] .cat-circle::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(237,244,243,.62);pointer-events:none}
+.category[data-category="bundles"] .cat-circle img{width:100%;height:100%;object-fit:cover;margin-bottom:0;border-radius:0;aspect-ratio:auto;filter:saturate(.82) contrast(.96);mix-blend-mode:multiply}
 .category span{display:block;padding:10px 4px 0;font-size:.86rem;font-weight:500;line-height:1.45;color:#0F3D3E}
 @media(max-width:590px){.category span{font-size:.8rem;padding:8px 2px 0}}
 @media(max-width:590px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
