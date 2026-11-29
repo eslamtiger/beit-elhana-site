@@ -189,3 +189,17 @@ for (const [id, image] of Object.entries(productPhotosNov29)) {
   for (const option of product.options) option[4] = image;
   product.gallery = [];
 }
+const productPhotosDates = {
+  "dates": {
+    "image": "dates-1kg-closed",
+    "options": { "39": "dates-500g-closed", "38": "dates-1kg-closed" },
+    "gallery": ["dates-500g-closed", "dates-500g-open", "dates-1kg-open"]
+  }
+};
+for (const [id, photo] of Object.entries(productPhotosDates)) {
+  const product = catalogProduct(id);
+  if (!product) continue;
+  product.image = photo.image;
+  for (const option of product.options) if (photo.options[option[3]]) option[4] = photo.options[option[3]];
+  product.gallery = photo.gallery;
+}
