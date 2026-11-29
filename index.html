@@ -42,68 +42,39 @@
   <section class="hero-clean" id="hero" aria-labelledby="hero-slogan">
     <h1 class="hero-slogan" id="hero-slogan">كل ما يحتاجه البيت من الطبيعة</h1>
   </section>
-  <section class="budget" id="budget" aria-labelledby="budget-title">
-    <div class="budget-badge" aria-hidden="true"><span>على<br>ميزانيتك</span></div>
-    <div class="budget-head">
-      <p class="eyebrow">كوّنها بنفسك</p>
-      <h2 id="budget-title">باقتك على ميزانيتك</h2>
-      <p>حرّك المؤشر وكوّن باقتك بضغطة زر واحدة.</p>
+  <section class="budget budget-lite" id="budget" aria-labelledby="budget-title">
+    <h2 id="budget-title" class="sr-only">باقتك على ميزانيتك</h2>
+    <div class="budget-strip">
+      <div class="budget-strip-head">
+        <label for="budget-range">ميزانيتك للمنتجات</label>
+        <output id="budget-out" for="budget-range">٥٠٠ ج.م.</output>
+      </div>
+      <input type="range" id="budget-range" min="100" max="2000" step="25" value="500" aria-describedby="budget-feedback">
+      <div class="range-marks" aria-hidden="true"><span>١٠٠ ج.م.</span><span>٢٠٠٠ ج.م.</span></div>
     </div>
-    <div class="budget-workspace">
-      <div class="budget-settings">
-        <div class="budget-slider-box">
-          <div class="budget-slider-head">
-            <label for="budget-range" class="budget-label">ميزانيتك للمنتجات</label>
-            <output id="budget-out" for="budget-range">٥٠٠ ج.م.</output>
-          </div>
-          <input type="range" id="budget-range" min="100" max="2000" step="25" value="500" aria-describedby="budget-feedback">
-          <div class="range-marks" aria-hidden="true"><span>١٠٠ ج.م.</span><span>٢٠٠٠ ج.م.</span></div>
-          <label for="budget-amount" class="budget-label budget-exact">أو اكتب المبلغ بدقة</label>
-          <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off">
-        </div>
-        <fieldset>
-          <legend>نوع الطلب <small>اختر نوعًا أو أكثر</small></legend>
-          <div id="budget-needs" class="budget-choices"></div>
-        </fieldset>
-        <label for="budget-size" class="budget-label">حجم العبوة</label>
-        <select id="budget-size">
-          <option value="">أي حجم</option>
-          <option value="small">عبوات أصغر</option>
-          <option value="large">عبوات أكبر</option>
-        </select>
-        <details class="budget-exclusions">
-          <summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
-          <fieldset>
-            <legend>الفئات المستبعدة</legend>
-            <div id="budget-excluded-categories" class="budget-choices"></div>
-          </fieldset>
-          <div class="budget-exclude-product">
-            <label for="budget-exclude-product" class="budget-label">استبعد منتجًا بكل أحجامه</label>
-            <select id="budget-exclude-product"></select>
-          </div>
-          <ul id="budget-excluded-products"></ul>
-        </details>
-      </div>
-      <div class="budget-result">
-        <h3>تشكيلتك المقترحة</h3>
-        <div class="budget-meter" aria-hidden="true"><div id="budget-meter-fill"></div></div>
-        <p id="budget-feedback" role="status"></p>
-        <ul id="budget-lines"></ul>
-        <div id="budget-add-choice" hidden>
-          <label for="budget-add-choice-select" class="budget-label">اختر عبوة تناسب المتبقي</label>
-          <select id="budget-add-choice-select"></select>
-          <button class="secondary" id="budget-add-item" type="button" disabled>أضف إلى التشكيلة</button>
-        </div>
-        <dl id="budget-totals" hidden>
-          <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
-          <div><dt>إجمالي التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
-          <div><dt id="budget-remaining-label">المتبقي من ميزانيتك</dt><dd id="budget-remaining"></dd></div>
-        </dl>
-        <div class="budget-actions">
-          <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة إلى السلة</button>
-          <button class="secondary" id="budget-reset" type="button" hidden>عودة إلى الاقتراح الأصلي</button>
-        </div>
-      </div>
+    <div id="budget-needs" class="budget-stars" role="group" aria-label="أقسام التشكيلة"></div>
+    <dl id="budget-totals" hidden>
+      <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
+      <div><dt>التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
+      <div><dt id="budget-remaining-label">المتبقي من ميزانيتك</dt><dd id="budget-remaining"></dd></div>
+    </dl>
+    <p id="budget-feedback" role="status"></p>
+    <ul id="budget-lines"></ul>
+    <div class="budget-actions">
+      <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة إلى السلة</button>
+      <button class="secondary" id="budget-reset" type="button" hidden>عودة إلى الاقتراح الأصلي</button>
+    </div>
+    <div class="budget-legacy" hidden aria-hidden="true">
+      <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off" tabindex="-1">
+      <label for="budget-size">حجم العبوة</label>
+      <select id="budget-size" tabindex="-1"><option value="">أي حجم</option><option value="small">عبوات أصغر</option><option value="large">عبوات أكبر</option></select>
+      <details class="budget-exclusions"><summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
+        <fieldset><legend>الفئات المستبعدة</legend><div id="budget-excluded-categories" class="budget-choices"></div></fieldset>
+        <div class="budget-exclude-product"><label for="budget-exclude-product" class="budget-label">استبعد منتجًا بكل أحجامه</label><select id="budget-exclude-product"></select></div>
+        <ul id="budget-excluded-products"></ul>
+      </details>
+      <div id="budget-add-choice" hidden><label for="budget-add-choice-select">اختر عبوة تناسب المتبقي</label><select id="budget-add-choice-select"></select><button class="secondary" id="budget-add-item" type="button" disabled>أضف إلى التشكيلة</button></div>
+      <div class="budget-meter" aria-hidden="true"><div id="budget-meter-fill"></div></div>
     </div>
   </section>
   <section id="featured" aria-labelledby="featured-title">
