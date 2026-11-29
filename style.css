@@ -1005,3 +1005,15 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
   .top .brand-logo{width:32px;height:32px}
   #featured{margin-top:20px}
 }
+
+/* --- v26 items 3-4: clean hero slogan, budget builder directly beneath it --- */
+#hero.hero-clean{display:block;padding:clamp(24px,4.2vw,52px) 0 clamp(16px,2.4vw,26px);text-align:center}
+#hero .hero-slogan{margin:0;color:#0F3D3E;font-weight:800;font-size:clamp(1.9rem,4.4vw,3.05rem);line-height:1.45;text-wrap:balance}
+#budget{margin-top:clamp(12px,1.8vw,22px)}
+#featured{margin-top:clamp(26px,3.4vw,44px)}
+@media(max-width:590px){
+  #hero.hero-clean{padding:20px 0 12px}
+  #hero .hero-slogan{font-size:clamp(1.62rem,7.2vw,2.1rem);line-height:1.5}
+  #budget{margin-top:10px}
+  #featured{margin-top:24px}
+}
