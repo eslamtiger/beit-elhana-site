@@ -1075,3 +1075,13 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
   #honey-offers .offer-copy{padding:10px 8px;gap:7px}
   #honey-offers .offer-cta{max-width:none;font-size:.8rem}
 }
+
+/* --- v29 items 9-10: shipping block folded into the cart, order steps as icons --- */
+.ship-note{color:#546E6B;font-size:.84rem;line-height:1.7;margin:4px 0 0}
+.steps-icons ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,18px);margin:18px 0 22px}
+.steps-icons li{display:block;font-size:.95rem}
+.steps-icons li>a,.steps-icons li>span{display:flex;flex-direction:column;align-items:center;gap:10px;color:#0F3D3E;font-weight:700;text-decoration:none;text-align:center;line-height:1.45}
+.step-icon{display:grid;place-items:center;width:clamp(54px,7vw,66px);height:clamp(54px,7vw,66px);border-radius:50%;background:#DCEAE9;color:#0F3D3E;flex:none}
+.step-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:841px){.steps-icons{display:block}.steps-icons ol{margin:18px 0 22px}.steps-icons .steps-cta{max-width:330px}}
+@media(max-width:590px){.steps-icons li{font-size:.82rem}.step-icon{width:54px;height:54px}.step-icon svg{width:27px;height:27px}}

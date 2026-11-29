@@ -151,7 +151,7 @@ function renderCatalog() {
 function setView(view) {
   document.body.dataset.view = view;
 }
-const homeAnchors = new Set(["#", "#top", "#featured", "#honey-offers", "#categories", "#budget", "#shipping", "#help", "#steps", "#locations"]);
+const homeAnchors = new Set(["#", "#top", "#featured", "#honey-offers", "#categories", "#budget", "#help", "#steps", "#locations"]);
 document.addEventListener("click", event => {
   const a = event.target.closest('a[href^="#"]');
   if (!a || a.hasAttribute("data-product")) return;
@@ -447,7 +447,7 @@ function openCart() {
   get("cart-dialog").showModal();
 }
 get("open-cart").addEventListener("click", openCart);
-get("shipping-cart").addEventListener("click", openCart);
+
 get("shipping-zone").addEventListener("change", renderCart);
 get("search").addEventListener("input", () => {
   if (get("search").value.trim()) setView("shop");

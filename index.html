@@ -107,19 +107,18 @@
     <div class="product-grid" id="products"></div>
     <p id="no-results" hidden role="status">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى أو قسمًا مختلفًا.</p>
   </section>
-  <section class="shipping" id="shipping"><div><h2>الشحن والتوصيل</h2><p>اختر منطقة التوصيل في السلة. للشحنات حتى ٢ كجم تعريفة بحسب المنطقة، ومنها الشروق بـ٨١ جنيهًا. يؤكد الفريق تكلفة الشحن والمدة بعد مراجعة الوزن بالتغليف والعنوان عبر واتساب.</p></div><button class="secondary" type="button" id="shipping-cart">احسب الشحن في السلة</button></section>
   <section class="help" id="help" aria-labelledby="help-title">
     <h2 id="help-title">خدمة العملاء</h2>
     <details><summary>الطلب والتوصيل</summary><p>جهّز السلة وافتح واتساب لإرسال الملخص. يراجع فريق بيت الهنا التوفر وتكلفة التوصيل والمدة معك قبل التأكيد.</p></details>
     <details><summary>إذا وصل المنتج تالفًا أو مختلفًا عن الطلب</summary><p>تواصل مع فريق بيت الهنا عبر واتساب وأرسل بيانات الطلب وصورة العبوة أو المنتج ليراجع الفريق الحالة ويُبلغك بالخطوة المناسبة.</p></details>
     <a class="secondary" href="https://wa.me/201556099092" target="_blank" rel="noopener">واتساب بيت الهنا <bdi>01556099092</bdi></a>
   </section>
-  <section class="steps" id="steps" aria-labelledby="steps-title">
+  <section class="steps steps-icons" id="steps" aria-labelledby="steps-title">
     <h2 id="steps-title">اطلب في ٣ خطوات</h2>
     <ol>
-      <li><b>١</b><span>اختر منتجاتك وحدد الكمية</span></li>
-      <li><b>٢</b><span>أرسل الطلب عبر واتساب</span></li>
-      <li><b>٣</b><span>يؤكد الفريق الطلب والدفع عند الاستلام</span></li>
+      <li><a href="https://wa.me/201556099092" target="_blank" rel="noopener"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3.5 20.5l1.6-4.2a8.5 8.5 0 1 1 15.4-4.7z"/><path d="M9.2 9.1c.4 2.1 2.2 4 4.3 4.4l1-1.3 1.7.7-.5 1.5c-2.4.6-6-2.2-7.1-5l1.4-.6z"/></svg></span><span>ابعت طلبك على واتساب</span></a></li>
+      <li><a href="tel:+201556099092"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.5h2.9l1.3 3.4-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.4 1.3v2.9a1.5 1.5 0 0 1-1.6 1.5C11.4 17.4 6.6 12.6 5 5.1a1.5 1.5 0 0 1 1.4-1.6z"/></svg></span><span>أو كلمنا على التليفون</span></a></li>
+      <li><span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.6" cy="17.6" r="2.6"/><circle cx="18.4" cy="17.6" r="2.6"/><path d="M8.2 17.6h7.6M13.8 6.4h3.1l1.5 8.4M10.4 9.6h3.4M7.8 17.6l2.2-6.4"/></svg></span><span>يوصلك على الموتوسيكل</span></span></li>
     </ol>
     <a class="steps-cta" href="https://wa.me/201556099092" target="_blank" rel="noopener">ابدأ الطلب عبر واتساب</a>
   </section>
@@ -168,6 +167,7 @@
     <label for="shipping-zone">منطقة التوصيل</label>
     <select id="shipping-zone"><option value="">اختر منطقة التوصيل</option></select>
     <p id="shipping-info"></p>
+    <p class="ship-note">الشحن حسب المنطقة للشحنات حتى ٢ كجم (الشروق ٨١ ج.م.)، ويأكد الفريق التكلفة والمدة بعد مراجعة الوزن والعنوان على واتساب.</p>
     <dl id="cart-totals"></dl>
     <div class="pay-badges" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div>
     <a class="primary" id="send-order" target="_self" rel="noopener" hidden>أكمل الطلب عبر واتساب</a>
