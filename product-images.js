@@ -172,3 +172,20 @@ const whiteCategoryImages = {
  spices:"white-catalog-sku-92", "natural-oils":"drive-white-7"
 };
 for (const category of categories) if (whiteCategoryImages[category[0]]) category[2] = whiteCategoryImages[category[0]];
+const productPhotosNov29 = {
+  "sku-20": "gp-milk-choc-hazelnut",
+  "sku-17": "gp-dark-choc-hazelnut",
+  "sku-18": "gp-cappuccino-spread",
+  "sku-78": "ganache-cocoa-light",
+  "sku-91": "salt-himalaya-500",
+  "sku-92": "salt-himalaya-500",
+  "sku-89": "salt-sea-500",
+  "sku-90": "salt-sea-500"
+};
+for (const [id, image] of Object.entries(productPhotosNov29)) {
+  const product = catalogProduct(id);
+  if (!product) continue;
+  product.image = image;
+  for (const option of product.options) option[4] = image;
+  product.gallery = [];
+}
