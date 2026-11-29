@@ -94,8 +94,9 @@ function renderFeatured() {
   }).join("");
 }
 
+const featuredOffers = ["honey-offer-duo", "honey-offer-kings"];
 function renderHoneyOffers() {
-  get("offer-grid").innerHTML = honeyOffers.map(offer => {
+  get("offer-grid").innerHTML = honeyOffers.filter(offer => featuredOffers.includes(offer.id)).map(offer => {
     const price = offer.options[0][1];
     const original = offerOriginal(offer);
     const href = productHash(offer.id);
@@ -104,9 +105,8 @@ function renderHoneyOffers() {
       <a class="offer-photo" data-product="${offer.id}" href="${href}" aria-label="تفاصيل ${offer.name}">${photo(offer.image)}<span class="offer-badge">وفّر ${money(original - price)}</span></a>
       <div class="offer-copy">
         <h3><a data-product="${offer.id}" href="${href}">${offer.name}</a></h3>
-        <p>${offer.description}</p>
         <div class="offer-price"><strong>${money(price)}</strong><del aria-label="السعر قبل العرض">${money(original)}</del></div>
-        <a class="primary offer-cta" data-product="${offer.id}" href="${href}">شاهد تفاصيل العرض</a>
+        <a class="primary offer-cta" data-product="${offer.id}" href="${href}">التفاصيل</a>
       </div>
     </article>`;
   }).join("");
@@ -412,7 +412,7 @@ get("product-dialog").addEventListener("close", () => {
 });
 window.addEventListener("hashchange", syncProductFromUrl);
 
-get("category-grid").innerHTML = categories.map(([id, label, image]) =>
+get("category-grid").innerHTML = categories.filter(([id]) => id !== "bundles").map(([id, label, image]) =>
   `<button type="button" class="category" data-category="${id}"><div class="cat-circle">${(image ? photo(image) : `<div class="category-placeholder" aria-hidden="true"></div>`)}</div><span>${label}</span></button>`).join("");
 get("filters").innerHTML = [["all","الكل"], ...categories].map(([id,label]) =>
   `<button type="button" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("");

@@ -1064,3 +1064,14 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 .star-badge:has(input:checked) .star-art::after{background:#0F3D3E}
 
 #budget-totals{background:none;border-radius:0}
+
+/* --- v28 items 7-8: two offers only, big photo, name, price, discount, التفاصيل --- */
+#honey-offers .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);max-width:920px;margin:0 auto}
+#honey-offers .offer-copy{padding:clamp(14px,2vw,22px);gap:10px;align-items:center;text-align:center}
+#honey-offers .offer-price{justify-content:center}
+#honey-offers .offer-cta{max-width:260px;margin-top:2px}
+@media(max-width:590px){
+  #honey-offers .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #honey-offers .offer-copy{padding:10px 8px;gap:7px}
+  #honey-offers .offer-cta{max-width:none;font-size:.8rem}
+}
