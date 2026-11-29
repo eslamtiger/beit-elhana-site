@@ -203,3 +203,22 @@ for (const [id, photo] of Object.entries(productPhotosDates)) {
   for (const option of product.options) if (photo.options[option[3]]) option[4] = photo.options[option[3]];
   product.gallery = photo.gallery;
 }
+const productPhotosOliveOil = {
+  "sku-5": {
+    "image": "oil-plastic-group",
+    "options": { "5": "oil-plastic-250", "6": "oil-plastic-500", "7": "oil-plastic-1l" },
+    "gallery": ["oil-plastic-1l", "oil-plastic-500", "oil-plastic-250", "oil-plastic-group-wide"]
+  },
+  "olive": {
+    "image": "oil-glass-group",
+    "options": { "2": "oil-glass-250", "3": "oil-glass-500" },
+    "gallery": ["oil-glass-500", "oil-glass-250", "white-catalog-olive", "pack-3"]
+  }
+};
+for (const [id, photo] of Object.entries(productPhotosOliveOil)) {
+  const product = catalogProduct(id);
+  if (!product) continue;
+  product.image = photo.image;
+  for (const option of product.options) if (photo.options[option[3]]) option[4] = photo.options[option[3]];
+  product.gallery = photo.gallery;
+}
