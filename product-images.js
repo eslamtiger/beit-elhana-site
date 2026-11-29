@@ -112,7 +112,7 @@ if (milkSpread) milkSpread.allergen = "يحتوي على حليب وبندق؛ �
 
 // White catalog backgrounds, keeping bundle artwork and the original source assets intact.
 const whiteCatalogImages = {
-  "olive": "white-catalog-olive",
+  "olive": "oil-glass-group",
   "pack-8": "white-catalog-pack-8",
   "catalog-pack-13": "white-catalog-catalog-pack-13",
   "catalog-pack-16": "white-catalog-catalog-pack-16",
@@ -166,7 +166,7 @@ for (const [id,image] of Object.entries(whitePrimary)) catalogProduct(id).image 
 const marjoram = catalogProduct("sku-28");
 marjoram.options.find(option => option[3] === 29)[4] = "marjoram-250-white";
 const whiteCategoryImages = {
- pantry:"white-catalog-olive", spread:"pack-21", honey:"honey-citrus-offer",
+ pantry:"oil-plastic-group", spread:"pack-21", honey:"honey-citrus-offer",
  nuts:"white-catalog-nuts", seeds:"white-catalog-pack-50", flour:"pack-65",
  herbs:"white-catalog-sku-68", sweeteners:"white-catalog-sku-76",
  spices:"white-catalog-sku-92", "natural-oils":"drive-white-7"
@@ -212,7 +212,7 @@ const productPhotosOliveOil = {
   "olive": {
     "image": "oil-glass-group",
     "options": { "2": "oil-glass-250", "3": "oil-glass-500" },
-    "gallery": ["oil-glass-500", "oil-glass-250", "white-catalog-olive", "pack-3"]
+    "gallery": ["oil-glass-500", "oil-glass-250", "oil-glass-group"]
   }
 };
 for (const [id, photo] of Object.entries(productPhotosOliveOil)) {

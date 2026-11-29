@@ -75,7 +75,7 @@ const products = [
   },
   {
     "id": "olive",
-    "name": "زيت زيتون عرايشي زجاج",
+    "name": "زيت زيتون عرايشي بكر ممتاز (رشة)",
     "category": "pantry",
     "image": "olive",
     "options": [
@@ -91,20 +91,20 @@ const products = [
         349,
         null,
         3,
-        "pack-3"
+        null
       ],
       [
         "١ لتر",
         639,
         null,
         4,
-        "pack-4"
+        null
       ]
     ]
   },
   {
     "id": "sku-5",
-    "name": "زيت زيتون عرايشي بلاستيك",
+    "name": "زيت زيتون عرايشي بكر ممتاز (طبخة)",
     "category": "pantry",
     "image": null,
     "options": [
