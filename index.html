@@ -29,27 +29,16 @@
 <script src="budget.js" defer></script>
 </head>
 <body data-view="home">
-<div class="top-bar"><div class="wrap top-bar-in"><button type="button" id="open-login" class="login-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button></div></div>
+
 <header id="top">
   <div class="wrap top">
+    <button type="button" id="open-login" class="login-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button>
     <a class="brand" href="#" aria-label="بيت الهنا، الرئيسية"><img class="brand-logo" src="assets/brand.webp" alt="" width="53" height="53"><span>بيت الهنا<small>BAYT EL HANA</small></span></a>
     <button id="open-cart" class="cart-trigger" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 10h9.800l2-7.500H6.600M9.500 19.500a1.200 1.200 0 1 0 .01 0M16.500 19.500a1.200 1.200 0 1 0 .01 0"/></svg><span id="cart-count">٠</span></button>
   </div>
 </header>
 <div class="searchbar wrap" role="search"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" id="search" placeholder="ابحث عن منتج: عسل، زيت، مكسرات" aria-label="البحث عن منتج" autocomplete="off"></label><div id="search-sugg" role="listbox" aria-label="اقتراحات البحث" hidden></div></div>
 <main class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">من بيت الهنا… لبيتك</p>
-      <h1 id="hero-title"><span class="hl">كل ما يحتاجه</span> <span class="hl">بيتك من خيرات</span> <span class="hl">الأرض الطيبة</span></h1>
-        <p>عسل وزيوت ومكسرات وأكثر من ٩٤ منتجًا نختارها بعناية لبيتك.</p>
-      <div class="hero-actions">
-        <a class="primary" href="#shop">ابدأ طلبك <span aria-hidden="true">←</span></a>
-        <a class="secondary" href="#budget">كوّن باقتك على ميزانيتك</a>
-      </div>
-    </div>
-    <a class="hero-visual" data-product="breakfast" href="#product=breakfast" aria-label="شاهد باقة فطور الهنا"><img class="hero-image" src="assets/hero-circle.webp" alt="عسل البردقوش وعسل حبة البركة وزيت زيتون من بيت الهنا" width="1000" height="900" fetchpriority="high"></a>
-  </section>
   <section id="featured" aria-labelledby="featured-title">
     <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
     <div class="featured-grid" id="featured-products"></div>

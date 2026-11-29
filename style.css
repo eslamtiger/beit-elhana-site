@@ -987,3 +987,21 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 .category span{display:block;padding:10px 4px 0;font-size:.86rem;font-weight:500;line-height:1.45;color:#0F3D3E}
 @media(max-width:590px){.category span{font-size:.8rem;padding:8px 2px 0}}
 @media(max-width:590px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+/* ===== v25: one-row header (login + logo + cart), no search bar, hero cleared ===== */
+.top-bar{display:none}
+.searchbar{display:none!important}
+.top{grid-template-columns:1fr auto 1fr;min-height:72px;gap:12px}
+.top .login-link{justify-self:start;display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:#0F3D3E;font:inherit;font-weight:700;font-size:.92rem;padding:8px 2px;min-height:44px;cursor:pointer;white-space:nowrap}
+.top .login-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.top .login-link:hover,.top .login-link:focus-visible{color:#C9822F}
+.top .brand{justify-self:center}
+#featured{margin-top:30px}
+@media(max-width:590px){
+  .top{grid-template-columns:1fr auto 1fr;min-height:62px;gap:6px}
+  .top .login-link{font-size:.78rem;gap:4px;padding:6px 0;min-height:38px}
+  .top .login-link svg{width:15px;height:15px}
+  .top .brand{font-size:1rem;gap:6px}
+  .top .brand-logo{width:32px;height:32px}
+  #featured{margin-top:20px}
+}
