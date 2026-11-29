@@ -193,7 +193,7 @@ const productPhotosDates = {
   "dates": {
     "image": "dates-1kg-closed",
     "options": { "39": "dates-500g-closed", "38": "dates-1kg-closed" },
-    "gallery": ["dates-500g-closed", "dates-500g-open", "dates-1kg-open"]
+    "gallery": ["dates-500g-closed", "dates-500g-open", "dates-1kg-closed", "dates-1kg-open"]
   }
 };
 for (const [id, photo] of Object.entries(productPhotosDates)) {
