@@ -1085,3 +1085,12 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 .step-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:841px){.steps-icons{display:block}.steps-icons ol{margin:18px 0 22px}.steps-icons .steps-cta{max-width:330px}}
 @media(max-width:590px){.steps-icons li{font-size:.82rem}.step-icon{width:54px;height:54px}.step-icon svg{width:27px;height:27px}}
+
+/* --- v30 items 11-12: branch tiles name big / area small, expand on tap; intro + online band gone --- */
+.branch-btn{gap:3px;padding:14px 16px}
+.branch-btn strong{font-size:1.12rem;line-height:1.35}
+.branch-area{font-size:.86rem;font-weight:700;color:#4E6F6E}
+.branch-address{display:none;font-size:.82rem;font-weight:500;color:#546E6B;line-height:1.65;margin-top:2px}
+.branch-btn[aria-pressed="true"] .branch-address{display:block}
+.branch-btn[aria-pressed="true"]{border-color:#0F3D3E;background:#FBFDFD;box-shadow:0 0 0 1.5px #0F3D3E}
+@media(max-width:590px){.branch-btn strong{font-size:1.04rem}}
