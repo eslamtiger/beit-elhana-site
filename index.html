@@ -262,6 +262,18 @@
     });
     setActive(current);
   }
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(id === 'top'){ setTimeout(function(){ window.scrollTo({top:0}); update(); }, 60); return; }
+    setTimeout(function(){
+      var el = document.getElementById(id);
+      if(el && document.body.getAttribute('data-view') === 'home'){ el.scrollIntoView({block:'start'}); }
+      update();
+    }, 80);
+    setTimeout(update, 420);
+  });
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);
   document.addEventListener('DOMContentLoaded', update);
