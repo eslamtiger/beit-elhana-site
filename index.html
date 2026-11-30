@@ -254,12 +254,21 @@
     });
   }
   function update(){
-    var y = window.scrollY + 130, current = ids[0];
-    ids.forEach(function(id){ var el = document.getElementById(id); if(el && el.offsetTop <= y) current = id; });
+    var y = 150, current = ids[0];
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(el.getBoundingClientRect().top <= y) current = id;
+    });
     setActive(current);
   }
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);
+  window.addEventListener('hashchange', function(){ setTimeout(update, 120); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('nav.bottom-nav a[href^="#"]') : null;
+    if(a) setTimeout(update, 260);
+  }, true);
   update();
 })();
 </script>
