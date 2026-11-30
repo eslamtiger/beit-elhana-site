@@ -65,6 +65,16 @@ const refreshedProductImages = {
       "drive-nov19-24"
     ]
   },
+  "sku-11": {
+    "image": "vinegar-apple-300",
+    "gallery": []
+  },
+  "sku-25": {
+    "image": "honeycomb-box",
+    "gallery": [
+      "honeycomb-box-open"
+    ]
+  },
   "sku-26": {
     "image": "sidr-white-v2",
     "gallery": [
