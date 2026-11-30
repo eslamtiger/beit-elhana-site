@@ -1117,3 +1117,18 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
   .footer-base{padding:12px 0 18px}
 }
 @media(max-width:590px){.footer{padding-bottom:74px}}
+
+
+/* --- v28 (Nov 30 direction): logo up front, budget-first order, 5-tab bottom bar --- */
+.top .brand-logo{width:58px;height:58px}
+#hero .hero-logo{display:block;width:clamp(96px,16vw,132px);height:auto;margin:0 auto clamp(6px,1.2vw,12px)}
+nav.bottom-nav a.active,nav.bottom-nav a[aria-current="true"]{color:#C9822F}
+nav.bottom-nav a.active svg,nav.bottom-nav a[aria-current="true"] svg{stroke:#C9822F}
+@media(max-width:760px){
+  nav.bottom-nav{grid-template-columns:repeat(5,1fr)!important}
+}
+@media(max-width:590px){
+  .top .brand-logo{width:44px;height:44px}
+  #hero .hero-logo{width:92px}
+  nav.bottom-nav a,nav.bottom-nav button{font-size:.7rem}
+}
