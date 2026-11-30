@@ -1226,3 +1226,11 @@ body.menu-open .side-menu{transform:translateX(0)}
 .side-menu nav a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;color:var(--ink);font-weight:800;font-size:.98rem;text-decoration:none}
 .side-menu nav a:hover{background:#EDF4F3}
 .side-menu nav a svg{width:22px;height:22px;fill:none;stroke:#C9822F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* --- v32: uncrowd mobile header (icon-only login) --- */
+@media(max-width:590px){
+  .top .login-link{font-size:0;gap:0;padding:8px 6px}
+  .top .login-link svg{width:20px;height:20px}
+  .top-side{gap:6px}
+}
