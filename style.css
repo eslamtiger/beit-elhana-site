@@ -1125,10 +1125,40 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 nav.bottom-nav a.active,nav.bottom-nav a[aria-current="true"]{color:#C9822F}
 nav.bottom-nav a.active svg,nav.bottom-nav a[aria-current="true"] svg{stroke:#C9822F}
 @media(max-width:760px){
-  nav.bottom-nav{grid-template-columns:repeat(5,1fr)!important}
+  nav.bottom-nav{grid-template-columns:repeat(6,1fr)!important}
 }
 @media(max-width:590px){
   .top .brand-logo{width:44px;height:44px}
   #hero .hero-logo{width:92px}
   nav.bottom-nav a,nav.bottom-nav button{font-size:.7rem}
 }
+
+/* --- v29: «من نحن» window --- */
+body[data-view="about"] main>section{display:none}
+body[data-view="about"] main>section#about{display:block}
+#about{padding:clamp(6px,1.4vw,14px) 0 clamp(30px,4.4vw,56px)}
+.about-wrap{max-width:780px;margin:0 auto}
+.about-hero{text-align:center;padding:clamp(10px,2vw,24px) 0 clamp(6px,1.4vw,14px)}
+.about-eyebrow{display:inline-block;margin:0 0 10px;padding:5px 14px;border-radius:100px;background:#DCEAE9;color:#0F3D3E;font-size:.78rem;font-weight:700;letter-spacing:.2px}
+.about-title{margin:0;color:#0F3D3E;font-size:clamp(1.75rem,3.6vw,2.5rem);font-weight:800;line-height:1.35}
+.about-tagline{margin:10px auto 0;max-width:34ch;color:#4E6F6E;font-size:clamp(1rem,2vw,1.18rem);font-weight:600;line-height:1.7}
+.about-body p{margin:0 0 15px;color:#3A5654;font-size:clamp(.95rem,1.5vw,1.04rem);line-height:2.05}
+.about-body p:last-child{margin-bottom:0}
+.about-block{margin-top:clamp(24px,3.6vw,40px)}
+.about-block h3{margin:0 0 clamp(8px,1.4vw,14px);color:#0F3D3E;font-size:clamp(1.12rem,2.2vw,1.4rem);font-weight:800}
+.about-block h3::after{content:"";display:block;width:42px;height:3px;border-radius:3px;background:#C9822F;margin-top:8px}
+.about-values{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.about-values li{display:flex;align-items:flex-start;gap:10px;background:#FBFDFD;border:1px solid #DCEAE9;border-radius:16px;padding:14px 16px;color:#0F3D3E;font-weight:700;line-height:1.6;font-size:clamp(.9rem,1.5vw,.98rem)}
+.about-values .about-num{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#DCEAE9;color:#0F3D3E;font-size:.78rem;font-weight:800}
+.about-values p{margin:6px 0 0;font-weight:500;color:#4E6F6E;font-size:.9rem;line-height:1.8}
+.about-quote{margin:clamp(26px,4vw,44px) 0 0;padding:clamp(18px,3vw,28px) clamp(18px,3vw,26px);border-radius:22px;background:#EDF4F3;border:1px solid #DCEAE9;text-align:center}
+.about-quote p{margin:0;color:#0F3D3E;font-weight:800;font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.9}
+.about-quote p+p{margin-top:8px;color:#4E6F6E;font-weight:600;font-size:clamp(.95rem,1.8vw,1.05rem)}
+.about-back{display:inline-flex;align-items:center;gap:6px;margin-top:clamp(20px,3vw,30px);padding:11px 20px;border-radius:100px;border:1px solid #DCEAE9;background:#FBFDFD;color:#0F3D3E;font-weight:700;text-decoration:none}
+.about-back:hover{border-color:#C9822F;color:#C9822F}
+@media(max-width:590px){
+  .about-values{grid-template-columns:1fr}
+  .about-body p{line-height:1.95}
+}
+.about-value-title{display:block;font-weight:800;color:#0F3D3E}
+.about-quote .about-sign{margin:0 0 12px;color:#C9822F;font-size:.82rem;font-weight:800;letter-spacing:4px}
