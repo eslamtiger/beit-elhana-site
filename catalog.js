@@ -81,23 +81,16 @@ const products = [
     "options": [
       [
         "٢٥٠ مل",
-        199,
+        279,
         null,
         2,
         null
       ],
       [
         "٥٠٠ مل",
-        349,
+        499,
         null,
         3,
-        null
-      ],
-      [
-        "١ لتر",
-        639,
-        null,
-        4,
         null
       ]
     ]
@@ -110,21 +103,21 @@ const products = [
     "options": [
       [
         "٢٥٠ مل",
-        189,
+        219,
         null,
         5,
         null
       ],
       [
         "٥٠٠ مل",
-        319,
+        349,
         null,
         6,
         null
       ],
       [
         "١ لتر",
-        610,
+        639,
         null,
         7,
         null
