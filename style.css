@@ -1125,7 +1125,7 @@ body[data-view="home"] main>section#featured{display:block;margin-top:4px}
 nav.bottom-nav a.active,nav.bottom-nav a[aria-current="true"]{color:#C9822F}
 nav.bottom-nav a.active svg,nav.bottom-nav a[aria-current="true"] svg{stroke:#C9822F}
 @media(max-width:760px){
-  nav.bottom-nav{grid-template-columns:repeat(6,1fr)!important}
+  nav.bottom-nav{grid-template-columns:repeat(7,1fr)!important}
 }
 @media(max-width:590px){
   .top .brand-logo{width:44px;height:44px}
@@ -1164,3 +1164,49 @@ body[data-view="about"] main>section#budget{display:none}
 }
 .about-value-title{display:block;font-weight:800;color:#0F3D3E}
 .about-quote .about-sign{margin:0 0 12px;color:#C9822F;font-size:.82rem;font-weight:800;letter-spacing:4px}
+
+
+/* --- v30: «وصفات الهنا» window --- */
+main>section#recipes{display:none}
+body[data-view="recipes"] main>section{display:none}
+body[data-view="recipes"] main>section#recipes{display:block}
+body[data-view="recipes"] main>section#budget{display:none}
+@media(max-width:760px){
+  nav.bottom-nav a,nav.bottom-nav button{font-size:.66rem;min-height:60px}
+}
+.recipes-section{margin-top:clamp(24px,3.6vw,40px)}
+.recipes-section>h3{margin:0 0 4px;color:#0F3D3E;font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800}
+.recipes-section>h3::after{content:"";display:block;width:42px;height:3px;border-radius:3px;background:#C9822F;margin-top:8px}
+.recipes-sub{margin:6px 0 14px;color:#4E6F6E;font-weight:600;font-size:clamp(.92rem,1.6vw,1.02rem);line-height:1.8}
+.recipe-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.recipe-card{background:#FBFDFD;border:1px solid #DCEAE9;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.recipe-photo{position:relative;aspect-ratio:4/3;background:#EDF4F3;display:grid;place-items:center;overflow:hidden}
+.recipe-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recipe-photo.no-photo img{display:none}
+.recipe-photo .recipe-ph{width:44px;height:44px;fill:none;stroke:#9DBFBB;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.recipe-info{padding:12px 14px 14px}
+.recipe-info h4{margin:0 0 6px;color:#0F3D3E;font-size:clamp(.95rem,1.6vw,1.05rem);font-weight:800;line-height:1.5}
+.recipe-info p{margin:0;color:#4E6F6E;font-size:clamp(.85rem,1.4vw,.92rem);line-height:1.85}
+.recipes-note{margin-top:clamp(22px,3.4vw,36px);padding:14px 18px;border-radius:16px;background:#EDF4F3;border:1px solid #DCEAE9;color:#0F3D3E;font-weight:700;line-height:1.9;text-align:center}
+.recipes-disclaimer{margin-top:12px;color:#4E6F6E;font-size:.86rem;line-height:1.9;text-align:center}
+@media(max-width:760px){.recipe-grid{grid-template-columns:1fr}}
+.recipes-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 8px}
+@media(max-width:900px){.recipes-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recipe-index-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:18px;background:#FBFDFD;border:1px solid #DCEAE9;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.recipe-index-card:hover{border-color:#C9822F;box-shadow:0 6px 18px rgba(15,61,62,.08)}
+.recipe-index-card svg{width:30px;height:30px;stroke:#C9822F;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.recipe-index-card b{color:#0F3D3E;font-size:1rem;font-weight:800}
+.recipe-index-card span{color:#4E6F6E;font-size:.85rem;font-weight:600;line-height:1.7}
+.recipes-section{scroll-margin-top:80px}
+.recipe-time{display:inline-block;margin:0 0 8px;padding:3px 12px;border-radius:999px;background:#F6EDDD;color:#8A5A1E;font-size:.8rem;font-weight:700}
+.recipe-h{color:#0F3D3E;font-weight:800;font-size:.92rem;margin:6px 0 2px}
+.recipe-ing{color:#4E6F6E;font-size:.88rem;line-height:1.9;margin:0}
+.recipe-method{color:#4E6F6E;font-size:.88rem;line-height:1.9;margin:8px 0 0}
+.recipe-method strong,.recipe-products strong{color:#0F3D3E}
+.recipe-products{margin:10px 0 0;padding-top:10px;border-top:1px dashed #DCEAE9;color:#4E6F6E;font-size:.85rem;line-height:1.9}
+.recipes-closing{margin-top:clamp(24px,3.6vw,40px)}
+.recipes-closing a{color:#C9822F;font-weight:800;text-decoration:none}
+.recipes-closing a:hover{text-decoration:underline}
+.recipes-sign{margin-top:18px;text-align:center;color:#0F3D3E}
+.recipes-sign p{margin:2px 0;line-height:1.9}
+.recipes-sign p:first-child{font-weight:800;font-size:1.05rem}
