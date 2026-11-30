@@ -232,3 +232,7 @@ for (const [id, photo] of Object.entries(productPhotosOliveOil)) {
   for (const option of product.options) if (photo.options[option[3]]) option[4] = photo.options[option[3]];
   product.gallery = photo.gallery;
 }
+
+// Honeycomb gallery survives the white-catalog gallery wipe above.
+const comb = catalogProduct("sku-25");
+if (comb) comb.gallery = ["honeycomb-box-open"];
