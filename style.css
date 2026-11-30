@@ -1134,8 +1134,10 @@ nav.bottom-nav a.active svg,nav.bottom-nav a[aria-current="true"] svg{stroke:#C9
 }
 
 /* --- v29: «من نحن» window --- */
+main>section#about{display:none}
 body[data-view="about"] main>section{display:none}
 body[data-view="about"] main>section#about{display:block}
+body[data-view="about"] main>section#budget{display:none}
 #about{padding:clamp(6px,1.4vw,14px) 0 clamp(30px,4.4vw,56px)}
 .about-wrap{max-width:780px;margin:0 auto}
 .about-hero{text-align:center;padding:clamp(10px,2vw,24px) 0 clamp(6px,1.4vw,14px)}
