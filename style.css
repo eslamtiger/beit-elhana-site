@@ -1234,3 +1234,23 @@ body.menu-open .side-menu{transform:translateX(0)}
   .top .login-link svg{width:20px;height:20px}
   .top-side{gap:6px}
 }
+
+
+/* --- v33: recipes placement options (gated by ?spot=) --- */
+.recipe-card{scroll-margin-top:80px}
+#recipes-banner{display:none}
+body[data-spot="banner"][data-view="home"] #recipes-banner{display:block}
+.recipes-banner-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;background:#0F3D3E;color:#E8F1F0;text-decoration:none;margin:4px 0 8px}
+.recipes-banner-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#C9822F;flex:none}
+.recipes-banner-icon svg{width:24px;height:24px;fill:none;stroke:#07292A;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.recipes-banner-text b{display:block;font-size:1.05rem;font-weight:800}
+.recipes-banner-text i{display:block;font-style:normal;font-size:.85rem;color:#B9D3CE;margin-top:3px;line-height:1.7}
+.recipes-banner-cta{margin-inline-start:auto;background:#C9822F;color:#07292A;font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;white-space:nowrap;flex:none}
+.bn-spot{display:none!important}
+body[data-spot="bar"] .bn-spot{display:flex!important}
+body[data-spot="bar"] nav.bottom-nav{grid-template-columns:repeat(6,1fr)!important}
+.recipes-strip{margin-top:14px;padding-top:12px;border-top:1px dashed #DCEAE9}
+.recipes-strip b{display:block;color:#0F3D3E;font-size:.9rem;font-weight:800;margin-bottom:8px}
+.recipes-strip a{display:inline-block;margin:0 0 6px 6px;padding:5px 12px;border-radius:999px;background:#EDF4F3;color:#0F3D3E;font-size:.82rem;font-weight:700;text-decoration:none}
+.recipes-strip a:hover{background:#DCEAE9}
+.recipes-strip a.recipes-strip-all{background:none;color:#C9822F;font-weight:800}
