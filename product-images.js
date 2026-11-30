@@ -75,6 +75,10 @@ const refreshedProductImages = {
       "honeycomb-box-open"
     ]
   },
+  "sku-77": {
+    "image": "dates-powder-jar",
+    "gallery": []
+  },
   "sku-26": {
     "image": "sidr-white-v2",
     "gallery": [
