@@ -208,9 +208,7 @@ function reviewsBlock(product) {
   const reviews = product.reviews ?? [];
   const ask = whatsappLink("جرّبت " + product.name + " وأود إرسال رأيي:");
   if (!reviews.length) {
-    return `<section class="pp-reviews"><h3>التقييمات</h3>
-      <p class="pp-empty">لا توجد تقييمات لهذا المنتج بعد. إن جرّبته، أرسل رأيك إلى فريق بيت الهنا عبر واتساب وسنضيفه بعد مراجعته.</p>
-      <a class="pp-link" href="${ask}" target="_blank" rel="noopener">أرسل رأيك عبر واتساب</a></section>`;
+    return "";
   }
   const avg = reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length;
   return `<section class="pp-reviews"><h3>التقييمات</h3>
@@ -230,7 +228,7 @@ function showProduct(product, selectedOption) {
     <div class="pp-media"><div id="variant-photo"></div>${badge ? `<span class="pp-badge">${badge}</span>` : ""}</div>
     <div class="pp-main">
     <h2 id="product-title">${product.name}</h2>
-    ${product.reviews?.length ? `<div class="pp-rating">${starRow(product.reviews.reduce((x, r) => x + r.stars, 0) / product.reviews.length)}<a href="#pp-reviews-anchor" class="pp-rating-link">${number.format(product.reviews.length)} تقييم</a></div>` : `<div class="pp-rating pp-rating-none">لا توجد تقييمات بعد</div>`}
+    ${product.reviews?.length ? `<div class="pp-rating">${starRow(product.reviews.reduce((x, r) => x + r.stars, 0) / product.reviews.length)}<a href="#pp-reviews-anchor" class="pp-rating-link">${number.format(product.reviews.length)} تقييم</a></div>` : ""}
     <div class="pp-price"><strong id="variant-price"></strong><s id="variant-old" hidden></s><span class="pp-save" id="variant-save" hidden></span></div>
     <div class="pp-unit" id="variant-unit"></div>
     ${product.content ? `<p class="product-intro">${product.content.intro}</p>` : (product.description ? `<p>${product.description}</p>` : "")}
@@ -246,7 +244,6 @@ function showProduct(product, selectedOption) {
     <div class="pp-lower">
     <section class="pp-specs"><h3>المواصفات</h3>
     <dl class="product-facts">
-      <div><dt>التوفر</dt><dd>يُؤكد مع الفريق عبر واتساب</dd></div>
       <div><dt>العبوة</dt><dd id="spec-size"></dd></div>
       ${product.allergen ? `<div><dt>الحساسية</dt><dd>${product.allergen}</dd></div>` : ""}
     </dl></section>
@@ -546,3 +543,17 @@ document.addEventListener("click", event => {
 
 /* bottom nav: cart */
 get("bn-cart").addEventListener("click", openCart);
+
+/* floats auto-hide while scrolling down so they never cover prices/buttons */
+(function(){
+  var lastY=window.scrollY,ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      if(y>lastY+12&&y>180)document.body.classList.add('floats-hidden');
+      else if(y<lastY-12||y<=180)document.body.classList.remove('floats-hidden');
+      lastY=y;ticking=false;
+    });
+  },{passive:true});
+})();

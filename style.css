@@ -1254,3 +1254,16 @@ body[data-spot="bar"] nav.bottom-nav{grid-template-columns:repeat(6,1fr)!importa
 .recipes-strip a{display:inline-block;margin:0 0 6px 6px;padding:5px 12px;border-radius:999px;background:#EDF4F3;color:#0F3D3E;font-size:.82rem;font-weight:700;text-decoration:none}
 .recipes-strip a:hover{background:#DCEAE9}
 .recipes-strip a.recipes-strip-all{background:none;color:#C9822F;font-weight:800}
+
+/* floating recipes button (like the WhatsApp float, opposite side) */
+.recipes-float{position:fixed;z-index:40;inset-inline-end:16px;bottom:18px;display:flex;align-items:center;gap:8px;background:var(--dark);color:var(--gold);border-radius:100px;padding:13px 18px;box-shadow:0 6px 18px #4E6F6E40;font-weight:700;font-size:.95rem}
+.recipes-float:hover{text-decoration:none;filter:brightness(1.06)}
+.recipes-float svg{width:22px;height:22px}
+@media(max-width:760px){
+  .recipes-float{bottom:78px;padding:11px 14px;font-size:.85rem}
+  .recipes-float svg{width:20px;height:20px}
+  footer{padding-bottom:56px}
+}
+body[data-view="recipes"] .recipes-float{display:none}
+.wa-float,.recipes-float{transition:transform .28s ease}
+body.floats-hidden .wa-float:not(.wa-float-product),body.floats-hidden .recipes-float{transform:translateY(200px)}
