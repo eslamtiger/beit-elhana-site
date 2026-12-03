@@ -1,0 +1,327 @@
+{
+  "updated": "2026-12-03",
+  "style": "Approved close food photography with original package references and corner brand logo",
+  "recipes": [
+    {
+      "id": "recipe-01",
+      "title": "بان كيك الشوفان بالعسل",
+      "image": "assets/recipes/01.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp",
+        "assets/honey-citrus-offer.webp"
+      ]
+    },
+    {
+      "id": "recipe-02",
+      "title": "توست زبدة الفول السوداني والموز",
+      "image": "assets/recipes/02.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-21.webp"
+      ]
+    },
+    {
+      "id": "recipe-03",
+      "title": "الزبادي بالفواكه وميكس البذور",
+      "image": "assets/recipes/03.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-pack-51.webp"
+      ]
+    },
+    {
+      "id": "recipe-04",
+      "title": "فول بالطحينة وزيت الزيتون",
+      "image": "assets/recipes/04.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-05",
+      "title": "فراخ مشوية بتتبيلة بيت الهنا",
+      "image": "assets/recipes/05.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/drive-white-12.webp"
+      ]
+    },
+    {
+      "id": "recipe-06",
+      "title": "مكرونة بالبشاميل بدقيق الشوفان",
+      "image": "assets/recipes/06.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-07",
+      "title": "صينية الخضار بزيت الزيتون والزعتر",
+      "image": "assets/recipes/07.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-pack-8.webp"
+      ]
+    },
+    {
+      "id": "recipe-08",
+      "title": "كفتة بدقيق الشوفان",
+      "image": "assets/recipes/08.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-09",
+      "title": "جبنة بالزعتر وزيت الزيتون",
+      "image": "assets/recipes/09.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-pack-8.webp"
+      ]
+    },
+    {
+      "id": "recipe-10",
+      "title": "حمص بالطحينة على الطريقة الشامية",
+      "image": "assets/recipes/10.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-11",
+      "title": "شوربة العدس بدقيق الشوفان",
+      "image": "assets/recipes/11.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-12",
+      "title": "بطاطس مشوية بصوص الطحينة",
+      "image": "assets/recipes/12.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-13",
+      "title": "السلطة المتوسطية بزيت الزيتون",
+      "image": "assets/recipes/13.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/drive-white-12.webp"
+      ]
+    },
+    {
+      "id": "recipe-14",
+      "title": "سلطة الجزر بالعسل والبذور",
+      "image": "assets/recipes/14.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-pack-51.webp"
+      ]
+    },
+    {
+      "id": "recipe-15",
+      "title": "سلطة الحمص بالخضروات",
+      "image": "assets/recipes/15.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/drive-white-12.webp"
+      ]
+    },
+    {
+      "id": "recipe-16",
+      "title": "سلطة البنجر بصوص الطحينة",
+      "image": "assets/recipes/16.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-17",
+      "title": "صوص العسل والمستردة",
+      "image": "assets/recipes/17.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/honey-citrus-offer.webp"
+      ]
+    },
+    {
+      "id": "recipe-18",
+      "title": "صوص الطحينة الكريمي",
+      "image": "assets/recipes/18.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-19",
+      "title": "صوص زبدة الفول السوداني الآسيوي",
+      "image": "assets/recipes/19.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-21.webp"
+      ]
+    },
+    {
+      "id": "recipe-20",
+      "title": "تغميسة الزعتر وزيت الزيتون",
+      "image": "assets/recipes/20.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-pack-8.webp"
+      ]
+    },
+    {
+      "id": "recipe-21",
+      "title": "كرات الطاقة بالشوفان والتمر",
+      "image": "assets/recipes/21.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-21.webp"
+      ]
+    },
+    {
+      "id": "recipe-22",
+      "title": "ألواح الشوفان والعسل",
+      "image": "assets/recipes/22.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/honey-citrus-offer.webp"
+      ]
+    },
+    {
+      "id": "recipe-23",
+      "title": "شرائح التفاح بزبدة الفول السوداني",
+      "image": "assets/recipes/23.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-21.webp"
+      ]
+    },
+    {
+      "id": "recipe-24",
+      "title": "كراكرز الشوفان والزعتر",
+      "image": "assets/recipes/24.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-25",
+      "title": "كوكيز دقيق اللوز",
+      "image": "assets/recipes/25.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/drive-white-11.webp"
+      ]
+    },
+    {
+      "id": "recipe-26",
+      "title": "كيك الشوكولاتة بدقيق الشوفان",
+      "image": "assets/recipes/26.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-27",
+      "title": "تمر محشو بالطحينة والشوكولاتة",
+      "image": "assets/recipes/27.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/tahini-350.webp"
+      ]
+    },
+    {
+      "id": "recipe-28",
+      "title": "مافن الموز والشوفان",
+      "image": "assets/recipes/28.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-66.webp"
+      ]
+    },
+    {
+      "id": "recipe-29",
+      "title": "هوت شوكليت بالكاكاو الطبيعي",
+      "image": "assets/recipes/29.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/honey-citrus-offer.webp"
+      ]
+    },
+    {
+      "id": "recipe-30",
+      "title": "سموثي الموز وزبدة الفول السوداني",
+      "image": "assets/recipes/30.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/pack-21.webp"
+      ]
+    },
+    {
+      "id": "recipe-31",
+      "title": "مشروب الليمون والعسل والنعناع",
+      "image": "assets/recipes/31.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/honey-citrus-offer.webp"
+      ]
+    },
+    {
+      "id": "recipe-32",
+      "title": "اللبن بالقرفة وبودرة التمر",
+      "image": "assets/recipes/32.webp",
+      "width": 1200,
+      "height": 900,
+      "product_references": [
+        "assets/white-catalog-sku-80.webp"
+      ]
+    }
+  ]
+}
