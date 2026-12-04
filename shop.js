@@ -776,10 +776,16 @@ get("bn-cart").addEventListener("click", openCart);
 
   function copyLink(url) {
     var done = function (ok) { toast(ok ? "تم نسخ رابط الوصفة" : "تعذر النسخ. الرابط: " + url); };
+    var settled = false;
+    var timer = setTimeout(function () { if (settled) return; settled = true; legacyCopy(url, done); }, 500);
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { legacyCopy(url, done); });
+      navigator.clipboard.writeText(url).then(
+        function () { if (settled) return; settled = true; clearTimeout(timer); done(true); },
+        function () { if (settled) return; settled = true; clearTimeout(timer); legacyCopy(url, done); });
       return;
     }
+    settled = true;
+    clearTimeout(timer);
     legacyCopy(url, done);
   }
 
