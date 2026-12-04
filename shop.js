@@ -557,3 +557,312 @@ get("bn-cart").addEventListener("click", openCart);
     });
   },{passive:true});
 })();
+
+/* ===== v35: recipes section — chips, pagination, cards, recipe dialog, share ===== */
+(function () {
+  if (typeof recipes === "undefined" || !recipes.length) return;
+  var PAGE = 12;
+  var catLabel = new Map(recipeCategories.map(function (c) { return [c[0], c[1]]; }));
+  var byId = new Map(recipes.map(function (r) { return [r.id, r]; }));
+  var filter = "all", pageNo = 1, query = "", openId = null, tab = "ingredients", qty = {};
+
+  var cards = get("recipe-cards");
+  var chips = get("recipe-chips");
+  var pager = get("recipe-pager");
+  var empty = get("recipe-empty");
+  var dialog = get("recipe-dialog");
+  var dbody = get("recipe-dialog-body");
+  var shareMenu = get("recipe-share-menu");
+  if (!cards || !dialog) return;
+
+  var entryOf = function (id) {
+    var p = catalog.get(id);
+    if (!p || !p.options || !p.options.length) return null;
+    var opt = p.options[0];
+    return { key: skuFor(p, opt), product: p, option: opt };
+  };
+  var entriesOf = function (r) {
+    return r.products.map(entryOf).filter(function (e) { return e && variants.has(e.key); });
+  };
+  var countLabel = function (n) { return n === 1 ? "منتج واحد" : n === 2 ? "منتجان" : number.format(n) + " منتجات"; };
+  var urlOf = function (id) { return location.origin + location.pathname + "#recipe=" + id; };
+
+  var cartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>';
+  var shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1"/></svg>';
+  var dishIcon = '<svg class="recipe-ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12v-2M10.5 10h3"/></svg>';
+
+  function cardHTML(r) {
+    var n = entriesOf(r).length;
+    return '<article class="recipe-tile" id="tile-' + r.id + '">' +
+      '<div class="recipe-tile-photo"><img src="' + r.photo + '" alt="' + r.title + '" loading="lazy" onerror="this.parentNode.classList.add(\'no-photo\')">' + dishIcon +
+        '<span class="recipe-tile-num">' + number.format(r.num) + '</span></div>' +
+      '<div class="recipe-tile-body">' +
+        '<h4>' + r.title + '</h4>' +
+        '<p class="recipe-tile-count">' + (n ? countLabel(n) + ' من بيت الهنا' : 'وصفة من مطبخ الهنا') + '</p>' +
+        '<button type="button" class="recipe-add" data-recipe-add="' + r.id + '">' + cartIcon + 'أضف منتجات الوصفة للسلة</button>' +
+        '<div class="recipe-tile-foot">' +
+          '<button type="button" class="recipe-open" data-recipe-open="' + r.id + '">عرض الوصفة <span aria-hidden="true">←</span></button>' +
+          '<button type="button" class="recipe-share-btn" data-recipe-share="' + r.id + '">' + shareIcon + 'شارك الوصفة مع من تحب</button>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function kidsHTML() {
+    return '<article class="recipe-tile recipe-tile-kids" id="recipe-kids">' +
+      '<span class="kids-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3zM7 10V8a5 5 0 0 1 10 0v2M9 5.5V3.5M15 5.5V3.5"/></svg></span>' +
+      '<h4>وصفات الأطفال</h4><span class="kids-soon">قريبًا</span><p>أفكار لوجبات الصغار</p></article>';
+  }
+
+  function visible() {
+    var q = query.trim().toLowerCase();
+    return recipes.filter(function (r) {
+      if (filter !== "all" && r.cat !== filter) return false;
+      if (!q) return true;
+      var hay = [r.title].concat(r.ings.map(function (i) { return i.t; }))
+        .concat(r.products.map(function (s) { return variants.has(s) ? variants.get(s).product.name : ""; })).join(" ");
+      return hay.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderChips() {
+    var html = recipeCategories.map(function (c) {
+      return '<button type="button" class="recipe-chip' + (c[0] === filter ? " on" : "") + '" data-recipe-cat="' + c[0] + '" aria-pressed="' + (c[0] === filter) + '">' + c[1] + '</button>';
+    });
+    html.push('<button type="button" class="recipe-chip recipe-chip-soon" data-recipe-soon="1" aria-pressed="false">وصفات الأطفال<span class="soon-badge">قريباً</span></button>');
+    chips.innerHTML = html.join("");
+  }
+
+  function renderPager(count) {
+    if (count <= 1) { pager.hidden = true; pager.innerHTML = ""; return; }
+    pager.hidden = false;
+    var html = ['<button type="button" data-recipe-page="' + (pageNo - 1) + '"' + (pageNo === 1 ? " disabled" : "") + '>السابق</button>'];
+    for (var p = 1; p <= count; p++) {
+      html.push('<button type="button" data-recipe-page="' + p + '" class="' + (p === pageNo ? "on" : "") + '"' + (p === pageNo ? ' aria-current="page"' : "") + '>' + number.format(p) + '</button>');
+    }
+    html.push('<button type="button" data-recipe-page="' + (pageNo + 1) + '"' + (pageNo === count ? " disabled" : "") + '>التالي</button>');
+    pager.innerHTML = html.join("");
+  }
+
+  function render() {
+    var list = visible();
+    var pages = [];
+    if (list.length) {
+      var first = list.length > PAGE ? PAGE - 1 : list.length;
+      pages.push(list.slice(0, first));
+      for (var i = first; i < list.length; i += PAGE) pages.push(list.slice(i, i + PAGE));
+    }
+    if (!pages.length) pages.push([]);
+    if (pageNo > pages.length) pageNo = pages.length;
+    if (pageNo < 1) pageNo = 1;
+    var current = pages[pageNo - 1];
+    var html = current.map(cardHTML);
+    if (pageNo === 1 && current.length) html.push(kidsHTML());
+    cards.innerHTML = html.join("");
+    empty.hidden = !!current.length;
+    renderChips();
+    renderPager(pages.length);
+  }
+
+  function totalOf(r) {
+    return entriesOf(r).reduce(function (sum, e) { return sum + e.option[1] * (qty[e.key] || 0); }, 0);
+  }
+  function updateTotal() {
+    var el = get("rd-total");
+    var r = byId.get(openId);
+    if (!el || !r) return;
+    var units = entriesOf(r).reduce(function (c, e) { return c + (qty[e.key] || 0); }, 0);
+    el.textContent = units ? "إجمالي منتجات الوصفة: " + money(totalOf(r)) : "اختر كمية منتج واحد على الأقل";
+  }
+
+  function panelHTML(r) {
+    var ings = r.ings.map(function (i) {
+      var linked = i.sku ? entryOf(i.sku) : null;
+      return '<li class="rd-ing' + (linked ? " has-product" : "") + '">' + i.t +
+        (linked ? '<a class="rd-ing-link" data-product="' + linked.product.id + '" href="' + productHash(linked.product.id) + '">' + linked.product.name + ' ←</a>' : "") + '</li>';
+    }).join("");
+    var prods = entriesOf(r).map(function (v) {
+      var key = v.key, p = v.product;
+      return '<div class="rd-product">' +
+        '<div class="rd-product-photo">' + photo(p.image) + '</div>' +
+        '<div class="rd-product-copy"><strong>' + p.name + '</strong><small>' + v.option[0] + ' · ' + money(v.option[1]) + '</small>' +
+          '<div class="rd-qty" role="group" aria-label="كمية ' + p.name + '">' +
+            '<button type="button" data-rd-qty="' + key + '" data-step="-1" aria-label="تقليل كمية ' + p.name + '">−</button>' +
+            '<span data-rd-qty-val="' + key + '">' + number.format(qty[key] || 0) + '</span>' +
+            '<button type="button" data-rd-qty="' + key + '" data-step="1" aria-label="زيادة كمية ' + p.name + '">+</button>' +
+          '</div></div>' +
+        '<a class="rd-product-link" data-product="' + p.id + '" href="' + productHash(p.id) + '">شوف المنتج ←</a>' +
+      '</div>';
+    }).join("") || '<p class="rd-none">لا توجد منتجات من بيت الهنا مرتبطة بهذه الوصفة.</p>';
+    return '<div class="rd-panel" id="rd-panel-ingredients" role="tabpanel" aria-labelledby="rd-tab-ingredients"' + (tab === "ingredients" ? "" : " hidden") + '><ul class="rd-ings">' + ings + '</ul></div>' +
+      '<div class="rd-panel" id="rd-panel-method" role="tabpanel" aria-labelledby="rd-tab-method"' + (tab === "method" ? "" : " hidden") + '><p class="rd-method">' + r.method + '</p></div>' +
+      '<div class="rd-panel" id="rd-panel-products" role="tabpanel" aria-labelledby="rd-tab-products"' + (tab === "products" ? "" : " hidden") + '><div class="rd-products">' + prods + '</div></div>';
+  }
+
+  function dialogHTML(r) {
+    var tabs = [["ingredients", "المكونات"], ["method", "الطريقة"], ["products", "المنتجات"]];
+    return '<div class="rd-hero"><img src="' + r.photo + '" alt="' + r.title + '" loading="lazy" onerror="this.parentNode.classList.add(\'no-photo\')">' + dishIcon + '</div>' +
+      '<div class="rd-head"><h3 id="recipe-dialog-title">' + r.title + '</h3><p class="rd-meta"><span>' + (catLabel.get(r.cat) || "") + '</span><span>الوقت: ' + r.time + '</span><span>' + countLabel(entriesOf(r).length) + ' من بيت الهنا</span></p></div>' +
+      '<div class="rd-tabs" role="tablist">' + tabs.map(function (t) {
+        return '<button type="button" role="tab" id="rd-tab-' + t[0] + '" aria-selected="' + (t[0] === tab) + '" aria-controls="rd-panel-' + t[0] + '" class="rd-tab' + (t[0] === tab ? " on" : "") + '" data-rd-tab="' + t[0] + '">' + t[1] + '</button>';
+      }).join("") + '</div>' +
+      panelHTML(r) +
+      '<div class="rd-foot"><p class="rd-total" id="rd-total"></p>' +
+        '<button type="button" class="recipe-add" data-rd-add="' + r.id + '">' + cartIcon + 'أضف منتجات الوصفة للسلة</button>' +
+        '<button type="button" class="recipe-share-btn rd-share" data-recipe-share="' + r.id + '">' + shareIcon + 'شارك الوصفة مع من تحب</button>' +
+      '</div>';
+  }
+
+  function openRecipe(id) {
+    var r = byId.get(id);
+    if (!r) return;
+    openId = id; tab = "ingredients"; qty = {};
+    entriesOf(r).forEach(function (e) { qty[e.key] = 1; });
+    dbody.innerHTML = dialogHTML(r);
+    updateTotal();
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function setTab(next) {
+    tab = next;
+    ["ingredients", "method", "products"].forEach(function (name) {
+      var btn = get("rd-tab-" + name), panel = get("rd-panel-" + name);
+      if (btn) { btn.classList.toggle("on", name === tab); btn.setAttribute("aria-selected", String(name === tab)); }
+      if (panel) panel.hidden = name !== tab;
+    });
+  }
+
+  function addToCart(id, quantities) {
+    var r = byId.get(id);
+    if (!r) return 0;
+    var added = 0;
+    entriesOf(r).forEach(function (e) {
+      var key = e.key;
+      var want = quantities ? (quantities[key] || 0) : 1;
+      if (want <= 0) return;
+      var current = cart[key] || 0;
+      var next = Math.min(current + want, 99);
+      if (next === current) return;
+      cart[key] = next;
+      added += 1;
+    });
+    if (added) saveCart();
+    return added;
+  }
+
+  function closeShare() { shareMenu.hidden = true; }
+
+  function openShare(id, anchor) {
+    shareMenu.dataset.recipe = id;
+    var host = (anchor.closest && anchor.closest("dialog")) || document.body;
+    if (shareMenu.parentNode !== host) host.appendChild(shareMenu);
+    shareMenu.hidden = false;
+    shareMenu.style.visibility = "hidden";
+    shareMenu.style.top = "0px";
+    shareMenu.style.left = "0px";
+    var box = shareMenu.getBoundingClientRect();
+    var w = box.width || 180, h = box.height || 152;
+    var r = anchor.getBoundingClientRect();
+    var vw = Math.min(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 360;
+    var vh = Math.min(window.innerHeight || 0, document.documentElement.clientHeight || 0) || 720;
+    var top = r.bottom + 8;
+    var left = r.left + (r.width / 2) - (w / 2);
+    left = Math.max(8, Math.min(left, vw - w - 8));
+    if (top + h > vh - 8) top = Math.max(8, Math.min(r.top - h - 8, vh - h - 8));
+    shareMenu.style.top = top + "px";
+    shareMenu.style.left = left + "px";
+    shareMenu.style.visibility = "visible";
+  }
+
+  function copyLink(url) {
+    var done = function (ok) { toast(ok ? "تم نسخ رابط الوصفة" : "تعذر النسخ. الرابط: " + url); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { legacyCopy(url, done); });
+      return;
+    }
+    legacyCopy(url, done);
+  }
+
+  function legacyCopy(url, done) {
+    var ta = document.createElement("textarea");
+    ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); done(ok);
+  }
+
+  function doShare(kind) {
+    var r = byId.get(shareMenu.dataset.recipe);
+    if (!r) return;
+    var url = urlOf(r.id);
+    if (kind === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(r.title + " — وصفة من بيت الهنا\n" + url), "_blank", "noopener");
+    else if (kind === "fb") window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener");
+    else copyLink(url);
+    closeShare();
+  }
+
+  function topOfView() {
+    document.body.setAttribute("data-view", "recipes");
+    window.scrollTo({ top: 0 });
+    requestAnimationFrame(function () { window.scrollTo({ top: 0 }); });
+    setTimeout(function () { window.scrollTo({ top: 0 }); }, 90);
+  }
+
+  function syncFromUrl() {
+    var m = /^#recipe=(r\d{2})$/.exec(location.hash);
+    if (!m || !byId.has(m[1])) return;
+    topOfView();
+    openRecipe(m[1]);
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest ? event.target.closest("[data-recipe-cat],[data-recipe-page],[data-recipe-add],[data-recipe-open],[data-recipe-share],[data-recipe-soon],[data-rd-tab],[data-rd-qty],[data-rd-add],[data-share]") : null;
+    if (!el) { if (!shareMenu.hidden) closeShare(); return; }
+    var d = el.dataset;
+    if (d.recipeCat) { filter = d.recipeCat; pageNo = 1; render(); return; }
+    if (d.recipePage) {
+      pageNo = Number(d.recipePage);
+      render();
+      cards.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
+    if (d.recipeSoon) {
+      var kids = get("recipe-kids");
+      if (kids) kids.scrollIntoView({ block: "center", behavior: "smooth" });
+      toast("وصفات الأطفال قريبًا");
+      return;
+    }
+    if (d.recipeOpen) { openRecipe(d.recipeOpen); return; }
+    if (d.recipeAdd) { toast(addToCart(d.recipeAdd) ? "تمت إضافة منتجات الوصفة إلى السلة" : "هذه المنتجات في السلة بالكمية القصوى"); return; }
+    if (d.rdAdd) { toast(addToCart(openId, qty) ? "تمت إضافة منتجات الوصفة إلى السلة" : "اختر كمية أولًا"); return; }
+    if (d.rdTab) { setTab(d.rdTab); return; }
+    if (d.rdQty) {
+      var key = d.rdQty;
+      qty[key] = Math.min(Math.max((qty[key] || 0) + Number(d.step), 0), 99);
+      var span = dbody.querySelector('[data-rd-qty-val="' + key + '"]');
+      if (span) span.textContent = number.format(qty[key]);
+      updateTotal();
+      return;
+    }
+    if (d.recipeShare) { openShare(d.recipeShare, el); return; }
+    if (d.share) { doShare(d.share); return; }
+  });
+
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !shareMenu.hidden) closeShare(); });
+  window.addEventListener("scroll", function () { if (!shareMenu.hidden) closeShare(); }, { passive: true });
+  window.addEventListener("resize", function () { if (!shareMenu.hidden) closeShare(); });
+
+  var search = get("recipe-search");
+  if (search) search.addEventListener("input", function () { query = search.value; pageNo = 1; render(); });
+
+  dialog.addEventListener("close", function () {
+    openId = null;
+    if (/^#recipe=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  });
+
+  window.addEventListener("hashchange", syncFromUrl);
+  if (location.hash === "#recipes") topOfView();
+  render();
+  syncFromUrl();
+})();
