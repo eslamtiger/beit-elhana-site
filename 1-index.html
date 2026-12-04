@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="بيت الهنا: اختيارات طبيعية للفطور والوجبات الخفيفة والمطبخ. عسل وزيوت ومكسرات وأكثر. اطلب عبر الإنترنت مع الدفع عند الاستلام.">
+<meta name="theme-color" content="#E8F1F0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="بيت الهنا">
+<meta property="og:title" content="بيت الهنا | المتجر">
+<meta property="og:description" content="اختيارات تطمئن إليها وطعم يحبه أهل البيت">
+<meta property="og:image" content="https://bayt-elhana-shop.gptpay001.chatgpt.site/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bayt-elhana-shop.gptpay001.chatgpt.site/assets/og-image.jpg">
+<title>بيت الهنا | المتجر</title>
+<link rel="stylesheet" href="style.css?v=redesign-35">
+<script src="catalog.js?v=fresh-20" defer></script>
+<script src="product-images.js?v=white-catalog-21" defer></script>
+<script src="product-content.js" defer></script>
+<script src="recipes.js?v=recipes-1" defer></script>
+<script src="shop.js?v=redesign-24" defer></script>
+<script src="budget.js" defer></script>
+</head>
+<body data-view="home">
+
+<header id="top">
+  <div class="wrap top">
+    <div class="top-side"><button type="button" id="menu-btn" class="menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="side-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button type="button" id="open-login" class="login-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button></div>
+    <a class="brand" href="#" aria-label="بيت الهنا، الرئيسية"><img class="brand-logo" src="assets/brand.webp" alt="" width="58" height="58" fetchpriority="high" decoding="async"><span>بيت الهنا<small>BAYT EL HANA</small></span></a>
+    <button id="open-cart" class="cart-trigger" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 10h9.800l2-7.500H6.600M9.500 19.500a1.200 1.200 0 1 0 .01 0M16.500 19.500a1.200 1.200 0 1 0 .01 0"/></svg><span id="cart-count">٠</span></button>
+  </div>
+</header>
+<div class="menu-overlay" id="menu-overlay"></div>
+<aside class="side-menu" id="side-menu" aria-label="القائمة">
+  <div class="side-menu-head">
+    <img class="brand-logo" src="assets/brand.webp" alt="بيت الهنا" width="44" height="44" loading="lazy" decoding="async">
+    <button type="button" id="menu-close" class="menu-close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav>
+    <a href="#recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M10 3v7M8 10v11M8 3v18" stroke-linecap="round"/><path d="M16 3c-1.800 1.800-2.500 4-2.500 6 0 1.800 1 3 2.500 3v9"/></svg><span>وصفات الهنا</span></a>
+    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>من نحن</span></a>
+  </nav>
+</aside>
+<div class="searchbar wrap" role="search"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" id="search" placeholder="ابحث عن منتج: عسل، زيت، مكسرات" aria-label="البحث عن منتج" autocomplete="off"></label><div id="search-sugg" role="listbox" aria-label="اقتراحات البحث" hidden></div></div>
+<main class="wrap">
+  <section class="hero-clean" id="hero" aria-labelledby="hero-slogan">
+    <img class="hero-logo" src="assets/brand.webp" alt="بيت الهنا" width="124" height="114" fetchpriority="high" decoding="async">
+    <h1 class="hero-slogan" id="hero-slogan">من خيرات الأرض الطيبة</h1>
+  </section>
+  <section id="categories" aria-labelledby="category-title">
+    <div class="section-head"><h2 id="category-title">تسوّق حسب القسم</h2></div>
+    <div class="category-grid" id="category-grid"></div>
+  </section>
+  <section id="recipes-banner" aria-labelledby="recipes-banner-title">
+    <div class="wrap">
+      <a class="recipes-banner-card" href="#recipes">
+        <span class="recipes-banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12v-2M10.5 10h3"/></svg></span>
+        <span class="recipes-banner-text"><b id="recipes-banner-title">وصفات من بيت الهنا</b><i>من خيرات الأرض الطيبة… لأشهى الوصفات على سفرتكم.</i></span>
+        <span class="recipes-banner-cta">اكتشفوا الوصفات</span>
+      </a>
+    </div>
+  </section>
+  <section id="featured" aria-labelledby="featured-title">
+    <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
+    <div class="featured-grid" id="featured-products"></div>
+  </section>
+  <section id="honey-offers" aria-labelledby="honey-offers-title">
+    <div class="section-head"><h2 id="honey-offers-title">عروض العسل</h2></div>
+    <div class="offer-grid" id="offer-grid"></div>
+  </section>
+  <section class="budget budget-lite" id="budget" aria-labelledby="budget-title">
+    <div class="section-head"><h2 id="budget-title">تسوق حسب ميزانيتك</h2></div>
+    <div class="budget-strip">
+      <div class="budget-strip-head">
+        <label for="budget-range">ميزانيتك للمنتجات</label>
+        <output id="budget-out" for="budget-range">٥٠٠ ج.م.</output>
+      </div>
+      <input type="range" id="budget-range" min="100" max="2000" step="25" value="500" aria-describedby="budget-feedback">
+      <div class="range-marks" aria-hidden="true"><span>١٠٠ ج.م.</span><span>٢٠٠٠ ج.م.</span></div>
+    </div>
+    <div id="budget-needs" class="budget-stars" role="group" aria-label="أقسام التشكيلة"></div>
+    <dl id="budget-totals" hidden>
+      <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
+      <div><dt>التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
+      <div><dt id="budget-remaining-label">المتبقي من ميزانيتك</dt><dd id="budget-remaining"></dd></div>
+    </dl>
+    <p id="budget-feedback" role="status"></p>
+    <ul id="budget-lines"></ul>
+    <div class="budget-actions">
+      <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة إلى السلة</button>
+      <button class="secondary" id="budget-reset" type="button" hidden>عودة إلى الاقتراح الأصلي</button>
+    </div>
+    <div class="budget-legacy" hidden aria-hidden="true">
+      <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off" tabindex="-1">
+      <label for="budget-size">حجم العبوة</label>
+      <select id="budget-size" tabindex="-1"><option value="">أي حجم</option><option value="small">عبوات أصغر</option><option value="large">عبوات أكبر</option></select>
+      <details class="budget-exclusions"><summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
+        <fieldset><legend>الفئات المستبعدة</legend><div id="budget-excluded-categories" class="budget-choices"></div></fieldset>
+        <div class="budget-exclude-product"><label for="budget-exclude-product" class="budget-label">استبعد منتجًا بكل أحجامه</label><select id="budget-exclude-product"></select></div>
+        <ul id="budget-excluded-products"></ul>
+      </details>
+      <div id="budget-add-choice" hidden><label for="budget-add-choice-select">اختر عبوة تناسب المتبقي</label><select id="budget-add-choice-select"></select><button class="secondary" id="budget-add-item" type="button" disabled>أضف إلى التشكيلة</button></div>
+      <div class="budget-meter" aria-hidden="true"><div id="budget-meter-fill"></div></div>
+    </div>
+  </section>
+  <section class="locations" id="locations" aria-labelledby="locations-title">
+    <div class="section-head"><h2 id="locations-title">فروعنا ومواعيد العمل</h2></div>
+    <div class="locations-map-wrap">
+      <iframe id="locations-map" class="locations-map" src="https://maps.google.com/maps?q=30.0150,31.2500&z=10&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة فروع بيت الهنا"></iframe>
+      <ul class="branch-list" id="branch-list">
+        <li><button type="button" class="branch-btn" data-map="https://maps.google.com/maps?q=29.976561,30.954201&z=16&hl=ar&output=embed" data-link="https://maps.google.com/?q=29.976561,30.954201"><strong>بازار درة</strong><span class="branch-area">6 أكتوبر</span><span class="branch-address">فاميلي مول، الدور الأول، أمام جهاز مدينة 6 أكتوبر</span></button></li>
+        <li><button type="button" class="branch-btn" data-map="https://maps.google.com/maps?q=Joud+Bazaar,+7+Farid+Shawki,+Agouza,+Giza&z=16&hl=ar&output=embed" data-link="https://maps.app.goo.gl/HEF29zf48esUnwB49"><strong>جود بازار</strong><span class="branch-area">المهندسين</span><span class="branch-address">٧ شارع فريد شوقي، متفرع من شارع جول جمال</span></button></li>
+        <li><button type="button" class="branch-btn" data-map="https://maps.google.com/maps?q=30.055576,31.465332&z=16&hl=ar&output=embed" data-link="https://maps.google.com/?q=30.055576,31.465332"><strong>دو بازار</strong><span class="branch-area">التجمع الأول</span><span class="branch-address">فيلا ٢١٣ البنفسج ٦، البوابة الجانبية</span></button></li>
+        <li><button type="button" class="branch-btn" data-map="https://maps.google.com/maps?q=Blue+Mall,+New+Cairo&z=16&hl=ar&output=embed" data-link="https://maps.app.goo.gl/knQAiE7dMqUKvfQr9"><strong>بازار البخاري</strong><span class="branch-area">التجمع الخامس</span><span class="branch-address">بلو مول، بجوار معاهد البخاري، البوابة الرئيسية</span></button></li>
+        <li><button type="button" class="branch-btn" data-map="https://maps.google.com/maps?q=29.973222,31.307917&z=16&hl=ar&output=embed" data-link="https://www.google.com/maps/search/?api=1&query=29.973222,31.307917"><strong>روعة بازار</strong><span class="branch-area">المعادي</span><span class="branch-address">٨١٥٢ ش د. أشرف البدري، أمام نهاية سور الجيش</span></button></li>
+      </ul>
+      <p><a class="secondary" id="branch-ext-link" href="https://maps.google.com/?q=30.0150,31.2500" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></p>
+    </div>
+  </section>
+  <section class="help" id="help" aria-labelledby="help-title">
+    <h2 id="help-title">خدمة العملاء</h2>
+    <details><summary>الطلب والتوصيل</summary><p>جهّز السلة وافتح واتساب لإرسال الملخص. يراجع فريق بيت الهنا التوفر وتكلفة التوصيل والمدة معك قبل التأكيد.</p></details>
+    <details><summary>إذا وصل المنتج تالفًا أو مختلفًا عن الطلب</summary><p>تواصل مع فريق بيت الهنا عبر واتساب وأرسل بيانات الطلب وصورة العبوة أو المنتج ليراجع الفريق الحالة ويُبلغك بالخطوة المناسبة.</p></details>
+    <a class="secondary" href="https://wa.me/201556099092" target="_blank" rel="noopener">واتساب بيت الهنا <bdi>01556099092</bdi></a>
+  </section>
+  <section class="steps steps-icons" id="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">اطلب في ٣ خطوات</h2>
+    <ol>
+      <li><a href="https://wa.me/201556099092" target="_blank" rel="noopener"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3.5 20.5l1.6-4.2a8.5 8.5 0 1 1 15.4-4.7z"/><path d="M9.2 9.1c.4 2.1 2.2 4 4.3 4.4l1-1.3 1.7.7-.5 1.5c-2.4.6-6-2.2-7.1-5l1.4-.6z"/></svg></span><span>اختار منتجاتك</span></a></li>
+      <li><a href="tel:+201556099092"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.5h2.9l1.3 3.4-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.4 1.3v2.9a1.5 1.5 0 0 1-1.6 1.5C11.4 17.4 6.6 12.6 5 5.1a1.5 1.5 0 0 1 1.4-1.6z"/></svg></span><span>فريقنا هيتواصل معاك</span></a></li>
+      <li><span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.6" cy="17.6" r="2.6"/><circle cx="18.4" cy="17.6" r="2.6"/><path d="M8.2 17.6h7.6M13.8 6.4h3.1l1.5 8.4M10.4 9.6h3.4M7.8 17.6l2.2-6.4"/></svg></span><span>الأوردر في الطريق</span></span></li>
+    </ol>
+    <a class="steps-cta" href="https://wa.me/201556099092" target="_blank" rel="noopener">ابدأ الطلب عبر واتساب</a>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <div class="about-wrap">
+      <div class="about-hero">
+        <h2 class="about-title" id="about-title">من نحن | بيت الهنا</h2>
+        <p class="about-tagline">لأن كل بيت يستحق اختيارات أفضل</p>
+      </div>
+      <div class="about-body" id="about-body">
+        <p>في بيت الهنا، نؤمن بأن الاهتمام بمن نحب يبدأ من أبسط تفاصيل حياتنا اليومية، ومن الاختيارات التي نضعها على سفرتنا كل يوم.</p>
+        <p>بيت الهنا علامة تجارية مصرية متخصصة في الأغذية الطبيعية والاختيارات الغذائية الصحية، نسعى من خلالها إلى تقديم منتجات تجمع بين جودة المكونات، وطيب المذاق، والثقة في الاختيار.</p>
+        <p>نعمل بعناية على انتقاء منتجاتنا ومصادرها، ونهتم بتفاصيلها، بدايةً من اختيار المكونات وحتى وصولها إلى بيوتكم، لأننا نؤمن بأن الجودة ليست مجرد ميزة إضافية، بل هي أساس كل ما نقدمه.</p>
+        <div class="about-block">
+          <h3>ماذا نقدم؟</h3>
+          <p>نقدم مجموعة متنوعة من المنتجات الغذائية المختارة بعناية، التي تلبي احتياجات الأسرة وتساعدها على اتخاذ اختيارات غذائية أفضل في حياتها اليومية.</p>
+          <p>من زيوت الزيتون والعسل الطبيعي والسمن البلدي، إلى زبدة المكسرات والبذور والحبوب وبدائل الدقيق والسكر والخلطات الطبيعية، نحرص على تقديم اختيارات متنوعة تجمع بين الجودة والمذاق وسهولة الاستخدام.</p>
+          <p>ونسعى دائمًا إلى تطوير منتجاتنا وتقديم حلول غذائية مبتكرة تناسب احتياجات الحياة اليومية، وتجعل الاهتمام بجودة الغذاء أكثر سهولة ومتعة.</p>
+        </div>
+        <div class="about-block">
+          <h3>ما الذي يميزنا؟</h3>
+          <ul class="about-values">
+            <li><span class="about-num">١</span><span><span class="about-value-title">العناية بالاختيار</span><p>نهتم بمصادر منتجاتنا ومكوناتها ومواصفاتها.</p></span></li>
+            <li><span class="about-num">٢</span><span><span class="about-value-title">الالتزام بالجودة</span><p>نحرص على الجودة في مختلف مراحل اختيار المنتجات وتجهيزها وتقديمها.</p></span></li>
+            <li><span class="about-num">٣</span><span><span class="about-value-title">الأمانة والشفافية</span><p>نؤمن بحق عملائنا في معرفة ما يشترونه وما يقدمونه لأسرهم.</p></span></li>
+            <li><span class="about-num">٤</span><span><span class="about-value-title">التوازن بين الجودة والمذاق</span><p>لأن الاختيارات الغذائية الأفضل لا تعني التخلي عن الاستمتاع بالطعام.</p></span></li>
+            <li><span class="about-num">٥</span><span><span class="about-value-title">التطوير المستمر</span><p>نستمع إلى عملائنا ونسعى دائمًا إلى تقديم ما يلبي احتياجاتهم وتطلعاتهم.</p></span></li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h3>رؤيتنا</h3>
+          <p>أن يكون بيت الهنا اسمًا موثوقًا في كل بيت، ووجهة مفضلة لمن يبحث عن الأغذية الطبيعية والاختيارات الغذائية الأفضل، وأن نساهم في تعزيز ثقافة الاهتمام بجودة الغذاء في المجتمع.</p>
+        </div>
+        <div class="about-block">
+          <h3>رسالتنا</h3>
+          <p>أن نجعل الاختيارات الغذائية الأفضل جزءًا سهلًا وممتعًا من حياة كل أسرة، من خلال منتجات مختارة بعناية، ومعلومات واضحة، وتجربة شراء تقوم على الثقة والاهتمام.</p>
+        </div>
+        <div class="about-block">
+          <h3>وعدنا لكم</h3>
+          <p>أن نستمر في البحث عن الأفضل، وأن نهتم بما يصل إلى بيوتكم، وأن نضع ثقتكم في مقدمة أولوياتنا.</p>
+          <p>فطموحنا ليس فقط أن تكون منتجات بيت الهنا على سفرتكم، بل أن يكون الاطمئنان حاضرًا مع كل اختيار، وأن تكون الجودة جزءًا من تفاصيل يومكم.</p>
+        </div>
+        <div class="about-quote">
+          <p class="about-sign">بيت الهنا</p>
+          <p>اختيارات تطمئن لها.. وطعم يحبه أهل البيت.</p>
+          <p>من خيرات الأرض الطيبة.</p>
+        </div>
+      </div>
+      <a class="about-back" href="#top">الرئيسية →</a>
+    </div>
+  </section>
+  <section id="recipes" aria-labelledby="recipes-title">
+    <div class="about-wrap recipes-wrap">
+      <div class="about-hero">
+        <h2 class="about-title" id="recipes-title">وصفات من بيت الهنا</h2>
+        <p class="about-tagline" id="recipes-tagline">من خيرات الأرض الطيبة… لأشهى الوصفات على سفرتكم.</p>
+      </div>
+      <div id="recipes-body">
+        <p class="recipes-intro">اكتشفوا وصفات سهلة ومتنوعة، تجمع بين جودة المكونات وطيب المذاق، وتجعل الاختيارات الغذائية الأفضل جزءًا من حياتكم اليومية.</p>
+        <div class="recipes-toolbar">
+          <label class="recipes-search" for="recipe-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+            <input id="recipe-search" type="search" placeholder="ابحث عن وصفة أو مكوّن" autocomplete="off">
+          </label>
+          <div class="recipes-chips" id="recipe-chips" role="group" aria-label="أقسام الوصفات"></div>
+        </div>
+        <div class="recipe-cards" id="recipe-cards"></div>
+        <p class="recipes-empty" id="recipe-empty" role="status" hidden>لا توجد وصفة مطابقة. جرّبوا كلمة أخرى أو قسمًا مختلفًا.</p>
+        <nav class="recipes-pager" id="recipe-pager" aria-label="التنقل بين صفحات الوصفات" hidden></nav>
+      </div>
+        <p class="recipes-note">أقترح إطلاق القسم بـ 32 وصفة، موزعة على 8 أقسام، بواقع أربع وصفات لكل قسم، ثم إضافة وصفات جديدة تدريجيًا.</p>
+        <div class="about-quote recipes-closing">
+          <p>كل يوم وصفة… وكل وصفة فيها حكاية هنا</p>
+          <p>جربوا وصفاتنا، واكتشفوا استخدامات جديدة لمنتجاتكم المفضلة، وشاركونا إبداعاتكم من مطبخكم.</p>
+          <p><a href="#shop">تسوقوا مكونات وصفاتكم المفضلة من متجر بيت الهنا.</a></p>
+        </div>
+        <p class="recipes-disclaimer">تنويه: أوقات التحضير والطهي تقريبية. يُرجى مراجعة المكونات ومسببات الحساسية وفقًا للاحتياجات الفردية. لا يُقدم العسل للأطفال دون عمر عام.</p>
+        <div class="recipes-sign">
+          <p>بيت الهنا</p>
+          <p>اختيارات تطمئن لها.. وطعم يحبه أهل البيت.</p>
+          <p>من خيرات الأرض الطيبة.</p>
+        </div>
+      </div>
+      <a class="about-back" href="#top">الرئيسية →</a>
+    </div>
+  </section>
+  <section id="shop" aria-labelledby="shop-title">
+    <div class="section-head catalog-head"><h2 id="shop-title">كل المنتجات</h2><a class="secondary shop-back" href="#top">الرئيسية →</a></div>
+    <div class="catalog-toolbar">
+      <p id="catalog-count" role="status"></p>
+      <label for="catalog-sort">الترتيب <select id="catalog-sort"><option value="">حسب الكتالوج</option><option value="price-low">الأقل سعرًا</option><option value="price-high">الأعلى سعرًا</option></select></label>
+    </div>
+    <details class="catalog-filter-panel"><summary>تصفية المنتجات <span>القسم والسعر</span></summary><div class="filter-fields"><label for="catalog-category">القسم<select id="catalog-category"></select></label>
+    <div class="price-filter" role="group" aria-label="تصفية حسب السعر">
+      <strong>حدد السعر</strong>
+      <label for="price-min">من <input id="price-min" type="number" min="0" inputmode="numeric" placeholder="٠" aria-label="أقل سعر بالجنيه"></label>
+      <label for="price-max">إلى <input id="price-max" type="number" min="0" inputmode="numeric" placeholder="بدون حد أقصى" aria-label="أعلى سعر بالجنيه"></label>
+      <button class="secondary" id="clear-filters" type="button">مسح التصفية</button>
+    </div>
+    </div></details>
+    <div hidden class="filters" id="filters" role="group" aria-label="أقسام المنتجات"></div>
+    <div class="product-grid" id="products"></div>
+    <p id="no-results" hidden role="status">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى أو قسمًا مختلفًا.</p>
+  </section>
+</main>
+<footer><div class="wrap footer"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#top">بيت الهنا</a><p>اختيارات تطمئن إليها، وطعم يحبه أهل البيت</p></div><nav class="footer-nav" aria-label="روابط سريعة"><a href="#shop">المنتجات</a><a href="#honey-offers">العروض</a><a href="#locations">فروعنا</a><a href="#help">خدمة العملاء</a><a href="#about">من نحن</a><a href="#recipes">وصفات الهنا</a></nav><div class="footer-contact"><span class="footer-label">اطلب أو اسأل على واتساب</span><a class="footer-phone" href="https://wa.me/201556099092" target="_blank" rel="noopener"><bdi>01556099092</bdi></a></div></div><div class="footer-base"><p>© ٢٠٢٦ بيت الهنا. جميع الحقوق محفوظة.</p><div class="pay-badges footer-pay" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div></div></div></footer>
+<dialog id="login-dialog" aria-labelledby="login-title">
+  <div class="dialog-head"><h2 id="login-title">تسجيل الدخول</h2><button type="button" data-close="login-dialog" aria-label="إغلاق تسجيل الدخول">×</button></div>
+  <form id="login-form" novalidate>
+    <label for="login-phone">رقم الهاتف</label>
+    <input id="login-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+    <label for="login-pass">كلمة المرور</label>
+    <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr">
+    <button class="primary" type="submit">دخول</button>
+    <p id="login-note" role="status" hidden>سيتوفر تسجيل الدخول قريبًا. يمكنك الطلب الآن دون حساب، مع الدفع عند الاستلام.</p>
+    <div class="login-links"><button type="button" class="login-alt" data-login-soon>إنشاء حساب جديد</button><button type="button" class="login-alt" data-login-soon>نسيت كلمة المرور؟</button></div>
+  </form>
+</dialog>
+<dialog id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+  <div class="dialog-head"><p>وصفات بيت الهنا</p><button type="button" data-close="recipe-dialog" aria-label="إغلاق الوصفة">×</button></div>
+  <div id="recipe-dialog-body"></div>
+</dialog>
+<div class="recipe-share-menu" id="recipe-share-menu" hidden role="menu" aria-label="مشاركة الوصفة">
+  <button type="button" role="menuitem" data-share="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 0 1 0 14 7 7 0 0 1-3.6-1l-.5-.3-2.2.6.6-2.1-.3-.5A7 7 0 0 1 12 5zm-2.6 3.2c-.2 0-.5.1-.7.4-.3.3-.8 1-.8 2s.7 2 1 2.3c.2.3 1.7 2.6 4.1 3.5 1.9.7 2.3.6 2.7.5.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.5-1-1.2-1.2-1.4-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.2 0-.3l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5z"/></svg>واتساب</button>
+  <button type="button" role="menuitem" data-share="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V7.5c0-.7.2-1.1 1.2-1.1H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4V9H8v3h2.6v9H14v-9h2.6l.4-3H14z"/></svg>فيسبوك</button>
+  <button type="button" role="menuitem" data-share="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11 6.3M14.5 10.5a4 4 0 0 0-5.7 0L6.2 13a4 4 0 0 0 5.7 5.7L13 17.7"/></svg>نسخ الرابط</button>
+</div>
+<dialog id="product-dialog" aria-labelledby="product-title">
+  <div class="dialog-head"><p>بيت الهنا</p><button type="button" data-close="product-dialog" aria-label="إغلاق تفاصيل المنتج">×</button></div>
+  <div id="product-details"></div>
+  <a class="wa-float wa-float-product" id="wa-float-product" href="https://wa.me/201556099092" target="_blank" rel="noopener" aria-label="اسأل على واتساب عن المنتج"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-1.900c1.800 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 2.500c5.600 0 10.100 4.400 10.100 10s-4.500 10-10.100 10c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.100 1 1.100-4-.3-.4a9.900 9.900 0 0 1-1.500-5.100C5.800 9.900 10.400 5.500 16 5.500zm-4 4.700c-.3 0-.7.100-1 .5-.4.400-1.300 1.300-1.300 3.100s1.300 3.600 1.500 3.800c.2.300 2.600 4.100 6.400 5.600 3.100 1.200 3.700 1 4.400.9.700-.1 2.200-.9 2.500-1.800.3-.9.300-1.600.2-1.800-.1-.2-.3-.3-.7-.5l-2.300-1.100c-.3-.1-.6-.2-.8.200-.2.300-.9 1.100-1.100 1.300-.2.200-.4.300-.7.100-.4-.2-1.500-.5-2.800-1.700-1-.9-1.700-2.100-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg></a>
+</dialog>
+<dialog id="cart-dialog" aria-labelledby="cart-title">
+  <div class="dialog-head"><h2 id="cart-title">سلتك</h2><button type="button" data-close="cart-dialog" aria-label="إغلاق السلة">×</button></div>
+  <p id="cart-update" hidden>تغيّرت بعض عبوات الزيت أو التمر في سلتك المحفوظة مع الكتالوج الجديد. اختر العبوة الحالية من المتجر.</p>
+  <div id="free-ship" hidden><p id="free-ship-text"></p><div class="fs-track"><div class="fs-fill" id="free-ship-fill"></div></div></div>
+  <div id="cart-lines"></div>
+  <div class="cart-controls">
+    <label for="shipping-zone">منطقة التوصيل</label>
+    <select id="shipping-zone"><option value="">اختر منطقة التوصيل</option></select>
+    <p id="shipping-info"></p>
+    <p class="ship-note">الشحن حسب المنطقة للشحنات حتى ٢ كجم (الشروق ٨١ ج.م.)، ويأكد الفريق التكلفة والمدة بعد مراجعة الوزن والعنوان على واتساب.</p>
+    <dl id="cart-totals"></dl>
+    <div class="pay-badges" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div>
+    <a class="primary" id="send-order" target="_self" rel="noopener" hidden>أكمل الطلب عبر واتساب</a>
+    <p id="order-note" hidden>سيُفتح واتساب برسالة جاهزة. اضغط إرسال هناك ليراجع الفريق الطلب؛ فتح واتساب وحده ليس تأكيدًا للطلب.</p>
+    <div id="order-fallback" hidden>
+      <button type="button" class="secondary" id="copy-order">انسخ ملخص الطلب</button>
+      <p id="copy-order-status" role="status"></p>
+      <details><summary>لم يفتح واتساب؟ اعرض الملخص والرقم</summary>
+        <p>انسخ الملخص وأرسله في رسالة إلى بيت الهنا على <bdi>01556099092</bdi>.</p>
+        <label for="order-summary">ملخص الطلب</label><textarea id="order-summary" rows="7" readonly></textarea>
+      </details>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="تنقل سريع">
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="#budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M18 8h2M4 16h4M13 16h7"/><circle cx="15.500" cy="8" r="2.200"/><circle cx="10.500" cy="16" r="2.200"/></svg><span>ميزانيتك</span></a>
+  <a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/></svg><span>المنتجات</span></a>
+  <a href="#honey-offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.500" cy="7.500" r="1.300"/></svg><span>العروض</span></a>
+  <a href="#recipes" class="bn-spot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c2.500-1 5.500-1 8 1 2.500-2 5.500-2 8-1v13c-2.500-1-5.500-1-8 1-2.500-2-5.500-2-8-1V5zM12 6v13"/></svg><span>وصفات</span></a>
+  <button type="button" id="bn-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 10h9.800l2-7.500H6.600M9.500 19.500a1.200 1.200 0 1 0 .01 0M16.500 19.500a1.200 1.200 0 1 0 .01 0"/></svg><span>السلة</span><b id="bn-count">٠</b></button>
+</nav>
+<a class="wa-float" href="https://wa.me/201556099092" target="_blank" rel="noopener" aria-label="تواصل مع بيت الهنا على واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-1.900c1.800 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 2.500c5.600 0 10.100 4.400 10.100 10s-4.500 10-10.100 10c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.100 1 1.100-4-.3-.4a9.900 9.900 0 0 1-1.500-5.100C5.800 9.900 10.400 5.500 16 5.500zm-4 4.700c-.3 0-.7.100-1 .5-.4.400-1.300 1.300-1.300 3.100s1.300 3.600 1.500 3.800c.2.300 2.600 4.100 6.400 5.600 3.100 1.200 3.700 1 4.400.9.700-.1 2.200-.9 2.500-1.800.3-.9.300-1.600.2-1.800-.1-.2-.3-.3-.7-.5l-2.300-1.100c-.3-.1-.6-.2-.8.200-.2.300-.9 1.100-1.100 1.300-.2.200-.4.300-.7.100-.4-.2-1.500-.5-2.800-1.700-1-.9-1.700-2.100-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg></a>
+<a class="recipes-float" href="#recipes" aria-label="وصفات الهنا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v5a3 3 0 0 0 6 0V2M8 2v5M8 10v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.5 2c-2 0-3.4 1.9-3.4 4.4 0 2.1 1.1 3.7 2.6 4.2L15.4 22h2.2l-.3-10.8c1.5-.5 2.6-2.1 2.6-4.2C19.9 3.9 18.5 2 16.5 2z" fill="currentColor"/></svg><span>وصفات الهنا</span></a>
+
+<p class="toast" id="status" role="status" aria-live="polite" hidden></p>
+<script>
+(function(){
+ var map=document.getElementById('locations-map'),link=document.getElementById('branch-ext-link'),list=document.getElementById('branch-list');
+ if(map&&list)list.addEventListener('click',function(e){
+   var b=e.target.closest('.branch-btn');if(!b)return;
+   map.src=b.getAttribute('data-map');if(link)link.href=b.getAttribute('data-link');
+   list.querySelectorAll('.branch-btn').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+   map.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+ var s=document.getElementById('search'),t;
+ if(s)s.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var sh=document.getElementById('shop');if(s.value.trim()&&sh){var r=sh.getBoundingClientRect();if(r.top>window.innerHeight*0.6||r.bottom<0)sh.scrollIntoView({behavior:'smooth'})}},350)});
+ var ld=document.getElementById('login-dialog'),ol=document.getElementById('open-login'),lf=document.getElementById('login-form'),ln=document.getElementById('login-note');
+ if(ld&&ol){
+   ol.addEventListener('click',function(){ld.showModal()});
+   ld.addEventListener('click',function(e){if(e.target===ld)ld.close()});
+   lf.addEventListener('submit',function(e){e.preventDefault();ln.hidden=false});
+   ld.querySelectorAll('[data-login-soon]').forEach(function(b){b.addEventListener('click',function(){ln.hidden=false})});
+ }
+})();
+</script>
+<script>
+(function(){
+ var order=['top','shop','honey-offers','cart'];
+ function current(){
+   var y=window.scrollY,idx=0;
+   ['top','shop','honey-offers'].forEach(function(id,i){var el=document.getElementById(id);var t=id==='top'?0:el.getBoundingClientRect().top+y;if(y>=t-140)idx=i});
+   return idx;
+ }
+ function go(i){
+   if(i<0||i>3)return;
+   if(i===3){var c=document.getElementById('bn-cart');if(c)c.click();return}
+   var id=order[i];
+   if(id==='top'){window.scrollTo({top:0,behavior:'smooth'});return}
+   var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});
+ }
+ var sx=0,sy=0,st=0,tracking=false;
+ document.addEventListener('touchstart',function(e){
+   if(e.touches.length!==1||document.querySelector('dialog[open]'))return;
+   if(e.target.closest('input,select,textarea,button,dialog,iframe,.product-gallery,.locations-map-wrap'))return;
+   tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
+ },{passive:true});
+ document.addEventListener('touchend',function(e){
+   if(!tracking)return;tracking=false;
+   var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+   if(Date.now()-st>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+   var i=current();
+   go(dx<0?i+1:i-1);
+ },{passive:true});
+})();
+</script>
+<script>
+(function(){
+
+  var spot = new URLSearchParams(location.search).get('spot');
+  if(spot) document.body.setAttribute('data-spot', spot);
+  var RECIPES_BY_PRODUCT = {
+    "دقيق الشوفان": ["01","06","08","11","22","24","26","28"],
+    "شوفان كامل الحبة": ["21","22"],
+    "زبدة فول سوداني كريمي": ["02","19","21","22","23","30"],
+    "زبدة فول سوداني بالشوكولاتة": ["02","21","23"],
+    "طحينة سمسم خام": ["04","10","12","16","18","27"],
+    "زيت زيتون عرايشي بكر ممتاز (رشة)": ["04","09","10","13","14","15","16","17","20"],
+    "زيت زيتون عرايشي بكر ممتاز (طبخة)": ["05","07","08","11","12","24","28"],
+    "خل تفاح زجاج": ["05","13","15","17","19"],
+    "خل تفاح بلاستيك": ["05","13","15","17","19"],
+    "دقة زعتر": ["07","09","20","24"],
+    "ميكس البذور": ["03","14","16","21","22","24","27","30"],
+    "قرفة": ["01","02","23","28","32"],
+    "كاكاو طبيعي غامق": ["21","26","29"],
+    "كاكاو طبيعي فاتح": ["21","26","29"],
+    "بودرة تمر": ["26","29","32"],
+    "سمنة بلدي": ["06","25","26"],
+    "دقيق اللوز": ["25"],
+    "سبريد شوكولاتة دارك سادة": ["27"],
+    "عسل السدر": ["01","03","17","31"],
+    "عسل البردقوش": ["01","03","17","31"],
+    "عسل زهرة البرسيم": ["01","03","17","31"],
+    "عسل الموالح": ["01","03","17","31"],
+    "عسل الأعشاب الجبلي": ["01","03","17","31"],
+    "عسل حبة البركة": ["01","03","17","31"]
+  };
+  var RECIPE_NAMES = {"01": "بان كيك الشوفان بالعسل", "02": "توست زبدة الفول السوداني والموز", "03": "الزبادي بالفواكه وميكس البذور", "04": "فول بالطحينة وزيت الزيتون", "05": "فراخ مشوية بتتبيلة بيت الهنا", "06": "مكرونة بالبشاميل بدقيق الشوفان", "07": "صينية الخضار بزيت الزيتون والزعتر", "08": "كفتة بدقيق الشوفان", "09": "جبنة بالزعتر وزيت الزيتون", "10": "حمص بالطحينة على الطريقة الشامية", "11": "شوربة العدس بدقيق الشوفان", "12": "بطاطس مشوية بصوص الطحينة", "13": "السلطة المتوسطية بزيت الزيتون", "14": "سلطة الجزر بالعسل والبذور", "15": "سلطة الحمص بالخضروات", "16": "سلطة البنجر بصوص الطحينة", "17": "صوص العسل والمستردة", "18": "صوص الطحينة الكريمي", "19": "صوص زبدة الفول السوداني الآسيوي", "20": "تغميسة الزعتر وزيت الزيتون", "21": "كرات الطاقة بالشوفان والتمر", "22": "ألواح الشوفان والعسل", "23": "شرائح التفاح بزبدة الفول السوداني", "24": "كراكرز الشوفان والزعتر", "25": "كوكيز دقيق اللوز", "26": "كيك الشوكولاتة بدقيق الشوفان", "27": "تمر محشو بالطحينة والشوكولاتة", "28": "مافن الموز والشوفان", "29": "هوت شوكليت بالكاكاو الطبيعي", "30": "سموثي الموز وزبدة الفول السوداني", "31": "مشروب الليمون والعسل والنعناع", "32": "اللبن بالقرفة وبودرة التمر"};
+  if(spot === 'products'){
+    var pd = document.getElementById('product-details');
+    new MutationObserver(function(){
+      var main = pd.querySelector('.pp-main');
+      if(!main || main.querySelector('.recipes-strip')) return;
+      var titleEl = pd.querySelector('#product-title');
+      if(!titleEl) return;
+      var nums = RECIPES_BY_PRODUCT[titleEl.textContent.trim()];
+      if(!nums) return;
+      var div = document.createElement('div');
+      div.className = 'recipes-strip';
+      var h = '<b>من وصفات بيت الهنا:</b>';
+      nums.slice(0,4).forEach(function(n){ h += '<a href="#recipes" data-target="recipe-' + n + '">' + n + '. ' + RECIPE_NAMES[n] + '</a>'; });
+      h += '<a href="#recipes" class="recipes-strip-all">كل الوصفات →</a>';
+      div.innerHTML = h;
+      var anchor = main.querySelector('.detail-actions');
+      if(anchor) anchor.parentNode.insertBefore(div, anchor.nextSibling);
+    }).observe(pd, {childList: true});
+  }
+
+  var nav = document.querySelector('nav.bottom-nav');
+  if(!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function update(){
+    var view = document.body.getAttribute('data-view');
+    if(view === 'shop'){ setActive('shop'); return; }
+    if(view === 'about'){ setActive('about'); return; }
+    if(view === 'recipes'){ setActive('recipes'); return; }
+    var y = 150, current = 'top';
+    var nodes = document.querySelectorAll('header[id], main > section[id]');
+    for(var i = 0; i < nodes.length; i++){
+      var el = nodes[i], r = el.getBoundingClientRect();
+      if(!r.height) continue;
+      if(r.top <= y && links.some(function(a){ return a.getAttribute('href') === '#' + el.id; })) current = el.id;
+    }
+    setActive(current);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#about"],a[href="#recipes"]') : null;
+    if(!a) return;
+    e.preventDefault();
+    document.body.setAttribute('data-view', a.getAttribute('href').slice(1));
+    var dlg = document.getElementById('product-dialog');
+    if(dlg && dlg.open && dlg.contains(a)) dlg.close();
+    window.scrollTo({top:0});
+    var t = a.getAttribute('data-target');
+    if(t) setTimeout(function(){ var el = document.getElementById(t); if(el) el.scrollIntoView({block:'start'}); }, 80);
+    setTimeout(update, 40);
+  }, true);
+  var menuBtn = document.getElementById('menu-btn');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    if(menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  if(menuBtn){
+    menuBtn.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+    document.getElementById('menu-overlay').addEventListener('click', function(){ setMenu(false); });
+    document.getElementById('menu-close').addEventListener('click', function(){ setMenu(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+    var menuLinks = document.querySelectorAll('.side-menu nav a');
+    for(var mi = 0; mi < menuLinks.length; mi++) menuLinks[mi].addEventListener('click', function(){ setMenu(false); });
+  }
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(id === 'top'){ setTimeout(function(){ window.scrollTo({top:0}); update(); }, 60); return; }
+    setTimeout(function(){
+      var el = document.getElementById(id);
+      if(el && document.body.getAttribute('data-view') === 'home'){ el.scrollIntoView({block:'start'}); }
+      update();
+    }, 80);
+    setTimeout(update, 420);
+  });
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  document.addEventListener('DOMContentLoaded', update);
+  if(window.MutationObserver) new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['data-view']});
+  update();
+})();
+</script>
+</body>
+</html>
+
