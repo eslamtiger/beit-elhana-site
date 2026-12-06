@@ -50,7 +50,7 @@ const setBudgetAmount = value => { budgetInput.value = number.format(value); bud
 const excludedProducts = new Set();
 const budgetPrice = ({option}) => Math.round(option[1] * 100);
 const totalBudgetPrice = items => items.reduce((sum, item) => sum + budgetPrice(item), 0);
-const budgetCeiling = () => Math.round(budgetLimit * 1.1);
+const budgetCeiling = () => Math.round(budgetLimit * (get("budget-flex").checked ? 1.1 : 1));
 const choiceKey = ({product, option}) => skuFor(product, option);
 const checkedValues = id => [...get(id).querySelectorAll("input:checked")].map(input => input.value);
 let budgetLimit = null;
@@ -74,7 +74,7 @@ function forNeed(product, need) {
 }
 
 function budgetEligible(product, excludedCategories) {
-  const isExcluded = item => excludedProducts.has(item.id) || excludedCategories.has(item.category);
+  const isExcluded = item => excludedProducts.has(item.id) || categoryMembership(item).some(id => excludedCategories.has(id));
   if (product.category === "natural-oils" || isExcluded(product)) return false;
   const components = product.id === "breakfast" ? [65, 21, 33, 80] : product.components ?? [];
   return components.every(sku => !isExcluded(variants.get("sku-" + sku).product));
@@ -252,7 +252,10 @@ function refreshBudget() {
   const hasPhoto = product => Boolean(product.image) || product.options.some(option => option[4]);
   budgetChoices = budgetLimit === null || !needs.length ? [] : [...variants.values()]
     .filter(({product}) => hasPhoto(product) && needs.some(need => forNeed(product, need)) && budgetEligible(product, excludedCategories));
-  budgetItems = budgetLimit === null || !needs.length ? [] : fillBudget(chooseBudgetItems(budgetChoices, needs, budgetCeiling(), budgetSize.value));
+  const mode=get("budget-mode").value;
+  const selectedSize=mode==="economy"?"small":mode==="value"?"large":budgetSize.value;
+  const chosen=budgetLimit === null || !needs.length ? [] : chooseBudgetItems(budgetChoices, needs, budgetCeiling(), selectedSize);
+  budgetItems = mode==="economy" ? chosen : fillBudget(chosen);
   budgetEdited = false;
   checkBudgetCoverage();
   renderExcludedProducts();
@@ -274,7 +277,7 @@ function renderBudgetCheckboxes(id, choices, star) {
   get(id).addEventListener("change", refreshBudget);
 }
 
-const starNeedIds = ["breakfast", "snacks", "kitchen", "hosting", "occasions"];
+const starNeedIds = ["breakfast", "snacks", "kitchen", "hosting", "occasions", "variety"];
 renderBudgetCheckboxes("budget-needs", starNeedIds.map(id => { const need = budgetNeeds.find(entry => entry.id === id); return [need.id, need.label]; }), true);
 renderBudgetCheckboxes("budget-excluded-categories", categories);
 excludeProduct.add(new Option("اختر منتجًا للاستبعاد", ""));
@@ -297,6 +300,8 @@ budgetRange.addEventListener("input", () => {
   refreshBudget();
 });
 budgetSize.addEventListener("change", refreshBudget);
+get("budget-flex").addEventListener("change", refreshBudget);
+get("budget-mode").addEventListener("change", refreshBudget);
 budgetReset.addEventListener("click", () => {
   refreshBudget();
   (budgetAddCart.hidden ? budgetInput : budgetAddCart).focus();

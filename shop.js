@@ -23,6 +23,9 @@ for (const product of products) {
 }
 const categoryLabel = new Map(categories.map(([id, title]) => [id, title]));
 const catalogSize = [...variants.values()].filter(({option}) => option[3] !== null).length;
+// Analytics-ready data layer: no external tracker or personal data.
+function trackShop(event, details={}) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event,...details}); }
+const itemEvent = key => {const v=variants.get(key);return v?{item_id:v.product.masterSkus?.[v.option[3]]??key,item_name:v.product.name,price:v.option[1]}:null;};
 const masterSkuFor = (product, option) => product.masterSkus?.[option[3]] ?? "";
 const englishName = product => product.nameEn ? `<small class="product-name-en" lang="en" dir="ltr">${product.nameEn}</small>` : "";
 const photo = (name, className = "") => name
@@ -61,6 +64,7 @@ try {
   }
 } catch {}
 let activeCategory = "all";
+let activeNeed = ""; const needProducts = new Set(["breakfast","clover","citrus","peanut","sku-22","sku-23","sku-50","sku-56","sku-57","sku-62","sku-65","sku-66","dates","sku-77","sku-80"]);
 let toastTimeout;
 
 const matches = (terms, source) => terms.every(term => source.some(token =>
@@ -84,7 +88,7 @@ function renderFeatured() {
   get("featured-products").innerHTML = featured.map(key => {
     const {product, option} = variants.get(key);
     const [size, price, , , variantPhoto] = option;
-    const image = variantPhoto ?? (product.options.length === 1 ? product.image : null);
+    const image = variantPhoto ?? product.image ?? product.options.find(o=>o[4])?.[4];
     return `<article class="rail-card">
       <a class="rail-link" data-product="${product.id}" href="${optionHash(product, option)}">
         ${photo(image, "rail-photo")}
@@ -121,7 +125,7 @@ function renderCatalog() {
   const minPrice = minRaw === "" ? null : Number(minRaw);
   const maxPrice = maxRaw === "" ? null : Number(maxRaw);
   const visible = products
-    .filter(product => activeCategory === "all" || categoryMembership(product).includes(activeCategory))
+    .filter(product => (!activeNeed || needProducts.has(product.id)) && (activeCategory === "all" || categoryMembership(product).includes(activeCategory)))
     .map(product => ({product, options: matchingOptions(product, terms).filter(([, price]) =>
       (minPrice === null || price >= minPrice) && (maxPrice === null || price <= maxPrice))}))
     .filter(({options}) => options.length);
@@ -133,34 +137,56 @@ function renderCatalog() {
       Math.min(...b.options.map(option => option[1]))));
   }
   get("products").innerHTML = visible.map(({product, options}) => {
-    const cheapest = Math.min(...options.map(([, price]) => price));
-    const priceLabel = (options.length > 1 ? "من " : "") + money(cheapest);
-    const href = options.length === 1 ? optionHash(product, options[0]) : productHash(product.id);
-    const image = options.find(option => option[4])?.[4] ?? product.image;
+    const selected = options.reduce((best,o)=>o[1]<best[1]?o:best);
+    const key = skuFor(product, selected);
+    const href = optionHash(product, selected);
+    const image = selected[4] ?? product.image;
     return `
-    <article class="product-card${product.components ? " catalog-offer" : ""}">
+    <article class="product-card v23-card${product.components ? " catalog-offer" : ""}" data-card-product="${product.id}">
       <a class="product-photo" data-product="${product.id}" href="${href}" aria-label="تفاصيل ${product.name}">${photo(image)}${badgeFor(product) ? `<span class="card-badge">${badgeFor(product)}</span>` : ""}</a>
-      <div class="product-copy"><h3>${product.name}</h3>${englishName(product)}<p>${options.map(([label]) => label).join(" / ")}</p>
-      <div class="product-action"><strong>${priceLabel}</strong><a class="secondary" data-product="${product.id}" href="${href}">${options.length > 1 ? "اختر العبوة" : "اطلب المنتج"}</a>${options.length === 1 ? `<button type="button" class="card-add" data-add-card="${skuFor(product, options[0])}" aria-label="أضف ${product.name} إلى السلة">+ أضف إلى السلة</button>` : ""}</div></div>
+      <div class="product-copy"><h3><a data-product="${product.id}" href="${href}">${product.name}</a></h3>${englishName(product)}
+      ${options.length>1?`<label class="v23-size-label">الحجم<select class="v23-card-size" aria-label="حجم ${product.name}">${options.map(o=>`<option value="${skuFor(product,o)}"${o===selected?" selected":""}>${o[0]} · ${money(o[1])}</option>`).join("")}</select></label>`:`<p class="v23-size-single">${selected[0]}</p>`}
+      <div class="v23-card-price"><strong data-card-price>${money(selected[1])}</strong><small data-card-unit>${unitPrice(selected[0],selected[1])}</small><small class="v23-saving" data-card-save>${sizeSaving(product,selected)}</small></div>
+      <div class="v23-card-controls"><button type="button" class="card-add primary" data-add-card="${key}" aria-label="أضف ${product.name} إلى السلة">أضف للسلة</button><a class="v23-detail-link" data-product="${product.id}" href="${href}">التفاصيل</a></div><small class="v23-card-in-cart" data-card-quantity>${cart[key]?`في السلة: ${number.format(cart[key])}`:""}</small></div>
     </article>`;
   }).join("");
+  get("v23-shop-context").textContent = activeNeed ? "فطار الهنا" : (categoryLabel.get(activeCategory) ?? "كل المنتجات");
   const visibleSkuCount = visible.reduce((count, {options}) => count + options.filter(option => option[3] !== null).length, 0);
-  get("catalog-count").textContent = activeCategory === "all" && !terms.length
+  get("catalog-count").textContent = activeCategory === "all" && !activeNeed && !terms.length
     ? `${number.format(catalogSize)} عبوة في ${number.format(categories.filter(c => c[0] !== "bundles").length)} أقسام، بالإضافة إلى الباقات`
     : `${number.format(visible.length)} نتيجة${visibleSkuCount ? " · " + number.format(visibleSkuCount) + " عبوة" : ""}`;
   get("no-results").hidden = !!visible.length;
 }
 
+function sizeSaving(product,option) {
+  const amount = o => {const m=toLatin(o[0]).match(/([\d.]+)\s*(كجم|جم|لتر|مل)/);return m?{n:Number(m[1])*(m[2]==="كجم"||m[2]==="لتر"?1000:1),u:m[2]==="مل"||m[2]==="لتر"?"ml":"g"}:null;};
+  const big=amount(option); if(!big)return "";
+  for(const small of product.options){const a=amount(small);if(!a||a.u!==big.u||a.n>=big.n)continue;const ratio=big.n/a.n;const save=small[1]*ratio-option[1];if(Number.isInteger(ratio)&&save>0)return "وفّر "+money(save)+" مقارنة بـ "+number.format(ratio)+" من العبوة الأصغر";}
+  return "";
+}
+function refreshCardQuantities(){document.querySelectorAll("[data-card-product]").forEach(card=>{const key=card.querySelector("[data-add-card]")?.dataset.addCard;const el=card.querySelector("[data-card-quantity]");if(el)el.textContent=cart[key]?"في السلة: "+number.format(cart[key]):"";});}
+document.addEventListener("change", event => {
+  const select=event.target.closest(".v23-card-size"); if(!select)return;const v=variants.get(select.value);if(!v)return;
+  const card=select.closest("[data-card-product]"),p=v.product,o=v.option;
+  card.querySelector("[data-add-card]").dataset.addCard=select.value;
+  card.querySelector("[data-card-price]").textContent=money(o[1]);
+  card.querySelector("[data-card-unit]").textContent=unitPrice(o[0],o[1]);
+  card.querySelector("[data-card-save]").textContent=sizeSaving(p,o);
+  card.querySelectorAll("a[data-product]").forEach(a=>a.href=optionHash(p,o));
+  card.querySelector(".product-photo").innerHTML=photo(o[4]??p.image)+(badgeFor(p)?`<span class="card-badge">${badgeFor(p)}</span>`:"");
+  refreshCardQuantities();
+});
 function setView(view) {
   document.body.dataset.view = view;
 }
-const homeAnchors = new Set(["#", "#top", "#featured", "#honey-offers", "#categories", "#budget", "#help", "#steps", "#locations"]);
+const homeAnchors = new Set(["#", "#top", "#featured", "#honey-offers", "#categories", "#budget", "#help", "#steps", "#locations", "#v23-community", "#recipes-banner"]);
 document.addEventListener("click", event => {
   const a = event.target.closest('a[href^="#"]');
   if (!a || a.hasAttribute("data-product")) return;
   const hash = a.getAttribute("href");
   if (hash === "#shop") {
     event.preventDefault();
+    if (a.hasAttribute("data-shop-all")) selectCategory("all",false);
     setView("shop");
     get("shop").scrollIntoView({behavior: "smooth"});
   } else if (homeAnchors.has(hash)) {
@@ -170,6 +196,7 @@ document.addEventListener("click", event => {
 
 function selectCategory(id, scroll) {
   if (scroll) setView("shop");
+  activeNeed = "";
   activeCategory = id;
   get("catalog-category").value = id;
   if (scroll) {
@@ -222,14 +249,21 @@ function reviewsBlock(product) {
 const shippingTimes = ["cairo", "canal", "delta", "upper", "south"].map(id => zones[id]);
 let displayedProduct;
 let returnHash = "";
+function relatedProducts(product, careContext=false) {
+  const care = product.category === "natural-oils" || (["sku-93","sku-95"].includes(product.id) && careContext);
+  if(care) return ["sku-72","sku-94","sku-93","sku-95"].filter(id=>id!==product.id).map(id=>catalog.get(id)).filter(Boolean).slice(0,4);
+  const alternatives={"olive-oil":["sku-8","sku-9","sku-23","sku-74"],pantry:["sku-5","sku-8","sku-23","sku-9"],spread:["sku-65","clover","dates","sku-77"],honey:["sku-65","peanut","sku-23","sku-80"],nuts:["sku-50","sku-52","dates","sku-65"],seeds:["sku-65","nuts","sku-52","dates"],flour:["sku-77","sku-78","peanut","sku-80"],herbs:["sku-69","sku-68","sku-75","sku-74"],sweeteners:["sku-66","peanut","dates","sku-64"],spices:["sku-5","sku-8","sku-9","sku-1"],bundles:["sku-65","clover","peanut","sku-80"]};
+  const suggested=crossSellGroups.filter(g=>g.includes(product.id)&&!g.includes("sku-72")).flat();
+  return [...new Set([...suggested,...(alternatives[product.category]??[])])].filter(id=>id!==product.id).map(id=>catalog.get(id)).filter(p=>p&&p.category!=="natural-oils").slice(0,4);
+}
 function renderCrossSell(product) {
-  const care = product.category === "natural-oils" || (["sku-93","sku-95"].includes(product.id) && activeCategory === "natural-oils");
-  const related = [...new Set(crossSellGroups.filter(g => g.includes(product.id) && (care ? g.includes("sku-72") : !g.includes("sku-72"))).flat())].filter(id => id !== product.id).map(id => catalog.get(id)).filter(Boolean).slice(0,4);
-  if (!related.length) return "";
-  return `<section class="pp-related"><h3>كمّل اختياراتك</h3><div class="pp-related-grid">${related.map(p => {const o=p.options[0], im=o[4] ?? p.image;return `<a data-product="${p.id}" href="${productHash(p.id)}">${photo(im)}<b>${p.name}</b>${englishName(p)}<strong>من ${money(Math.min(...p.options.map(v=>v[1])))}</strong></a>`;}).join("")}</div></section>`;
+  const related=relatedProducts(product,activeCategory==="natural-oils");
+  if(!related.length)return "";
+  return `<section class="pp-related"><h3>كمّل اختياراتك</h3><div class="pp-related-grid">${related.map(p=>{const o=p.options[0];return `<a data-product="${p.id}" href="${productHash(p.id)}">${photo(o[4]??p.image)}<b>${p.name}</b>${englishName(p)}<strong>${p.options.length>1?"من ":""}${money(Math.min(...p.options.map(v=>v[1])))}</strong></a>`;}).join("")}</div></section>`;
 }
 function showProduct(product, selectedOption) {
   displayedProduct = product.id;
+  trackShop("view_item",{items:[itemEvent(skuFor(product,selectedOption??product.options[0]))]});
   get("wa-float-product").href = whatsappLink("أود السؤال عن " + product.name);
   const badge = badgeFor(product);
   get("product-details").innerHTML = `
@@ -239,12 +273,12 @@ function showProduct(product, selectedOption) {
     <h2 id="product-title">${product.name}</h2>${englishName(product)}
     ${product.reviews?.length ? `<div class="pp-rating">${starRow(product.reviews.reduce((x, r) => x + r.stars, 0) / product.reviews.length)}<a href="#pp-reviews-anchor" class="pp-rating-link">${number.format(product.reviews.length)} تقييم</a></div>` : ""}
     <div class="pp-price"><strong id="variant-price"></strong><s id="variant-old" hidden></s><span class="pp-save" id="variant-save" hidden></span></div>
-    <div class="pp-unit" id="variant-unit"></div>
+    <div class="pp-unit" id="variant-unit"></div><p class="v23-saving" id="variant-size-save"></p>
     ${product.content ? `<p class="product-intro">${product.content.intro}</p>` : (product.description ? `<p>${product.description}</p>` : "")}
     <div class="pp-sizes-label" id="sizes-label">${product.options.length > 1 ? "اختر حجم العبوة" : "العبوة"}</div>
     <div class="pp-sizes" role="radiogroup" aria-labelledby="sizes-label">${product.options.map(option => `<button type="button" class="pp-size" role="radio" aria-checked="false" data-sku="${skuFor(product, option)}"><span>${option[0]}</span><b>${money(option[1])}</b></button>`).join("")}</div>
     <div class="detail-actions"><button type="button" class="primary" id="add-product">أضف إلى السلة</button>
-      <a class="pp-wa" href="${whatsappLink("أود السؤال عن " + product.name)}" target="_blank" rel="noopener">اسأل عبر واتساب</a></div>
+      <a class="pp-wa" href="${whatsappLink("أود السؤال عن " + product.name)}" target="_blank" rel="noopener">اسأل عبر واتساب</a></div><a class="v23-share-link" href="${productPageRoutes[product.id]}">صفحة المنتج ورابط المشاركة</a>
     <ul class="pp-trust">
       <li><b>الشحن</b><span>تعريفة بحسب المنطقة، ويؤكد الفريق المدة والتكلفة عبر واتساب قبل التأكيد.</span></li>
       <li><b>الضمان</b><span>إذا وصل المنتج تالفًا أو مختلفًا عن الطلب، أرسل بيانات الطلب وصورة المنتج عبر واتساب ليراجع الفريق الحالة ويُبلغك بالخطوة المناسبة.</span></li>
@@ -255,6 +289,7 @@ function showProduct(product, selectedOption) {
     <dl class="product-facts">
       <div><dt>العبوة</dt><dd id="spec-size"></dd></div><div id="spec-code-row"><dt>كود المنتج</dt><dd id="spec-code" dir="ltr"></dd></div>
       ${product.allergen ? `<div><dt>الحساسية</dt><dd>${product.allergen}</dd></div>` : ""}
+      <div><dt>المكونات والتخزين والصلاحية</dt><dd>تُراجع البيانات المدونة على العبوة؛ اسأل فريقنا عن أي تفاصيل غير ظاهرة قبل الشراء.</dd></div>
     </dl></section>
     <section class="pp-ship"><h3>مدة الشحن حسب المنطقة</h3>
       <table><tbody>${shippingTimes.map(([label, cost, time]) => `<tr><th>${label}</th><td>${time}</td><td>${money(cost)}</td></tr>`).join("")}</tbody></table>
@@ -265,7 +300,7 @@ function showProduct(product, selectedOption) {
       ${product.content.note ? `<details class="product-use-details"><summary>تفاصيل الاستخدام</summary><p>${product.content.note}</p></details>` : ""}
       ${product.content.sources.length ? `<details class="content-sources"><summary>اعرف أكثر عن المكوّن</summary><p>معلومات عامة عن المكوّن؛ مواصفات العبوة هي المرجع لتركيبة المنتج وطريقة استخدامه.</p><ul>${product.content.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${label} ↗</a></li>`).join("")}</ul></details>` : ""}
     </div>` : ""}
-    ${renderCrossSell(product)}<span id="pp-reviews-anchor"></span>${reviewsBlock(product)}
+    ${renderCrossSell(product)}<span id="pp-reviews-anchor"></span>${reviewsBlock(product)}<section class="pp-related"><h3>شارك تجربتك</h3><p>نرحب برأيك الحقيقي بعد تجربة المنتج.</p><a class="secondary" href="${whatsappLink("أود مشاركة تجربتي مع "+product.name)}" target="_blank" rel="noopener">أرسل رأيك على واتساب</a></section>
     </div></div>`;
   const sizeButtons = [...get("product-details").querySelectorAll(".pp-size")];
   let selectedSku = selectedOption ? skuFor(product, selectedOption) : skuFor(product, product.options[0]);
@@ -282,7 +317,7 @@ function showProduct(product, selectedOption) {
       ? photo(image, product.components ? "detail-photo detail-offer-photo" : "detail-photo") + (product.imageNote ? `<p class="photo-note">${product.imageNote}</p>`
         : product.options.length > 1 && !variantPhoto
           ? '<p class="photo-note">الصورة للتعريف بالمنتج. اختر حجم العبوة من الأسفل.</p>' : "")
-      : product.category === "honey" ? photo(null) : "";
+      : photo(null,"detail-photo");
     const gallery = [...new Set([image, ...(product.gallery ?? [])].filter(Boolean))];
     if (gallery.length > 1) {
       get("variant-photo").insertAdjacentHTML("beforeend", `<div class="product-gallery" role="group" aria-label="صور المنتج">${gallery.map((name, i) => `<button type="button" data-gallery-image="${name}" aria-label="صورة ${number.format(i + 1)} من ${product.name}" aria-pressed="${i === 0}">${photo(name)}</button>`).join("")}</div>`);
@@ -300,6 +335,7 @@ function showProduct(product, selectedOption) {
       get("variant-save").textContent = "وفّرت " + money(old - price);
     }
     get("variant-unit").textContent = unitPrice(label, price);
+    get("variant-size-save").textContent=sizeSaving(product,option);
     get("spec-size").textContent = label;
     get("spec-code").textContent = masterSkuFor(product, option);
     get("spec-code-row").hidden = !masterSkuFor(product, option);
@@ -326,13 +362,15 @@ function currentLines() {
     const variant = variants.get(key);
     if (!variant) return [];
     const {product, option:[label, price, weight, sku]} = variant;
-    return [{key, name:product.name, label, price, weight, sku, masterSku:product.masterSkus?.[sku], quantity}];
+    return [{key, name:product.name, label, price, weight, sku, image:variant.option[4]??product.image, masterSku:product.masterSkus?.[sku], quantity}];
   });
 }
 
 function changeQuantity(key, change) {
   const quantity = currentLines().find(line => line.key === key)?.quantity ?? 0;
   const next = Math.min(quantity + change, 99);
+  if (next>quantity) trackShop("add_to_cart",{items:[{...itemEvent(key),quantity:next-quantity}]});
+  if (next<quantity) trackShop("remove_from_cart",{items:[{...itemEvent(key),quantity:quantity-Math.max(0,next)}]});
   if (next > 0) cart[key] = next;
   else delete cart[key];
   saveCart();
@@ -340,12 +378,13 @@ function changeQuantity(key, change) {
 
 function saveCart() {
   try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch {}
-  renderCart();
+  renderCart(); refreshCardQuantities();
 }
 
 function addCartSelection(keys) {
   if (keys.some(key => !variants.has(key) || (cart[key] ?? 0) >= 99)) return false;
   for (const key of keys) cart[key] = (cart[key] ?? 0) + 1;
+  trackShop("add_to_cart",{items:keys.map(key=>({...itemEvent(key),quantity:1}))});
   saveCart();
   return true;
 }
@@ -366,8 +405,12 @@ function renderCart() {
   get("bn-count").textContent = get("cart-count").textContent;
   updateFreeShip(subtotal);
   get("cart-lines").innerHTML = lines.map(line => `
-    <div class="cart-line"><div><strong>${line.name}</strong><small>${line.label} · ${money(line.price * line.quantity)}</small></div>
+    <div class="cart-line v23-cart-line">${photo(line.image,"v23-cart-thumb")}<div><strong>${line.name}</strong><small>${line.label} · ${money(line.price * line.quantity)}</small></div>
     <div class="quantity"><button type="button" data-quantity="${line.key}" data-change="-1" aria-label="تقليل كمية ${line.name}">−</button><span>${number.format(line.quantity)}</span><button type="button" data-quantity="${line.key}" data-change="1" aria-label="زيادة كمية ${line.name}">+</button></div></div>`).join("") || "<p>السلة فاضية.</p>";
+  const present = new Set(lines.map(l=>variants.get(l.key)?.product.id));
+  const extra = [...new Set(lines.flatMap(l=>relatedProducts(variants.get(l.key).product).map(p=>p.id)))].filter(id=>!present.has(id)).slice(0,3).map(id=>catalog.get(id));
+  get("cart-related").innerHTML=extra.length?`<h3>ممكن تحتاج كمان</h3><div class="v23-cart-related">${extra.map(p=>{const o=p.options[0];return `<div>${photo(o[4]??p.image)}<b>${p.name}</b><small>${o[0]} · ${money(o[1])}</small><button type="button" class="secondary" data-add-card="${skuFor(p,o)}">+ أضف</button></div>`;}).join("")}</div>`:"";
+  get("checkout-details").hidden=!lines.length;
   get("shipping-info").textContent = zone && lines.length
     ? (needsConfirmation ? "هنأكد سعر الشحن على واتساب بعد مراجعة الوزن بالتغليف." : "مدة التوصيل: " + zone[2] + " · التقدير بيتأكد بعد وزن الشحنة بالتغليف.")
     : (lines.length ? "اختر المنطقة لعرض تقدير الشحن." : "");
@@ -384,8 +427,13 @@ function renderCart() {
     link.removeAttribute("href");
     return;
   }
+  const clean = id => get(id).value.trim().replace(/[\r\n]+/g," ");
   const summary = [
     "أهلًا، أود الطلب من متجر بيت الهنا.",
+    ...(clean("checkout-name")?["الاسم: "+clean("checkout-name")]:[]),
+    ...(clean("checkout-phone")?["الموبايل: "+clean("checkout-phone")]:[]),
+    ...(clean("checkout-address")?["العنوان: "+clean("checkout-address")]:[]),
+    ...(clean("checkout-code")?["كود مطلوب التحقق منه: "+clean("checkout-code")]:[]),
     ...lines.map(line => `• ${number.format(line.quantity)} × ${line.name} (${line.label}${line.masterSku ? " · " + line.masterSku : line.sku === null ? "" : " · كود " + number.format(line.sku)}) — ${money(line.price * line.quantity)}`),
     "المنتجات: " + money(subtotal),
     "المنطقة: " + (zone?.[0] ?? "تتحدد عند التأكيد"),
@@ -441,6 +489,7 @@ document.addEventListener("click", event => {
   }
   const data = event.target.closest("button")?.dataset;
   if (!data) return;
+  if (data.need === "breakfast") { selectCategory("all",false); activeNeed="breakfast"; setView("shop"); get("search").value=""; renderCatalog(); get("shop").scrollIntoView(); }
   if (data.category) selectCategory(data.category, true);
   if (data.filter) selectCategory(data.filter, false);
   if (data.close) get(data.close).close();
@@ -453,14 +502,17 @@ document.addEventListener("click", event => {
 });
 
 function openCart() {
+  trackShop("begin_checkout",{currency:"EGP",items:currentLines().map(l=>({...itemEvent(l.key),quantity:l.quantity}))});
   renderCart();
   get("cart-dialog").showModal();
 }
 get("open-cart").addEventListener("click", openCart);
 
 get("shipping-zone").addEventListener("change", renderCart);
+for(const id of ["checkout-name","checkout-phone","checkout-address","checkout-code"]) get(id).addEventListener("input", renderCart);
+get("send-order").addEventListener("click",()=>trackShop("whatsapp_handoff",{currency:"EGP",value:currentLines().reduce((n,l)=>n+l.price*l.quantity,0),items:currentLines().map(l=>({...itemEvent(l.key),quantity:l.quantity}))}));
 get("search").addEventListener("input", () => {
-  if (get("search").value.trim()) setView("shop");
+  if (get("search").value.trim()) {activeNeed=""; setView("shop");}
   renderCatalog();
 });
 get("catalog-sort").addEventListener("change", renderCatalog);
@@ -598,7 +650,7 @@ get("bn-cart").addEventListener("click", openCart);
     return r.products.map(entryOf).filter(function (e) { return e && variants.has(e.key); });
   };
   var countLabel = function (n) { return n === 1 ? "منتج واحد" : n === 2 ? "منتجان" : number.format(n) + " منتجات"; };
-  var urlOf = function (id) { return location.origin + location.pathname + "#recipe=" + id; };
+  var urlOf = function (id) { return location.origin + "/recipes/" + id + ".html"; };
 
   var cartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>';
   var shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1"/></svg>';

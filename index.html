@@ -15,26 +15,26 @@
 <meta property="og:site_name" content="بيت الهنا">
 <meta property="og:title" content="بيت الهنا | المتجر">
 <meta property="og:description" content="اختيارات تطمئن إليها وطعم يحبه أهل البيت">
-<meta property="og:image" content="https://bayt-elhana-shop.gptpay001.chatgpt.site/assets/og-image.jpg">
+<meta property="og:image" content="https://beit-elhana-preview.vercel.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bayt-elhana-shop.gptpay001.chatgpt.site/assets/og-image.jpg">
+<meta name="twitter:image" content="https://beit-elhana-preview.vercel.app/assets/og-image.jpg">
 <title>بيت الهنا | المتجر</title>
-<link rel="stylesheet" href="style.css?v=master-20261206">
-<script src="catalog.js?v=master-20261206" defer></script>
+<link rel="stylesheet" href="style.css?v=v23-20261206">
+<script src="catalog.js?v=v23-20261206" defer></script>
 <script src="product-images.js?v=white-catalog-21" defer></script>
-<script src="product-content.js?v=master-20261206" defer></script>
+<script src="product-content.js?v=v23-20261206" defer></script>
 <script src="recipes.js?v=recipes-1" defer></script>
-<script src="shop.js?v=master-20261206" defer></script>
-<script src="budget.js?v=master-20261206" defer></script>
+<script src="shop.js?v=v23-20261206" defer></script>
+<script src="budget.js?v=v23-20261206" defer></script>
 </head>
 <body data-view="home">
 
 <header id="top">
   <div class="wrap top">
     <div class="top-side"><button type="button" id="menu-btn" class="menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="side-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button type="button" id="open-login" class="login-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button></div>
+    <button type="button" id="open-login" class="login-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>تسجيل الدخول</button></div>
     <a class="brand" href="#" aria-label="بيت الهنا، الرئيسية"><img class="brand-logo" src="assets/brand.webp" alt="" width="58" height="58" fetchpriority="high" decoding="async"><span>بيت الهنا<small>BAYT EL HANA</small></span></a>
     <button id="open-cart" class="cart-trigger" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 10h9.800l2-7.500H6.600M9.500 19.500a1.200 1.200 0 1 0 .01 0M16.500 19.500a1.200 1.200 0 1 0 .01 0"/></svg><span id="cart-count">٠</span></button>
   </div>
@@ -50,28 +50,25 @@
     <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>من نحن</span></a>
   </nav>
 </aside>
+<div class="v23-announcement">شحن لجميع المحافظات <span aria-hidden="true">•</span> الدفع عند الاستلام <span aria-hidden="true">•</span> اطلب من غير حساب</div>
 <div class="searchbar wrap" role="search"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" id="search" placeholder="ابحث عن منتج: عسل، زيت، مكسرات" aria-label="البحث عن منتج" autocomplete="off"></label><div id="search-sugg" role="listbox" aria-label="اقتراحات البحث" hidden></div></div>
 <main class="wrap">
-  <section class="hero-clean" id="hero" aria-labelledby="hero-slogan">
-    <img class="hero-logo" src="assets/brand.webp" alt="بيت الهنا" width="124" height="114" fetchpriority="high" decoding="async">
-    <h1 class="hero-slogan" id="hero-slogan">من خيرات الأرض الطيبة</h1>
+  <section class="hero-clean v23-hero" id="hero" aria-labelledby="hero-slogan">
+    <div class="v23-hero-copy"><p class="v23-eyebrow">بيت الهنا · من خيرات الأرض الطيبة</p>
+      <h1 class="hero-slogan" id="hero-slogan">اختيارات تطمئن لها..<br> وطعم يحبه أهل البيت</h1>
+      <p>من فطاركم الصبح لسفرة البيت، اختيارات طبيعية لكل يوم.</p>
+      <div class="v23-hero-actions"><a class="primary" href="#shop" data-shop-all>تسوّق منتجاتنا</a><button type="button" class="secondary" data-category="bundles">اكتشف باقات الهنا</button></div>
+    </div><div class="v23-hero-art" aria-label="منتجات بيت الهنا"><img src="assets/oil-plastic-group.webp" alt="زيت زيتون طَبْخة" width="320" height="320" fetchpriority="high"><img src="assets/sidr-white-v2.webp" alt="عسل السدر" width="320" height="320"><img src="assets/dates-1kg-closed.webp" alt="تمر القصيم" width="320" height="320"><img src="assets/pack-21.webp" alt="زبدة فول سوداني" width="320" height="320"></div>
+  </section>
+  <section id="v23-trust" aria-label="التسوق من بيت الهنا"><div class="v23-trust-grid"><div><b>توصيل لكل مصر</b><small>تعريفة حسب المنطقة</small></div><div><b>الدفع عند الاستلام</b><small>دون إنشاء حساب</small></div><div><b>معاك خطوة بخطوة</b><small>دعم مباشر على واتساب</small></div></div></section>
+  <section id="v23-needs"><div class="section-head"><h2>بتتسوق لإيه النهارده؟</h2></div><div class="v23-needs-grid"><button type="button" data-need="breakfast"><img src="assets/pack-65.webp" alt="" loading="lazy"><b>فطار الهنا</b></button><button type="button" data-category="pantry"><img src="assets/drive-white-11.webp" alt="" loading="lazy"><b>مطبخ الهنا</b></button><button type="button" data-category="nuts"><img src="assets/dates-1kg-closed.webp" alt="" loading="lazy"><b>سناكس الهنا</b></button><button type="button" data-category="natural-oils"><img src="assets/drive-white-8.webp" alt="" loading="lazy"><b>عناية الهنا</b></button></div></section>
+  <section id="featured" aria-labelledby="featured-title">
+    <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
+    <div class="featured-grid" id="featured-products"></div>
   </section>
   <section id="categories" aria-labelledby="category-title">
     <div class="section-head"><h2 id="category-title">تسوّق حسب القسم</h2></div>
     <div class="category-grid" id="category-grid"></div>
-  </section>
-  <section id="recipes-banner" aria-labelledby="recipes-banner-title">
-    <div class="wrap">
-      <a class="recipes-banner-card" href="#recipes">
-        <span class="recipes-banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12v-2M10.5 10h3"/></svg></span>
-        <span class="recipes-banner-text"><b id="recipes-banner-title">وصفات من بيت الهنا</b><i>من خيرات الأرض الطيبة… لأشهى الوصفات على سفرتكم.</i></span>
-        <span class="recipes-banner-cta">اكتشفوا الوصفات</span>
-      </a>
-    </div>
-  </section>
-  <section id="featured" aria-labelledby="featured-title">
-    <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
-    <div class="featured-grid" id="featured-products"></div>
   </section>
   <section id="honey-offers" aria-labelledby="honey-offers-title">
     <div class="section-head"><h2 id="honey-offers-title">عروض العسل</h2></div>
@@ -87,7 +84,7 @@
       <input type="range" id="budget-range" min="100" max="2000" step="25" value="500" aria-describedby="budget-feedback">
       <div class="range-marks" aria-hidden="true"><span>١٠٠ ج.م.</span><span>٢٠٠٠ ج.م.</span></div>
     </div>
-    <div id="budget-needs" class="budget-stars" role="group" aria-label="أقسام التشكيلة"></div>
+    <div id="budget-needs" class="budget-stars" role="group" aria-label="أقسام التشكيلة"></div><div class="v23-budget-options"><label><input type="checkbox" id="budget-flex"> ممكن أزود الميزانية حتى 10% (قبل الشحن)</label><label for="budget-mode">نوع التشكيلة<select id="budget-mode"><option value="balanced">متنوعة</option><option value="economy">اقتصادية – عبوات صغيرة</option><option value="value">قيمة أكبر – عبوات كبيرة</option></select></label></div>
     <dl id="budget-totals" hidden>
       <div><dt>ميزانيتك</dt><dd id="budget-requested"></dd></div>
       <div><dt>التشكيلة قبل الشحن</dt><dd id="budget-total"></dd></div>
@@ -99,10 +96,10 @@
       <button class="primary" id="budget-add-cart" type="button" hidden>أضف التشكيلة إلى السلة</button>
       <button class="secondary" id="budget-reset" type="button" hidden>عودة إلى الاقتراح الأصلي</button>
     </div>
-    <div class="budget-legacy" hidden aria-hidden="true">
-      <input id="budget-amount" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off" tabindex="-1">
+    <div class="budget-legacy">
+      <input id="budget-amount" aria-label="أدخل ميزانيتك بالجنيه" type="text" inputmode="decimal" placeholder="مثال ٧٥٠" maxlength="18" autocomplete="off">
       <label for="budget-size">حجم العبوة</label>
-      <select id="budget-size" tabindex="-1"><option value="">أي حجم</option><option value="small">عبوات أصغر</option><option value="large">عبوات أكبر</option></select>
+      <select id="budget-size"><option value="">أي حجم</option><option value="small">عبوات أصغر</option><option value="large">عبوات أكبر</option></select>
       <details class="budget-exclusions"><summary>استبعد فئات أو منتجات <span id="budget-excluded-count"></span></summary>
         <fieldset><legend>الفئات المستبعدة</legend><div id="budget-excluded-categories" class="budget-choices"></div></fieldset>
         <div class="budget-exclude-product"><label for="budget-exclude-product" class="budget-label">استبعد منتجًا بكل أحجامه</label><select id="budget-exclude-product"></select></div>
@@ -110,6 +107,16 @@
       </details>
       <div id="budget-add-choice" hidden><label for="budget-add-choice-select">اختر عبوة تناسب المتبقي</label><select id="budget-add-choice-select"></select><button class="secondary" id="budget-add-item" type="button" disabled>أضف إلى التشكيلة</button></div>
       <div class="budget-meter" aria-hidden="true"><div id="budget-meter-fill"></div></div>
+    </div>
+  </section>
+  <section id="v23-community"><div class="v23-community"><h2>الهنا في بيوتكم</h2><p>جرّبتوا منتجاتنا؟ شاركونا رأيكم الحقيقي، أو اتواصلوا معانا قبل ما تختاروا.</p><a class="secondary" href="https://wa.me/201556099092?text=%D8%A3%D8%AD%D8%A8%20%D8%A3%D8%B4%D8%A7%D8%B1%D9%83%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%8A%20%D9%85%D8%B9%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D9%87%D9%86%D8%A7" target="_blank" rel="noopener">شارك تجربتك</a></div></section>
+  <section id="recipes-banner" aria-labelledby="recipes-banner-title">
+    <div class="wrap">
+      <a class="recipes-banner-card" href="#recipes">
+        <span class="recipes-banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12v-2M10.5 10h3"/></svg></span>
+        <span class="recipes-banner-text"><b id="recipes-banner-title">وصفات من بيت الهنا</b><i>من خيرات الأرض الطيبة… لأشهى الوصفات على سفرتكم.</i></span>
+        <span class="recipes-banner-cta">اكتشفوا الوصفات</span>
+      </a>
     </div>
   </section>
   <section class="locations" id="locations" aria-labelledby="locations-title">
@@ -128,7 +135,7 @@
   </section>
   <section class="help" id="help" aria-labelledby="help-title">
     <h2 id="help-title">خدمة العملاء</h2>
-    <details><summary>الطلب والتوصيل</summary><p>جهّز السلة وافتح واتساب لإرسال الملخص. يراجع فريق بيت الهنا التوفر وتكلفة التوصيل والمدة معك قبل التأكيد.</p></details>
+    <details><summary>الدفع وإتمام الطلب</summary><p>اختَر المنتجات، وراجع سلتك، ثم أرسل ملخص الطلب إلى فريقنا عبر واتساب. الدفع عند الاستلام ولا يلزم حساب. لا يُعد الطلب مؤكدًا إلا بعد مراجعة التوفر والتكلفة مع الفريق.</p></details><details><summary>الطلب والتوصيل</summary><p>جهّز السلة وافتح واتساب لإرسال الملخص. يراجع فريق بيت الهنا التوفر وتكلفة التوصيل والمدة معك قبل التأكيد.</p></details>
     <details><summary>إذا وصل المنتج تالفًا أو مختلفًا عن الطلب</summary><p>تواصل مع فريق بيت الهنا عبر واتساب وأرسل بيانات الطلب وصورة العبوة أو المنتج ليراجع الفريق الحالة ويُبلغك بالخطوة المناسبة.</p></details>
     <a class="secondary" href="https://wa.me/201556099092" target="_blank" rel="noopener">واتساب بيت الهنا <bdi>01556099092</bdi></a>
   </section>
@@ -226,7 +233,7 @@
   </section>
   <section id="shop" aria-labelledby="shop-title">
     <div class="section-head catalog-head"><h2 id="shop-title">كل المنتجات</h2><a class="secondary shop-back" href="#top">الرئيسية →</a></div>
-    <div class="catalog-toolbar">
+    <div class="catalog-toolbar"><div id="v23-shop-context" class="v23-shop-context"></div>
       <p id="catalog-count" role="status"></p>
       <label for="catalog-sort">الترتيب <select id="catalog-sort"><option value="">حسب الكتالوج</option><option value="price-low">الأقل سعرًا</option><option value="price-high">الأعلى سعرًا</option></select></label>
     </div>
@@ -243,7 +250,7 @@
     <p id="no-results" hidden role="status">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى أو قسمًا مختلفًا.</p>
   </section>
 </main>
-<footer><div class="wrap footer"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#top">بيت الهنا</a><p>اختيارات تطمئن إليها، وطعم يحبه أهل البيت</p></div><nav class="footer-nav" aria-label="روابط سريعة"><a href="#shop">المنتجات</a><a href="#honey-offers">العروض</a><a href="#locations">فروعنا</a><a href="#help">خدمة العملاء</a><a href="#about">من نحن</a><a href="#recipes">وصفات الهنا</a></nav><div class="footer-contact"><span class="footer-label">اطلب أو اسأل على واتساب</span><a class="footer-phone" href="https://wa.me/201556099092" target="_blank" rel="noopener"><bdi>01556099092</bdi></a></div></div><div class="footer-base"><p>© ٢٠٢٦ بيت الهنا. جميع الحقوق محفوظة.</p><div class="pay-badges footer-pay" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div></div></div></footer>
+<footer><div class="wrap footer"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#top">بيت الهنا</a><p>اختيارات تطمئن إليها، وطعم يحبه أهل البيت</p></div><nav class="footer-nav" aria-label="روابط سريعة"><a href="#shop">المنتجات</a><a href="#honey-offers">العروض</a><a href="#locations">فروعنا</a><a href="#help">خدمة العملاء</a><a href="#about">من نحن</a><a href="#recipes">وصفات الهنا</a><a href="/collections/index.html">دليل الأقسام</a><a href="#help">الشحن والاسترجاع</a></nav><div class="footer-contact"><span class="footer-label">اطلب أو اسأل على واتساب</span><a class="footer-phone" href="https://wa.me/201556099092" target="_blank" rel="noopener"><bdi>01556099092</bdi></a></div></div><div class="footer-base"><p>© ٢٠٢٦ بيت الهنا. جميع الحقوق محفوظة.</p><div class="pay-badges footer-pay" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div></div></div></footer>
 <dialog id="login-dialog" aria-labelledby="login-title">
   <div class="dialog-head"><h2 id="login-title">تسجيل الدخول</h2><button type="button" data-close="login-dialog" aria-label="إغلاق تسجيل الدخول">×</button></div>
   <form id="login-form" novalidate>
@@ -274,13 +281,20 @@
   <div class="dialog-head"><h2 id="cart-title">سلتك</h2><button type="button" data-close="cart-dialog" aria-label="إغلاق السلة">×</button></div>
   <p id="cart-update" hidden>تغيّرت بعض عبوات الزيت أو التمر في سلتك المحفوظة مع الكتالوج الجديد. اختر العبوة الحالية من المتجر.</p>
   <div id="free-ship" hidden><p id="free-ship-text"></p><div class="fs-track"><div class="fs-fill" id="free-ship-fill"></div></div></div>
-  <div id="cart-lines"></div>
+  <div id="cart-lines"></div><div id="cart-related"></div>
   <div class="cart-controls">
     <label for="shipping-zone">منطقة التوصيل</label>
     <select id="shipping-zone"><option value="">اختر منطقة التوصيل</option></select>
     <p id="shipping-info"></p>
     <p class="ship-note">الشحن حسب المنطقة للشحنات حتى ٢ كجم (الشروق ٨١ ج.م.)، ويأكد الفريق التكلفة والمدة بعد مراجعة الوزن والعنوان على واتساب.</p>
     <dl id="cart-totals"></dl>
+    <details class="v23-checkout-details" id="checkout-details"><summary>جهّز بيانات التوصيل (اختياري)</summary>
+      <label for="checkout-name">الاسم</label><input id="checkout-name" autocomplete="name" maxlength="100">
+      <label for="checkout-phone">رقم الموبايل</label><input id="checkout-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" dir="ltr">
+      <label for="checkout-address">العنوان</label><textarea id="checkout-address" autocomplete="street-address" rows="2" maxlength="300"></textarea>
+      <label for="checkout-code">معاك كود خصم؟</label><input id="checkout-code" maxlength="40" autocomplete="off" placeholder="الكود، إن وُجد" dir="ltr">
+      <p class="ship-note">الكود يُرسل للفريق للتحقق من شروطه، ولا يُخصم تلقائيًا. البيانات تُضاف إلى الرسالة عند إرسالها، ولا نسجلها هنا في قاعدة بيانات.</p>
+    </details>
     <div class="pay-badges" aria-label="طرق الدفع"><span class="pay-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg>الدفع عند الاستلام</span></div>
     <a class="primary" id="send-order" target="_self" rel="noopener" hidden>أكمل الطلب عبر واتساب</a>
     <p id="order-note" hidden>سيُفتح واتساب برسالة جاهزة. اضغط إرسال هناك ليراجع الفريق الطلب؛ فتح واتساب وحده ليس تأكيدًا للطلب.</p>
