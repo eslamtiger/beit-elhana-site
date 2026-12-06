@@ -1,65 +1,82 @@
 const categories = [
   [
+    "olive-oil",
+    "زيت الزيتون",
+    "oil-plastic-group",
+    "Olive Oil"
+  ],
+  [
     "pantry",
-    "السمن والزيوت والخل",
-    "olive"
+    "مطبخ الهنا – أساسيات المطبخ",
+    "oil-plastic-group",
+    "Kitchen Essentials"
   ],
   [
     "spread",
     "الإسبريدات والطحينة",
-    "peanut"
+    "pack-21",
+    "Spreads & Tahini"
   ],
   [
     "honey",
-    "العسل ومنتجات الخلية",
-    "honey-citrus-offer"
+    "عسل الهنا ومنتجات الخلية",
+    "honey-citrus-offer",
+    "Honey & Honeycomb"
   ],
   [
     "nuts",
-    "التمور والمكسرات",
-    "category-nuts-assortment"
+    "سناكس الهنا – التمور والمكسرات",
+    "category-nuts-assortment",
+    "Dates, Nuts & Snacks"
   ],
   [
     "seeds",
     "البذور والألياف",
-    "sku-50"
+    "sku-50",
+    "Seeds & Fiber"
   ],
   [
     "flour",
-    "الدقيق والشوفان",
-    "sku-65"
+    "الدقيق والشوفان والتلبينة",
+    "sku-65",
+    "Flour & Grains"
   ],
   [
     "herbs",
-    "المنتجات الطبيعية والأعشاب",
-    "sku-68"
+    "أعشاب الهنا",
+    "sku-68",
+    "Herbs & Botanicals"
   ],
   [
     "sweeteners",
-    "المحليات والكاكاو",
-    "sku-76"
+    "حلا الهنا – المحليات والكاكاو",
+    "sku-76",
+    "Sweeteners & Cocoa"
   ],
   [
     "spices",
-    "التوابل والأملاح",
-    "sku-92"
+    "توابل الهنا والأملاح",
+    "sku-92",
+    "Spices & Salts"
   ],
   [
     "natural-oils",
-    "الزيوت الطبيعية",
-    "sku-94"
+    "عناية الهنا – العناية الطبيعية",
+    "sku-94",
+    "Natural Care"
   ],
   [
     "bundles",
-    "الباقات",
-    "breakfast"
+    "باقات الهنا",
+    "breakfast",
+    "Hana Bundles"
   ]
 ];
 
 const products = [
   {
     "id": "sku-1",
-    "name": "سمنة بلدي",
+    "name": "سمنة بلدي جاموسي",
     "category": "pantry",
     "image": "pack-1",
     "options": [
@@ -71,12 +88,19 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على مكونات ألبان."
+    "allergen": "يحتوي على مكونات ألبان.",
+    "nameEn": "Buffalo Ghee",
+    "websiteCategories": [
+      "pantry"
+    ],
+    "masterSkus": {
+      "1": "BH-KIT-001"
+    }
   },
   {
     "id": "olive",
-    "name": "زيت زيتون عرايشي بكر ممتاز (رشة)",
-    "category": "pantry",
+    "name": "زيت زيتون رَشّة بكر ممتاز",
+    "category": "olive-oil",
     "image": "olive",
     "options": [
       [
@@ -93,12 +117,21 @@ const products = [
         3,
         null
       ]
-    ]
+    ],
+    "nameEn": "Rasha Extra Virgin Olive Oil",
+    "websiteCategories": [
+      "olive-oil",
+      "pantry"
+    ],
+    "masterSkus": {
+      "2": "BH-OIL-004",
+      "3": "BH-OIL-005"
+    }
   },
   {
     "id": "sku-5",
-    "name": "زيت زيتون عرايشي بكر ممتاز (طبخة)",
-    "category": "pantry",
+    "name": "زيت زيتون طَبْخة",
+    "category": "olive-oil",
     "image": null,
     "options": [
       [
@@ -122,7 +155,17 @@ const products = [
         7,
         null
       ]
-    ]
+    ],
+    "nameEn": "Tabkha Olive Oil",
+    "websiteCategories": [
+      "olive-oil",
+      "pantry"
+    ],
+    "masterSkus": {
+      "5": "BH-OIL-001",
+      "6": "BH-OIL-002",
+      "7": "BH-OIL-003"
+    }
   },
   {
     "id": "sku-8",
@@ -137,11 +180,19 @@ const products = [
         8,
         null
       ]
-    ]
+    ],
+    "nameEn": "Za'atar Blend",
+    "websiteCategories": [
+      "pantry",
+      "spices"
+    ],
+    "masterSkus": {
+      "8": "BH-KIT-002"
+    }
   },
   {
     "id": "sku-9",
-    "name": "خل تفاح زجاج",
+    "name": "خل تفاح طبيعي زجاج",
     "category": "pantry",
     "image": "sku-9",
     "options": [
@@ -159,11 +210,19 @@ const products = [
         10,
         "catalog-pack-10"
       ]
-    ]
+    ],
+    "nameEn": "Apple Cider Vinegar",
+    "websiteCategories": [
+      "pantry"
+    ],
+    "masterSkus": {
+      "9": "BH-KIT-003",
+      "10": "BH-KIT-004"
+    }
   },
   {
     "id": "sku-11",
-    "name": "خل تفاح بلاستيك",
+    "name": "خل تفاح طبيعي بلاستيك",
     "category": "pantry",
     "image": null,
     "options": [
@@ -176,12 +235,20 @@ const products = [
       ],
       [
         "٥٠٠ مل",
-        199,
+        200,
         null,
         11,
         "catalog-pack-11"
       ]
-    ]
+    ],
+    "nameEn": "Apple Cider Vinegar",
+    "websiteCategories": [
+      "pantry"
+    ],
+    "masterSkus": {
+      "11": "BH-KIT-006",
+      "12": "BH-KIT-005"
+    }
   },
   {
     "id": "sku-13",
@@ -203,7 +270,15 @@ const products = [
         13,
         "catalog-pack-13"
       ]
-    ]
+    ],
+    "nameEn": "Garlic Vinegar",
+    "websiteCategories": [
+      "pantry"
+    ],
+    "masterSkus": {
+      "13": "BH-KIT-008",
+      "14": "BH-KIT-007"
+    }
   },
   {
     "id": "sku-15",
@@ -225,7 +300,15 @@ const products = [
         15,
         "catalog-pack-15"
       ]
-    ]
+    ],
+    "nameEn": "Grape Vinegar",
+    "websiteCategories": [
+      "pantry"
+    ],
+    "masterSkus": {
+      "15": "BH-KIT-010",
+      "16": "BH-KIT-009"
+    }
   },
   {
     "id": "sku-17",
@@ -240,7 +323,15 @@ const products = [
         17,
         null
       ]
-    ]
+    ],
+    "nameEn": "Dark Chocolate Spread",
+    "websiteCategories": [
+      "spread",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "17": "BH-SPR-001"
+    }
   },
   {
     "id": "sku-18",
@@ -255,7 +346,14 @@ const products = [
         18,
         null
       ]
-    ]
+    ],
+    "nameEn": "Cappuccino Spread",
+    "websiteCategories": [
+      "spread"
+    ],
+    "masterSkus": {
+      "18": "BH-SPR-002"
+    }
   },
   {
     "id": "sku-19",
@@ -270,7 +368,14 @@ const products = [
         19,
         null
       ]
-    ]
+    ],
+    "nameEn": "Dark Coffee Spread",
+    "websiteCategories": [
+      "spread"
+    ],
+    "masterSkus": {
+      "19": "BH-SPR-003"
+    }
   },
   {
     "id": "sku-20",
@@ -285,7 +390,15 @@ const products = [
         20,
         null
       ]
-    ]
+    ],
+    "nameEn": "Chocolate Hazelnut Spread",
+    "websiteCategories": [
+      "spread",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "20": "BH-SPR-004"
+    }
   },
   {
     "id": "peanut",
@@ -301,7 +414,14 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على فول سوداني."
+    "allergen": "يحتوي على فول سوداني.",
+    "nameEn": "Creamy Peanut Butter",
+    "websiteCategories": [
+      "spread"
+    ],
+    "masterSkus": {
+      "21": "BH-SPR-005"
+    }
   },
   {
     "id": "sku-22",
@@ -317,7 +437,14 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على فول سوداني."
+    "allergen": "يحتوي على فول سوداني.",
+    "nameEn": "Chocolate Peanut Butter",
+    "websiteCategories": [
+      "spread"
+    ],
+    "masterSkus": {
+      "22": "BH-SPR-006"
+    }
   },
   {
     "id": "sku-23",
@@ -340,11 +467,20 @@ const products = [
         "tahini-750"
       ]
     ],
-    "allergen": "يحتوي على سمسم."
+    "allergen": "يحتوي على سمسم.",
+    "nameEn": "Sesame Tahini",
+    "websiteCategories": [
+      "pantry",
+      "spread"
+    ],
+    "masterSkus": {
+      "23": "BH-SPR-007",
+      "24": "BH-SPR-008"
+    }
   },
   {
     "id": "sku-25",
-    "name": "شمع العسل / لقمة الخلية",
+    "name": "شمع العسل – لقمة الخلية",
     "category": "honey",
     "image": null,
     "options": [
@@ -355,7 +491,14 @@ const products = [
         25,
         null
       ]
-    ]
+    ],
+    "nameEn": "Honeycomb",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "25": "BH-HNY-001"
+    }
   },
   {
     "id": "sku-26",
@@ -377,7 +520,15 @@ const products = [
         26,
         null
       ]
-    ]
+    ],
+    "nameEn": "Sidr Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "26": "BH-HNY-003",
+      "27": "BH-HNY-002"
+    }
   },
   {
     "id": "sku-28",
@@ -399,7 +550,15 @@ const products = [
         28,
         "pack-28"
       ]
-    ]
+    ],
+    "nameEn": "Marjoram Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "28": "BH-HNY-005",
+      "29": "BH-HNY-004"
+    }
   },
   {
     "id": "clover",
@@ -421,7 +580,15 @@ const products = [
         30,
         "pack-30"
       ]
-    ]
+    ],
+    "nameEn": "Clover Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "30": "BH-HNY-007",
+      "31": "BH-HNY-006"
+    }
   },
   {
     "id": "citrus",
@@ -443,7 +610,15 @@ const products = [
         32,
         "pack-32"
       ]
-    ]
+    ],
+    "nameEn": "Citrus Blossom Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "32": "BH-HNY-009",
+      "33": "BH-HNY-008"
+    }
   },
   {
     "id": "sku-34",
@@ -465,7 +640,15 @@ const products = [
         34,
         "pack-34"
       ]
-    ]
+    ],
+    "nameEn": "Mountain Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "34": "BH-HNY-011",
+      "35": "BH-HNY-010"
+    }
   },
   {
     "id": "sku-36",
@@ -487,29 +670,46 @@ const products = [
         36,
         "pack-36"
       ]
-    ]
+    ],
+    "nameEn": "Black Seed Honey",
+    "websiteCategories": [
+      "honey"
+    ],
+    "masterSkus": {
+      "36": "BH-HNY-013",
+      "37": "BH-HNY-012"
+    }
   },
   {
     "id": "dates",
-    "name": "تمر القصيم الرطب الملكي",
+    "name": "تمر القصيم رطب سكري ملكي",
     "category": "nuts",
     "image": null,
     "options": [
       [
         "٥٠٠ جم",
-        135,
+        145,
         500,
         39,
         null
       ],
       [
         "١ كجم",
-        250,
+        280,
         1000,
         38,
         null
       ]
-    ]
+    ],
+    "nameEn": "Royal Sukkari Dates",
+    "websiteCategories": [
+      "nuts",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "38": "BH-NUT-002",
+      "39": "BH-NUT-001"
+    }
   },
   {
     "id": "sku-40",
@@ -532,7 +732,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على عين جمل."
+    "allergen": "يحتوي على عين جمل.",
+    "nameEn": "Jumbo Walnuts",
+    "websiteCategories": [
+      "nuts"
+    ],
+    "masterSkus": {
+      "40": "BH-NUT-004",
+      "41": "BH-NUT-003"
+    }
   },
   {
     "id": "almonds",
@@ -555,7 +763,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على لوز."
+    "allergen": "يحتوي على لوز.",
+    "nameEn": "Roasted Almonds",
+    "websiteCategories": [
+      "nuts"
+    ],
+    "masterSkus": {
+      "42": "BH-NUT-006",
+      "43": "BH-NUT-005"
+    }
   },
   {
     "id": "sku-44",
@@ -578,7 +794,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على كاجو."
+    "allergen": "يحتوي على كاجو.",
+    "nameEn": "Roasted Salted Cashews",
+    "websiteCategories": [
+      "nuts"
+    ],
+    "masterSkus": {
+      "44": "BH-NUT-008",
+      "45": "BH-NUT-007"
+    }
   },
   {
     "id": "sku-46",
@@ -601,7 +825,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على فستق."
+    "allergen": "يحتوي على فستق.",
+    "nameEn": "Roasted Salted Pistachios",
+    "websiteCategories": [
+      "nuts"
+    ],
+    "masterSkus": {
+      "46": "BH-NUT-010",
+      "47": "BH-NUT-009"
+    }
   },
   {
     "id": "nuts",
@@ -624,7 +856,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على مكسرات."
+    "allergen": "يحتوي على مكسرات.",
+    "nameEn": "Mixed Nuts",
+    "websiteCategories": [
+      "nuts"
+    ],
+    "masterSkus": {
+      "48": "BH-NUT-012",
+      "49": "BH-NUT-011"
+    }
   },
   {
     "id": "sku-50",
@@ -646,7 +886,15 @@ const products = [
         50,
         "pack-50"
       ]
-    ]
+    ],
+    "nameEn": "Seed Mix",
+    "websiteCategories": [
+      "seeds"
+    ],
+    "masterSkus": {
+      "50": "BH-SED-002",
+      "51": "BH-SED-001"
+    }
   },
   {
     "id": "sku-52",
@@ -668,7 +916,16 @@ const products = [
         52,
         "sku-52"
       ]
-    ]
+    ],
+    "nameEn": "Pumpkin Seeds",
+    "websiteCategories": [
+      "nuts",
+      "seeds"
+    ],
+    "masterSkus": {
+      "52": "BH-SED-004",
+      "53": "BH-SED-003"
+    }
   },
   {
     "id": "sku-54",
@@ -690,7 +947,16 @@ const products = [
         54,
         "sku-54"
       ]
-    ]
+    ],
+    "nameEn": "Sunflower Seeds",
+    "websiteCategories": [
+      "nuts",
+      "seeds"
+    ],
+    "masterSkus": {
+      "54": "BH-SED-006",
+      "55": "BH-SED-005"
+    }
   },
   {
     "id": "sku-56",
@@ -705,7 +971,14 @@ const products = [
         56,
         null
       ]
-    ]
+    ],
+    "nameEn": "Chia Seeds",
+    "websiteCategories": [
+      "seeds"
+    ],
+    "masterSkus": {
+      "56": "BH-SED-007"
+    }
   },
   {
     "id": "sku-57",
@@ -727,7 +1000,15 @@ const products = [
         57,
         "sku-57"
       ]
-    ]
+    ],
+    "nameEn": "Flaxseeds",
+    "websiteCategories": [
+      "seeds"
+    ],
+    "masterSkus": {
+      "57": "BH-SED-009",
+      "58": "BH-SED-008"
+    }
   },
   {
     "id": "sku-59",
@@ -737,12 +1018,19 @@ const products = [
     "options": [
       [
         "٢٠٠ جم",
-        199,
+        210,
         200,
         59,
         null
       ]
-    ]
+    ],
+    "nameEn": "Gum Arabic",
+    "websiteCategories": [
+      "seeds"
+    ],
+    "masterSkus": {
+      "59": "BH-SED-010"
+    }
   },
   {
     "id": "sku-60",
@@ -757,7 +1045,14 @@ const products = [
         60,
         null
       ]
-    ]
+    ],
+    "nameEn": "Psyllium Husk",
+    "websiteCategories": [
+      "seeds"
+    ],
+    "masterSkus": {
+      "60": "BH-SED-011"
+    }
   },
   {
     "id": "sku-61",
@@ -773,11 +1068,18 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على لوز."
+    "allergen": "يحتوي على لوز.",
+    "nameEn": "Almond Flour",
+    "websiteCategories": [
+      "flour"
+    ],
+    "masterSkus": {
+      "61": "BH-FLR-001"
+    }
   },
   {
     "id": "sku-62",
-    "name": "دقيق شعير (تلبينة)",
+    "name": "تلبينة – دقيق الشعير",
     "category": "flour",
     "image": "sku-62",
     "options": [
@@ -796,7 +1098,15 @@ const products = [
         null
       ]
     ],
-    "allergen": "يحتوي على شعير."
+    "allergen": "يحتوي على شعير.",
+    "nameEn": "Talbina Barley Flour",
+    "websiteCategories": [
+      "flour"
+    ],
+    "masterSkus": {
+      "62": "BH-FLR-006",
+      "63": "BH-FLR-005"
+    }
   },
   {
     "id": "sku-64",
@@ -811,7 +1121,14 @@ const products = [
         64,
         null
       ]
-    ]
+    ],
+    "nameEn": "Coconut Flour",
+    "websiteCategories": [
+      "flour"
+    ],
+    "masterSkus": {
+      "64": "BH-FLR-002"
+    }
   },
   {
     "id": "sku-65",
@@ -826,7 +1143,14 @@ const products = [
         65,
         null
       ]
-    ]
+    ],
+    "nameEn": "Whole Grain Oats",
+    "websiteCategories": [
+      "flour"
+    ],
+    "masterSkus": {
+      "65": "BH-FLR-003"
+    }
   },
   {
     "id": "sku-66",
@@ -841,7 +1165,14 @@ const products = [
         66,
         null
       ]
-    ]
+    ],
+    "nameEn": "Oat Flour",
+    "websiteCategories": [
+      "flour"
+    ],
+    "masterSkus": {
+      "66": "BH-FLR-004"
+    }
   },
   {
     "id": "sku-68",
@@ -856,7 +1187,14 @@ const products = [
         68,
         null
       ]
-    ]
+    ],
+    "nameEn": "Herbal Tea for Women",
+    "websiteCategories": [
+      "herbs"
+    ],
+    "masterSkus": {
+      "68": "BH-HRB-001"
+    }
   },
   {
     "id": "sku-69",
@@ -871,7 +1209,14 @@ const products = [
         69,
         null
       ]
-    ]
+    ],
+    "nameEn": "Moringa",
+    "websiteCategories": [
+      "herbs"
+    ],
+    "masterSkus": {
+      "69": "BH-HRB-002"
+    }
   },
   {
     "id": "sku-70",
@@ -886,7 +1231,14 @@ const products = [
         70,
         null
       ]
-    ]
+    ],
+    "nameEn": "Ashwagandha",
+    "websiteCategories": [
+      "herbs"
+    ],
+    "masterSkus": {
+      "70": "BH-HRB-003"
+    }
   },
   {
     "id": "sku-71",
@@ -901,12 +1253,19 @@ const products = [
         71,
         null
       ]
-    ]
+    ],
+    "nameEn": "Indian Costus",
+    "websiteCategories": [
+      "herbs"
+    ],
+    "masterSkus": {
+      "71": "BH-HRB-004"
+    }
   },
   {
     "id": "sku-72",
     "name": "سدر مطحون",
-    "category": "herbs",
+    "category": "natural-oils",
     "image": "sku-72",
     "options": [
       [
@@ -923,7 +1282,15 @@ const products = [
         72,
         null
       ]
-    ]
+    ],
+    "nameEn": "Sidr Powder",
+    "websiteCategories": [
+      "natural-oils"
+    ],
+    "masterSkus": {
+      "72": "BH-HRB-006",
+      "73": "BH-HRB-005"
+    }
   },
   {
     "id": "sku-74",
@@ -938,7 +1305,16 @@ const products = [
         74,
         null
       ]
-    ]
+    ],
+    "nameEn": "Arish Za'atar",
+    "websiteCategories": [
+      "pantry",
+      "herbs",
+      "spices"
+    ],
+    "masterSkus": {
+      "74": "BH-HRB-007"
+    }
   },
   {
     "id": "sku-75",
@@ -953,7 +1329,14 @@ const products = [
         75,
         null
       ]
-    ]
+    ],
+    "nameEn": "Ginkgo Biloba",
+    "websiteCategories": [
+      "herbs"
+    ],
+    "masterSkus": {
+      "75": "BH-HRB-008"
+    }
   },
   {
     "id": "sku-76",
@@ -968,7 +1351,15 @@ const products = [
         76,
         null
       ]
-    ]
+    ],
+    "nameEn": "Stevia Sweetener",
+    "websiteCategories": [
+      "flour",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "76": "BH-SWT-001"
+    }
   },
   {
     "id": "sku-77",
@@ -978,12 +1369,20 @@ const products = [
     "options": [
       [
         "١٨٠ جم",
-        100,
+        110,
         180,
         77,
         null
       ]
-    ]
+    ],
+    "nameEn": "Date Powder",
+    "websiteCategories": [
+      "flour",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "77": "BH-SWT-002"
+    }
   },
   {
     "id": "sku-78",
@@ -998,7 +1397,15 @@ const products = [
         78,
         null
       ]
-    ]
+    ],
+    "nameEn": "Light Cocoa Powder",
+    "websiteCategories": [
+      "flour",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "78": "BH-SWT-003"
+    }
   },
   {
     "id": "sku-79",
@@ -1013,7 +1420,15 @@ const products = [
         79,
         null
       ]
-    ]
+    ],
+    "nameEn": "Dark Cocoa Powder",
+    "websiteCategories": [
+      "flour",
+      "sweeteners"
+    ],
+    "masterSkus": {
+      "79": "BH-SWT-004"
+    }
   },
   {
     "id": "sku-80",
@@ -1029,7 +1444,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Cinnamon",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "80": "BH-SPC-001"
+    }
   },
   {
     "id": "sku-81",
@@ -1045,7 +1467,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Curry Powder",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "81": "BH-SPC-002"
+    }
   },
   {
     "id": "sku-82",
@@ -1061,11 +1490,18 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Cumin",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "82": "BH-SPC-003"
+    }
   },
   {
     "id": "sku-83",
-    "name": "كركم عالي الجودة",
+    "name": "كركم",
     "category": "spices",
     "image": "sku-83",
     "options": [
@@ -1077,7 +1513,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Turmeric",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "83": "BH-SPC-004"
+    }
   },
   {
     "id": "sku-84",
@@ -1093,7 +1536,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Aswan Chili",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "84": "BH-SPC-005"
+    }
   },
   {
     "id": "sku-85",
@@ -1109,7 +1559,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Black Pepper",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "85": "BH-SPC-006"
+    }
   },
   {
     "id": "sku-86",
@@ -1125,7 +1582,14 @@ const products = [
         null
       ]
     ],
-    "imageNote": "صورة العبوة من عرض التوابل."
+    "imageNote": "صورة العبوة من عرض التوابل.",
+    "nameEn": "Coriander",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "86": "BH-SPC-007"
+    }
   },
   {
     "id": "sku-87",
@@ -1140,11 +1604,18 @@ const products = [
         87,
         null
       ]
-    ]
+    ],
+    "nameEn": "Ginger",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "87": "BH-SPC-008"
+    }
   },
   {
     "id": "sku-88",
-    "name": "حبهان بودر عالي الجودة",
+    "name": "حبهان بودر",
     "category": "spices",
     "image": "pack-88",
     "options": [
@@ -1155,7 +1626,14 @@ const products = [
         88,
         null
       ]
-    ]
+    ],
+    "nameEn": "Cardamom Powder",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "88": "BH-SPC-009"
+    }
   },
   {
     "id": "sku-89",
@@ -1170,7 +1648,14 @@ const products = [
         89,
         null
       ]
-    ]
+    ],
+    "nameEn": "Coarse Sea Salt",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "89": "BH-SPC-010"
+    }
   },
   {
     "id": "sku-90",
@@ -1185,7 +1670,14 @@ const products = [
         90,
         null
       ]
-    ]
+    ],
+    "nameEn": "Fine Sea Salt",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "90": "BH-SPC-011"
+    }
   },
   {
     "id": "sku-91",
@@ -1200,7 +1692,14 @@ const products = [
         91,
         null
       ]
-    ]
+    ],
+    "nameEn": "Coarse Himalayan Salt",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "91": "BH-SPC-012"
+    }
   },
   {
     "id": "sku-92",
@@ -1215,12 +1714,19 @@ const products = [
         92,
         null
       ]
-    ]
+    ],
+    "nameEn": "Fine Himalayan Salt",
+    "websiteCategories": [
+      "spices"
+    ],
+    "masterSkus": {
+      "92": "BH-SPC-013"
+    }
   },
   {
     "id": "sku-93",
-    "name": "زيت جوز الهند ١٢٥ مل",
-    "category": "natural-oils",
+    "name": "زيت جوز الهند",
+    "category": "pantry",
     "image": "sku-93",
     "options": [
       [
@@ -1230,7 +1736,15 @@ const products = [
         93,
         null
       ]
-    ]
+    ],
+    "nameEn": "Coconut Oil",
+    "websiteCategories": [
+      "pantry",
+      "natural-oils"
+    ],
+    "masterSkus": {
+      "93": "BH-NAT-003"
+    }
   },
   {
     "id": "sku-94",
@@ -1245,12 +1759,19 @@ const products = [
         94,
         null
       ]
-    ]
+    ],
+    "nameEn": "Cyperus Oil",
+    "websiteCategories": [
+      "natural-oils"
+    ],
+    "masterSkus": {
+      "94": "BH-NAT-002"
+    }
   },
   {
     "id": "sku-95",
-    "name": "زيت جوز الهند معصور على البارد ٢٥٠ مل",
-    "category": "natural-oils",
+    "name": "زيت جوز الهند",
+    "category": "pantry",
     "image": null,
     "options": [
       [
@@ -1260,7 +1781,15 @@ const products = [
         95,
         null
       ]
-    ]
+    ],
+    "nameEn": "Coconut Oil",
+    "websiteCategories": [
+      "pantry",
+      "natural-oils"
+    ],
+    "masterSkus": {
+      "95": "BH-NAT-001"
+    }
   },
   {
     "id": "breakfast",
@@ -1277,7 +1806,12 @@ const products = [
         null,
         null
       ]
-    ]
+    ],
+    "nameEn": "Hana Breakfast Bundle",
+    "websiteCategories": [
+      "bundles"
+    ],
+    "masterSkus": {}
   }
 ];
 
@@ -1311,3 +1845,10 @@ for (const offer of honeyOffers) {
   offer.image = offer.id;
   products.push(offer);
 }
+
+// Master 06/12/2026: legacy IDs remain stable for orders, offers and recipes.
+const websiteCategoryOrder = {"olive-oil":["sku-5","olive"],"pantry":["sku-1","sku-5","olive","sku-93","sku-95","sku-8","sku-74","sku-9","sku-11","sku-13","sku-15","sku-23"],"spread":["peanut","sku-22","sku-20","sku-17","sku-18","sku-19","sku-23"],"honey":["clover","citrus","sku-36","sku-34","sku-28","sku-26","sku-25"],"nuts":["dates","nuts","sku-40","almonds","sku-44","sku-46","sku-52","sku-54"],"seeds":["sku-50","sku-52","sku-54","sku-56","sku-57","sku-59","sku-60"],"flour":["sku-66","sku-65","sku-61","sku-64","sku-62","sku-77","sku-76","sku-78","sku-79"],"herbs":["sku-68","sku-69","sku-70","sku-71","sku-75","sku-74"],"sweeteners":["sku-77","sku-76","sku-78","sku-79","sku-20","sku-17","dates"],"spices":["sku-8","sku-74","sku-80","sku-81","sku-82","sku-83","sku-84","sku-85","sku-86","sku-87","sku-88","sku-89","sku-90","sku-91","sku-92"],"natural-oils":["sku-72","sku-94","sku-93","sku-95"],"bundles":["breakfast","honey-offer-duo","honey-offer-five","honey-offer-kings"]};
+const categoryArtwork = {"olive-oil":["sku-5","olive"],"pantry":["sku-1","sku-5","sku-9","sku-8"],"spread":["peanut","sku-20","sku-23"],"honey":["clover","citrus","sku-26"],"nuts":["dates","nuts","sku-46"],"seeds":["sku-50","sku-52","sku-54"],"flour":["sku-65","sku-61","sku-62"],"herbs":["sku-68","sku-69","sku-71"],"sweeteners":["sku-77","sku-78","sku-76"],"spices":["sku-83","sku-80","sku-85"],"natural-oils":["sku-72","sku-94","sku-95"],"bundles":["breakfast","honey-offer-duo","honey-offer-kings"]};
+const crossSellGroups = [["sku-5","olive","sku-8","sku-9","sku-11","sku-23","sku-74"],["sku-65","clover","citrus","peanut","sku-80","sku-50"],["sku-77","sku-78","sku-79","sku-66","sku-20","sku-17","sku-22"],["dates","nuts","sku-52","sku-54","sku-50"],["sku-93","sku-95","sku-61","sku-64","sku-66"],["sku-72","sku-94","sku-93","sku-95"]];
+const categoryMembership = p => p.websiteCategories ?? [p.category];
+for (const p of honeyOffers) { p.websiteCategories = ['bundles']; p.nameEn = ({'honey-offer-duo':'Everyday Honey Duo','honey-offer-five':'Honey Discovery Set','honey-offer-kings':'Royal Honey Trio'})[p.id]; }

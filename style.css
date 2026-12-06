@@ -1369,3 +1369,23 @@ body.floats-hidden .wa-float:not(.wa-float-product),body.floats-hidden .recipes-
   .rd-hero{aspect-ratio:auto;height:300px}
   .rd-ing{font-size:.95rem}
 }
+
+/* Bilingual product master, category artwork built from existing real package photos. */
+.product-name-en{display:block;font-size:.76rem;font-weight:500;line-height:1.3;color:#62726e;direction:ltr;unicode-bidi:isolate;margin:.22rem 0 .35rem;overflow-wrap:anywhere}
+.pp-main .product-name-en{font-size:1rem;margin:.3rem 0 .75rem;text-align:right}
+.category-grid .master-category{gap:3px;justify-content:start}
+.category-grid .master-category small{font-size:.68rem;line-height:1.25;color:#65736d;font-weight:500;max-width:100%;overflow-wrap:anywhere}
+.category-grid .master-category .cat-composition{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:8%;box-sizing:border-box;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#e9ddc6 0%,#f8f3e9 55%,#e9eee3 100%);isolation:isolate}
+.category-grid .master-category .cat-composition img{position:relative;flex:0 0 42%;width:42%;height:87%;margin:0 -5%;padding:0;max-width:none;object-fit:contain;mix-blend-mode:multiply;filter:none;z-index:1}
+.category-grid .master-category .cat-composition img:nth-child(2){z-index:3;transform:scale(1.12)}
+.category-grid .master-category .cat-composition.cat-4 img{flex-basis:32%;width:32%;height:80%;margin:0 -4%}
+.category-grid .master-category .cat-composition.cat-2 img{flex-basis:52%;width:52%;height:90%;margin:0 -4%}
+.category-grid .master-category .cat-composition.cat-1 img{flex-basis:90%;width:90%;height:95%}
+.category-grid .master-category[data-category="bundles"] .cat-circle::after{display:none}
+.category-grid .master-category span{padding-top:6px}
+.pp-related{grid-column:1/-1;margin:1rem 0}
+.pp-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pp-related-grid>a{display:flex;flex-direction:column;gap:5px;border:1px solid #e4e7e0;border-radius:12px;padding:9px;text-decoration:none;color:inherit;background:#fff}
+.pp-related-grid img,.pp-related-grid .photo-pending{width:100%;aspect-ratio:1;object-fit:contain}
+.pp-related-grid b{font-size:.84rem}.pp-related-grid strong{font-size:.84rem}
+@media(max-width:590px){.pp-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-name-en{font-size:.68rem}.category-grid .master-category small{font-size:.66rem}}

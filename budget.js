@@ -69,13 +69,13 @@ function parseBudget(raw) {
 }
 
 function forNeed(product, need) {
-  return need.products.includes(product.id) || need.categories.includes(product.category) ||
+  return need.products.includes(product.id) || categoryMembership(product).some(id => need.categories.includes(id)) ||
     (need.id === "breakfast" && Boolean(product.components));
 }
 
 function budgetEligible(product, excludedCategories) {
   const isExcluded = item => excludedProducts.has(item.id) || excludedCategories.has(item.category);
-  if (isExcluded(product)) return false;
+  if (product.category === "natural-oils" || isExcluded(product)) return false;
   const components = product.id === "breakfast" ? [65, 21, 33, 80] : product.components ?? [];
   return components.every(sku => !isExcluded(variants.get("sku-" + sku).product));
 }

@@ -23,6 +23,8 @@ for (const product of products) {
 }
 const categoryLabel = new Map(categories.map(([id, title]) => [id, title]));
 const catalogSize = [...variants.values()].filter(({option}) => option[3] !== null).length;
+const masterSkuFor = (product, option) => product.masterSkus?.[option[3]] ?? "";
+const englishName = product => product.nameEn ? `<small class="product-name-en" lang="en" dir="ltr">${product.nameEn}</small>` : "";
 const photo = (name, className = "") => name
   ? `<img class="${className}" src="assets/${name}.webp" alt="" loading="lazy">`
   : `<div class="photo-pending ${className}"><span>الصورة قريبًا</span></div>`;
@@ -70,9 +72,9 @@ const termAliases = {
   "sku-60":"سيليوم اسبغول"
 };
 function matchingOptions(product, terms) {
-  const name = searchTokens([product.name, categoryLabel.get(product.category), termAliases[product.id], product.components ? "عروض العسل " + product.description : ""].filter(Boolean).join(" "));
+  const name = searchTokens([product.name, product.nameEn, ...categoryMembership(product).map(id => categoryLabel.get(id)), ...categoryMembership(product).map(id => categories.find(c => c[0] === id)?.[3]), termAliases[product.id], product.components ? "عروض العسل " + product.description : ""].filter(Boolean).join(" "));
   return product.options.filter(([size, , , sku]) =>
-    matches(terms, [...name, ...searchTokens(size + (sku === null ? "" : " SKU " + sku))]));
+    matches(terms, [...name, ...searchTokens(size + (sku === null ? "" : " SKU " + sku + " " + (product.masterSkus?.[sku] ?? "")))]));
 }
 const optionHash = (product, option) => option[3] === null ? productHash(product.id) : "#sku=" + option[3];
 const offerOriginal = offer => offer.components.reduce((sum, sku) => sum + variants.get("sku-" + sku).option[1], 0);
@@ -86,7 +88,7 @@ function renderFeatured() {
     return `<article class="rail-card">
       <a class="rail-link" data-product="${product.id}" href="${optionHash(product, option)}">
         ${photo(image, "rail-photo")}
-        <h3>${product.name}</h3>
+        <h3>${product.name}</h3>${englishName(product)}
       </a>
       <p class="rail-size">${size}</p>
       <div class="rail-foot"><strong>${money(price)}</strong><button type="button" class="rail-add" data-add-card="${key}" aria-label="أضف ${product.name} إلى السلة">أضف للسلة</button></div>
@@ -104,7 +106,7 @@ function renderHoneyOffers() {
     <article class="product-card offer-card">
       <a class="offer-photo" data-product="${offer.id}" href="${href}" aria-label="تفاصيل ${offer.name}">${photo(offer.image)}<span class="offer-badge">وفّر ${money(original - price)}</span></a>
       <div class="offer-copy">
-        <h3><a data-product="${offer.id}" href="${href}">${offer.name}</a></h3>
+        <h3><a data-product="${offer.id}" href="${href}">${offer.name}</a></h3>${englishName(offer)}
         <div class="offer-price"><strong>${money(price)}</strong><del aria-label="السعر قبل العرض">${money(original)}</del></div>
         <a class="primary offer-cta" data-product="${offer.id}" href="${href}">التفاصيل</a>
       </div>
@@ -119,11 +121,12 @@ function renderCatalog() {
   const minPrice = minRaw === "" ? null : Number(minRaw);
   const maxPrice = maxRaw === "" ? null : Number(maxRaw);
   const visible = products
-    .filter(product => activeCategory === "all" || activeCategory === product.category)
+    .filter(product => activeCategory === "all" || categoryMembership(product).includes(activeCategory))
     .map(product => ({product, options: matchingOptions(product, terms).filter(([, price]) =>
       (minPrice === null || price >= minPrice) && (maxPrice === null || price <= maxPrice))}))
     .filter(({options}) => options.length);
   const sort = get("catalog-sort").value;
+  if (!sort && websiteCategoryOrder[activeCategory]) { const rank = websiteCategoryOrder[activeCategory]; visible.sort((a,b) => rank.indexOf(a.product.id) - rank.indexOf(b.product.id)); }
   if (sort) {
     const direction = sort === "price-low" ? 1 : -1;
     visible.sort((a,b) => direction * (Math.min(...a.options.map(option => option[1])) -
@@ -137,13 +140,13 @@ function renderCatalog() {
     return `
     <article class="product-card${product.components ? " catalog-offer" : ""}">
       <a class="product-photo" data-product="${product.id}" href="${href}" aria-label="تفاصيل ${product.name}">${photo(image)}${badgeFor(product) ? `<span class="card-badge">${badgeFor(product)}</span>` : ""}</a>
-      <div class="product-copy"><h3>${product.name}</h3><p>${options.map(([label]) => label).join(" / ")}</p>
+      <div class="product-copy"><h3>${product.name}</h3>${englishName(product)}<p>${options.map(([label]) => label).join(" / ")}</p>
       <div class="product-action"><strong>${priceLabel}</strong><a class="secondary" data-product="${product.id}" href="${href}">${options.length > 1 ? "اختر العبوة" : "اطلب المنتج"}</a>${options.length === 1 ? `<button type="button" class="card-add" data-add-card="${skuFor(product, options[0])}" aria-label="أضف ${product.name} إلى السلة">+ أضف إلى السلة</button>` : ""}</div></div>
     </article>`;
   }).join("");
   const visibleSkuCount = visible.reduce((count, {options}) => count + options.filter(option => option[3] !== null).length, 0);
   get("catalog-count").textContent = activeCategory === "all" && !terms.length
-    ? `${number.format(catalogSize)} عبوة في ${number.format(categories.length)} أقسام، بالإضافة إلى الباقات`
+    ? `${number.format(catalogSize)} عبوة في ${number.format(categories.filter(c => c[0] !== "bundles").length)} أقسام، بالإضافة إلى الباقات`
     : `${number.format(visible.length)} نتيجة${visibleSkuCount ? " · " + number.format(visibleSkuCount) + " عبوة" : ""}`;
   get("no-results").hidden = !!visible.length;
 }
@@ -219,6 +222,12 @@ function reviewsBlock(product) {
 const shippingTimes = ["cairo", "canal", "delta", "upper", "south"].map(id => zones[id]);
 let displayedProduct;
 let returnHash = "";
+function renderCrossSell(product) {
+  const care = product.category === "natural-oils" || (["sku-93","sku-95"].includes(product.id) && activeCategory === "natural-oils");
+  const related = [...new Set(crossSellGroups.filter(g => g.includes(product.id) && (care ? g.includes("sku-72") : !g.includes("sku-72"))).flat())].filter(id => id !== product.id).map(id => catalog.get(id)).filter(Boolean).slice(0,4);
+  if (!related.length) return "";
+  return `<section class="pp-related"><h3>كمّل اختياراتك</h3><div class="pp-related-grid">${related.map(p => {const o=p.options[0], im=o[4] ?? p.image;return `<a data-product="${p.id}" href="${productHash(p.id)}">${photo(im)}<b>${p.name}</b>${englishName(p)}<strong>من ${money(Math.min(...p.options.map(v=>v[1])))}</strong></a>`;}).join("")}</div></section>`;
+}
 function showProduct(product, selectedOption) {
   displayedProduct = product.id;
   get("wa-float-product").href = whatsappLink("أود السؤال عن " + product.name);
@@ -227,7 +236,7 @@ function showProduct(product, selectedOption) {
     <div class="pp">
     <div class="pp-media"><div id="variant-photo"></div>${badge ? `<span class="pp-badge">${badge}</span>` : ""}</div>
     <div class="pp-main">
-    <h2 id="product-title">${product.name}</h2>
+    <h2 id="product-title">${product.name}</h2>${englishName(product)}
     ${product.reviews?.length ? `<div class="pp-rating">${starRow(product.reviews.reduce((x, r) => x + r.stars, 0) / product.reviews.length)}<a href="#pp-reviews-anchor" class="pp-rating-link">${number.format(product.reviews.length)} تقييم</a></div>` : ""}
     <div class="pp-price"><strong id="variant-price"></strong><s id="variant-old" hidden></s><span class="pp-save" id="variant-save" hidden></span></div>
     <div class="pp-unit" id="variant-unit"></div>
@@ -244,7 +253,7 @@ function showProduct(product, selectedOption) {
     <div class="pp-lower">
     <section class="pp-specs"><h3>المواصفات</h3>
     <dl class="product-facts">
-      <div><dt>العبوة</dt><dd id="spec-size"></dd></div>
+      <div><dt>العبوة</dt><dd id="spec-size"></dd></div><div id="spec-code-row"><dt>كود المنتج</dt><dd id="spec-code" dir="ltr"></dd></div>
       ${product.allergen ? `<div><dt>الحساسية</dt><dd>${product.allergen}</dd></div>` : ""}
     </dl></section>
     <section class="pp-ship"><h3>مدة الشحن حسب المنطقة</h3>
@@ -256,7 +265,7 @@ function showProduct(product, selectedOption) {
       ${product.content.note ? `<details class="product-use-details"><summary>تفاصيل الاستخدام</summary><p>${product.content.note}</p></details>` : ""}
       ${product.content.sources.length ? `<details class="content-sources"><summary>اعرف أكثر عن المكوّن</summary><p>معلومات عامة عن المكوّن؛ مواصفات العبوة هي المرجع لتركيبة المنتج وطريقة استخدامه.</p><ul>${product.content.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${label} ↗</a></li>`).join("")}</ul></details>` : ""}
     </div>` : ""}
-    <span id="pp-reviews-anchor"></span>${reviewsBlock(product)}
+    ${renderCrossSell(product)}<span id="pp-reviews-anchor"></span>${reviewsBlock(product)}
     </div></div>`;
   const sizeButtons = [...get("product-details").querySelectorAll(".pp-size")];
   let selectedSku = selectedOption ? skuFor(product, selectedOption) : skuFor(product, product.options[0]);
@@ -292,6 +301,8 @@ function showProduct(product, selectedOption) {
     }
     get("variant-unit").textContent = unitPrice(label, price);
     get("spec-size").textContent = label;
+    get("spec-code").textContent = masterSkuFor(product, option);
+    get("spec-code-row").hidden = !masterSkuFor(product, option);
   };
   sizeButtons.forEach(button => button.addEventListener("click", () => {
     selectedSku = button.dataset.sku;
@@ -315,7 +326,7 @@ function currentLines() {
     const variant = variants.get(key);
     if (!variant) return [];
     const {product, option:[label, price, weight, sku]} = variant;
-    return [{key, name:product.name, label, price, weight, sku, quantity}];
+    return [{key, name:product.name, label, price, weight, sku, masterSku:product.masterSkus?.[sku], quantity}];
   });
 }
 
@@ -375,7 +386,7 @@ function renderCart() {
   }
   const summary = [
     "أهلًا، أود الطلب من متجر بيت الهنا.",
-    ...lines.map(line => `• ${number.format(line.quantity)} × ${line.name} (${line.label}${line.sku === null ? "" : " · كود " + number.format(line.sku)}) — ${money(line.price * line.quantity)}`),
+    ...lines.map(line => `• ${number.format(line.quantity)} × ${line.name} (${line.label}${line.masterSku ? " · " + line.masterSku : line.sku === null ? "" : " · كود " + number.format(line.sku)}) — ${money(line.price * line.quantity)}`),
     "المنتجات: " + money(subtotal),
     "المنطقة: " + (zone?.[0] ?? "تتحدد عند التأكيد"),
     "الشحن: " + (shipping === null ? "يتأكد مع فريق بيت الهنا" : money(shipping) + " تقديريًا"),
@@ -409,8 +420,10 @@ get("product-dialog").addEventListener("close", () => {
 });
 window.addEventListener("hashchange", syncProductFromUrl);
 
-get("category-grid").innerHTML = categories.filter(([id]) => id !== "bundles").map(([id, label, image]) =>
-  `<button type="button" class="category" data-category="${id}"><div class="cat-circle">${(image ? photo(image) : `<div class="category-placeholder" aria-hidden="true"></div>`)}</div><span>${label}</span></button>`).join("");
+get("category-grid").innerHTML = categories.map(([id, label, image, en]) => {
+  const images = [...new Set((categoryArtwork[id] ?? []).map(key => catalog.get(key)).filter(Boolean).map(p => p.image ?? p.options.find(o=>o[4])?.[4]).filter(Boolean))].slice(0,4);
+  return `<button type="button" class="category master-category" data-category="${id}"><div class="cat-circle cat-composition cat-${images.length}">${images.length ? images.map(im => photo(im)).join("") : photo(image)}</div><span>${label}</span><small lang="en" dir="ltr">${en}</small></button>`;
+}).join("");
 get("filters").innerHTML = [["all","الكل"], ...categories].map(([id,label]) =>
   `<button type="button" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("");
 get("catalog-category").replaceChildren(...[["all", "كل الأقسام"], ...categories].map(([id, label]) => new Option(label, id)));
@@ -529,7 +542,7 @@ function renderSuggestions() {
     const cheapest = Math.min(...options.map(([, price]) => price));
     const href = options.length === 1 ? optionHash(product, options[0]) : productHash(product.id);
     const image = options.find(option => option[4])?.[4] ?? product.image;
-    return `<a role="option" class="sugg-item" data-product="${product.id}" href="${href}">${image ? `<img src="assets/${image}.webp" alt="" loading="lazy">` : `<span class="sugg-noimg"></span>`}<span class="sugg-name">${product.name}</span><span class="sugg-price">${options.length > 1 ? "من " : ""}${money(cheapest)}</span></a>`;
+    return `<a role="option" class="sugg-item" data-product="${product.id}" href="${href}">${image ? `<img src="assets/${image}.webp" alt="" loading="lazy">` : `<span class="sugg-noimg"></span>`}<span class="sugg-name">${product.name}${englishName(product)}</span><span class="sugg-price">${options.length > 1 ? "من " : ""}${money(cheapest)}</span></a>`;
   }).join("") + (hits.length > 6 ? `<a class="sugg-all" href="#shop">شاهد كل النتائج (${number.format(hits.length)})</a>` : "");
   suggBox.hidden = false;
 }
