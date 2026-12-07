@@ -28,6 +28,15 @@ function trackShop(event, details={}) { window.dataLayer = window.dataLayer || [
 const itemEvent = key => {const v=variants.get(key);return v?{item_id:v.product.masterSkus?.[v.option[3]]??key,item_name:v.product.name,price:v.option[1]}:null;};
 const masterSkuFor = (product, option) => product.masterSkus?.[option[3]] ?? "";
 const englishName = product => product.nameEn ? `<small class="product-name-en" lang="en" dir="ltr">${product.nameEn}</small>` : "";
+const packName = product => product.packaging ? `<small class="v25-pack">${product.packaging}</small>` : "";
+const transactionName = product => product.name+(product.packaging?" ("+product.packaging+")":"");
+const brandBadge = product => product.brandName&&!product.name.startsWith(product.brandName)&&product.name!==product.brandName ? `<small class="v25-brand">${product.brandName}</small>`:"";
+const commercialTagline = product => product.tagline ? `<p class="v25-tagline">${product.tagline}</p>`:"";
+const visualTitle = (product,tag="h3",link="") => {
+  const branded=product.brandName&&product.name.startsWith(product.brandName+" – ");
+  const label=branded?`<span class="v25-brand-title">${product.brandName}</span><span class="v25-descriptor">${product.name.slice(product.brandName.length+3)}</span>`:product.name;
+  return `${brandBadge(product)}<${tag}${tag==="h2"?' id="product-title"':""}>${link?`<a data-product="${product.id}" href="${link}">${label}</a>`:label}</${tag}>${englishName(product)}${packName(product)}`;
+};
 const photo = (name, className = "") => name
   ? `<img class="${className}" src="assets/${name}.webp" alt="" loading="lazy">`
   : `<div class="photo-pending ${className}"><span>الصورة قريبًا</span></div>`;
@@ -76,7 +85,7 @@ const termAliases = {
   "sku-60":"سيليوم اسبغول"
 };
 function matchingOptions(product, terms) {
-  const name = searchTokens([product.name, product.nameEn, ...categoryMembership(product).map(id => categoryLabel.get(id)), ...categoryMembership(product).map(id => categories.find(c => c[0] === id)?.[3]), termAliases[product.id], product.components ? "عروض العسل " + product.description : ""].filter(Boolean).join(" "));
+  const name = searchTokens([product.name, product.nameEn, product.brandName, product.packaging, product.searchAliases, ...categoryMembership(product).map(id => categoryLabel.get(id)), ...categoryMembership(product).map(id => categories.find(c => c[0] === id)?.[3]), termAliases[product.id], product.components ? "عروض العسل " + product.description : ""].filter(Boolean).join(" "));
   return product.options.filter(([size, , , sku]) =>
     matches(terms, [...name, ...searchTokens(size + (sku === null ? "" : " SKU " + sku + " " + (product.masterSkus?.[sku] ?? "")))]));
 }
@@ -92,7 +101,7 @@ function renderFeatured() {
     return `<article class="rail-card">
       <a class="rail-link" data-product="${product.id}" href="${optionHash(product, option)}">
         ${photo(image, "rail-photo")}
-        <h3>${product.name}</h3>${englishName(product)}
+        ${visualTitle(product)}${commercialTagline(product)}
       </a>
       <p class="rail-size">${size}</p>
       <div class="rail-foot"><strong>${money(price)}</strong><button type="button" class="rail-add" data-add-card="${key}" aria-label="أضف ${product.name} إلى السلة">أضف للسلة</button></div>
@@ -110,7 +119,7 @@ function renderHoneyOffers() {
     <article class="product-card offer-card">
       <a class="offer-photo" data-product="${offer.id}" href="${href}" aria-label="تفاصيل ${offer.name}">${photo(offer.image)}<span class="offer-badge">وفّر ${money(original - price)}</span></a>
       <div class="offer-copy">
-        <h3><a data-product="${offer.id}" href="${href}">${offer.name}</a></h3>${englishName(offer)}
+        ${visualTitle(offer,"h3",href)}${commercialTagline(offer)}
         <div class="offer-price"><strong>${money(price)}</strong><del aria-label="السعر قبل العرض">${money(original)}</del></div>
         <a class="primary offer-cta" data-product="${offer.id}" href="${href}">التفاصيل</a>
       </div>
@@ -144,7 +153,7 @@ function renderCatalog() {
     return `
     <article class="product-card v23-card${product.components ? " catalog-offer" : ""}" data-card-product="${product.id}">
       <a class="product-photo" data-product="${product.id}" href="${href}" aria-label="تفاصيل ${product.name}">${photo(image)}${badgeFor(product) ? `<span class="card-badge">${badgeFor(product)}</span>` : ""}</a>
-      <div class="product-copy"><h3><a data-product="${product.id}" href="${href}">${product.name}</a></h3>${englishName(product)}
+      <div class="product-copy">${visualTitle(product,"h3",href)}${commercialTagline(product)}
       ${options.length>1?`<label class="v23-size-label">الحجم<select class="v23-card-size" aria-label="حجم ${product.name}">${options.map(o=>`<option value="${skuFor(product,o)}"${o===selected?" selected":""}>${o[0]} · ${money(o[1])}</option>`).join("")}</select></label>`:`<p class="v23-size-single">${selected[0]}</p>`}
       <div class="v23-card-price"><strong data-card-price>${money(selected[1])}</strong><small data-card-unit>${unitPrice(selected[0],selected[1])}</small><small class="v23-saving" data-card-save>${sizeSaving(product,selected)}</small></div>
       <div class="v23-card-controls"><button type="button" class="card-add primary" data-add-card="${key}" aria-label="أضف ${product.name} إلى السلة">أضف للسلة</button><a class="v23-detail-link" data-product="${product.id}" href="${href}">التفاصيل</a></div><small class="v23-card-in-cart" data-card-quantity>${cart[key]?`في السلة: ${number.format(cart[key])}`:""}</small></div>
@@ -262,7 +271,7 @@ function renderCrossSell(key,context=""){
  const p=v.product;
  const caption=p.id==="sku-5"||p.id==="olive"?"اختيارات تكمل تتبيلاتك وسلطاتك وسفرتك.":["honey","spread","flour","seeds"].includes(p.category)?"اختيارات تكمل وصفاتك وفطارك.":p.category==="nuts"?"كمّل سناكس وضيافة أهل البيت.":"منتجات مختارة لتكمل استخداماتك اليومية.";
  trackShop("cross_sell_impression",{source_sku:masterSkuFor(p,v.option),items:related.map(r=>itemEvent(r.key))});
- return `<section class="pp-related v24-cross-sell"><div class="v24-cross-head"><div><h3>كمّل اختياراتك</h3><small lang="en">Perfect Together</small></div><span>اختيارات بيت الهنا</span></div><p>${caption}</p><div class="v24-related-grid">${related.map(r=>`<article class="v24-related-card"><a data-product="${r.product.id}" href="${optionHash(r.product,r.option)}">${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b>${englishName(r.product)}</a><small>${r.option[0]}</small><strong>${money(r.option[1])}</strong><label class="v24-check"><input type="checkbox" data-cross-pick="${r.key}"> اختار المنتج</label><button type="button" class="secondary v24-cross-add" data-cross-single="${r.key}">+ أضف للسلة</button></article>`).join("")}</div><div class="v24-cross-total"><span>إجمالي الإضافات المختارة</span><strong data-cross-total>${money(0)}</strong></div><button type="button" class="primary v24-cross-group" data-cross-group disabled>أضف الأساسي والإضافات المختارة</button><small class="v24-cross-note">اختيارات مقترحة حسب الاستخدام، دون خصم تلقائي أو إضافة غير مطلوبة.</small></section>`;
+ return `<section class="pp-related v24-cross-sell"><div class="v24-cross-head"><div><h3>كمّل اختياراتك</h3><small lang="en">Perfect Together</small></div><span>اختيارات بيت الهنا</span></div><p>${caption}</p><div class="v24-related-grid">${related.map(r=>`<article class="v24-related-card"><a data-product="${r.product.id}" href="${optionHash(r.product,r.option)}">${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b>${englishName(r.product)}${packName(r.product)}</a><small>${r.option[0]}</small><strong>${money(r.option[1])}</strong><label class="v24-check"><input type="checkbox" data-cross-pick="${r.key}"> اختار المنتج</label><button type="button" class="secondary v24-cross-add" data-cross-single="${r.key}">+ أضف للسلة</button></article>`).join("")}</div><div class="v24-cross-total"><span>إجمالي الإضافات المختارة</span><strong data-cross-total>${money(0)}</strong></div><button type="button" class="primary v24-cross-group" data-cross-group disabled>أضف الأساسي والإضافات المختارة</button><small class="v24-cross-note">اختيارات مقترحة حسب الاستخدام، دون خصم تلقائي أو إضافة غير مطلوبة.</small></section>`;
 }
 function updateCrossSellTotal(host){if(!host)return;const keys=[...host.querySelectorAll("[data-cross-pick]:checked")].map(x=>x.dataset.crossPick),total=host.querySelector("[data-cross-total]"),btn=host.querySelector("[data-cross-group]");if(total)total.textContent=money(keys.reduce((n,k)=>n+(variants.get(k)?.option[1]??0),0));if(btn){btn.disabled=!keys.length;btn.textContent=cart[activeCrossSellKey]?"أضف الإضافات المختارة":"أضف الأساسي والإضافات المختارة";}}
 function refreshCrossSell(){const host=get("v24-cross-host");if(!host||!activeCrossSellKey)return;const checked=new Set([...host.querySelectorAll("[data-cross-pick]:checked")].map(x=>x.dataset.crossPick));host.innerHTML=renderCrossSell(activeCrossSellKey,activeCrossSellContext);for(const input of host.querySelectorAll("[data-cross-pick]"))input.checked=checked.has(input.dataset.crossPick);updateCrossSellTotal(host);}
@@ -277,7 +286,7 @@ function showProduct(product, selectedOption) {
     <div class="pp">
     <div class="pp-media"><div id="variant-photo"></div>${badge ? `<span class="pp-badge">${badge}</span>` : ""}</div>
     <div class="pp-main">
-    <h2 id="product-title">${product.name}</h2>${englishName(product)}
+    ${visualTitle(product,"h2")}${commercialTagline(product)}
     ${product.reviews?.length ? `<div class="pp-rating">${starRow(product.reviews.reduce((x, r) => x + r.stars, 0) / product.reviews.length)}<a href="#pp-reviews-anchor" class="pp-rating-link">${number.format(product.reviews.length)} تقييم</a></div>` : ""}
     <div class="pp-price"><strong id="variant-price"></strong><s id="variant-old" hidden></s><span class="pp-save" id="variant-save" hidden></span></div>
     <div class="pp-unit" id="variant-unit"></div><p class="v23-saving" id="variant-size-save"></p>
@@ -371,7 +380,7 @@ function currentLines() {
     const variant = variants.get(key);
     if (!variant) return [];
     const {product, option:[label, price, weight, sku]} = variant;
-    return [{key, name:product.name, label, price, weight, sku, image:variant.option[4]??product.image, masterSku:product.masterSkus?.[sku], quantity}];
+    return [{key, name:transactionName(product), label, price, weight, sku, image:variant.option[4]??product.image, masterSku:product.masterSkus?.[sku], quantity}];
   });
 }
 
@@ -417,7 +426,7 @@ function renderCart() {
     <div class="cart-line v23-cart-line">${photo(line.image,"v23-cart-thumb")}<div><strong>${line.name}</strong><small>${line.label} · ${money(line.price * line.quantity)}</small></div>
     <div class="quantity"><button type="button" data-quantity="${line.key}" data-change="-1" aria-label="تقليل كمية ${line.name}">−</button><span>${number.format(line.quantity)}</span><button type="button" data-quantity="${line.key}" data-change="1" aria-label="زيادة كمية ${line.name}">+</button></div></div>`).join("") || "<p>السلة فاضية.</p>";
   const suggested=new Map();for(const line of lines)for(const r of relatedVariants(line.key))if(!suggested.has(r.key))suggested.set(r.key,r);const extra=[...suggested.values()].slice(0,3);
- get("cart-related").innerHTML=extra.length?`<h3>ممكن تحتاج كمان</h3><div class="v23-cart-related">${extra.map(r=>`<div>${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b><small>${r.option[0]} · ${money(r.option[1])}</small><button type="button" class="secondary" data-add-card="${r.key}" data-cross-cart="true">+ أضف</button></div>`).join("")}</div>`:"";
+ get("cart-related").innerHTML=extra.length?`<h3>ممكن تحتاج كمان</h3><div class="v23-cart-related">${extra.map(r=>`<div>${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b>${packName(r.product)}<small>${r.option[0]} · ${money(r.option[1])}</small><button type="button" class="secondary" data-add-card="${r.key}" data-cross-cart="true">+ أضف</button></div>`).join("")}</div>`:"";
   get("checkout-details").hidden=!lines.length;
   get("shipping-info").textContent = zone && lines.length
     ? (needsConfirmation ? "هنأكد سعر الشحن على واتساب بعد مراجعة الوزن بالتغليف." : "مدة التوصيل: " + zone[2] + " · التقدير بيتأكد بعد وزن الشحنة بالتغليف.")
@@ -480,7 +489,7 @@ get("category-grid").innerHTML = categories.map(([id, label, image, en]) => {
   const images = [...new Set((categoryArtwork[id] ?? []).map(key => catalog.get(key)).filter(Boolean).map(p => p.image ?? p.options.find(o=>o[4])?.[4]).filter(Boolean))].slice(0,4);
   return `<button type="button" class="category master-category" data-category="${id}"><div class="cat-circle cat-composition cat-${images.length}">${images.length ? images.map(im => photo(im)).join("") : photo(image)}</div><span>${label}</span><small lang="en" dir="ltr">${en}</small></button>`;
 }).join("");
-get("v24-menu-categories").innerHTML=categories.map(([id,label,image,en])=>{const group=(websiteCategoryOrder[id]??[]).map(k=>catalog.get(k)).filter(Boolean);return `<details class="v24-menu-group"><summary><span>${label}<small lang="en">${en}</small></span><span aria-hidden="true">⌄</span></summary><button type="button" class="v24-menu-all" data-category="${id}">عرض القسم بالكامل</button><div class="v24-menu-products">${group.map(p=>`<details class="v24-menu-product"><summary>${p.name}<span>${number.format(p.options.length)}</span></summary>${p.options.map(o=>`<a data-product="${p.id}" data-menu-category="${id}" href="${optionHash(p,o)}"><span>${o[0]}</span><b>${money(o[1])}</b></a>`).join("")}</details>`).join("")}</div></details>`;}).join("");
+get("v24-menu-categories").innerHTML=categories.map(([id,label,image,en])=>{const group=(websiteCategoryOrder[id]??[]).map(k=>catalog.get(k)).filter(Boolean);return `<details class="v24-menu-group"><summary><span>${label}<small lang="en">${en}</small></span><span aria-hidden="true">⌄</span></summary><button type="button" class="v24-menu-all" data-category="${id}">عرض القسم بالكامل</button><div class="v24-menu-products">${group.map(p=>`<details class="v24-menu-product"><summary><span class="v25-menu-name">${p.name}${p.packaging?`<small>${p.packaging}</small>`:""}</span><span>${number.format(p.options.length)}</span></summary>${p.options.map(o=>`<a data-product="${p.id}" data-menu-category="${id}" href="${optionHash(p,o)}"><span>${o[0]}</span><b>${money(o[1])}</b></a>`).join("")}</details>`).join("")}</div></details>`;}).join("");
 get("side-menu").addEventListener("click",event=>{const link=event.target.closest("[data-menu-category]"),btn=event.target.closest("[data-category]");if(link)activeCategory=link.dataset.menuCategory;if(link||btn){document.body.classList.remove("menu-open");get("menu-btn").setAttribute("aria-expanded","false");}});
 get("filters").innerHTML = [["all","الكل"], ...categories].map(([id,label]) =>
   `<button type="button" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("");
@@ -605,7 +614,7 @@ function renderSuggestions() {
     const cheapest = Math.min(...options.map(([, price]) => price));
     const href = options.length === 1 ? optionHash(product, options[0]) : productHash(product.id);
     const image = options.find(option => option[4])?.[4] ?? product.image;
-    return `<a role="option" class="sugg-item" data-product="${product.id}" href="${href}">${image ? `<img src="assets/${image}.webp" alt="" loading="lazy">` : `<span class="sugg-noimg"></span>`}<span class="sugg-name">${product.name}${englishName(product)}</span><span class="sugg-price">${options.length > 1 ? "من " : ""}${money(cheapest)}</span></a>`;
+    return `<a role="option" class="sugg-item" data-product="${product.id}" href="${href}">${image ? `<img src="assets/${image}.webp" alt="" loading="lazy">` : `<span class="sugg-noimg"></span>`}<span class="sugg-name">${product.name}${englishName(product)}${packName(product)}</span><span class="sugg-price">${options.length > 1 ? "من " : ""}${money(cheapest)}</span></a>`;
   }).join("") + (hits.length > 6 ? `<a class="sugg-all" href="#shop">شاهد كل النتائج (${number.format(hits.length)})</a>` : "");
   suggBox.hidden = false;
 }
@@ -760,7 +769,7 @@ get("bn-cart").addEventListener("click", openCart);
       var key = v.key, p = v.product;
       return '<div class="rd-product">' +
         '<div class="rd-product-photo">' + photo(p.image) + '</div>' +
-        '<div class="rd-product-copy"><strong>' + p.name + '</strong><small>' + v.option[0] + ' · ' + money(v.option[1]) + '</small>' +
+        '<div class="rd-product-copy"><strong>' + transactionName(p) + '</strong><small>' + v.option[0] + ' · ' + money(v.option[1]) + '</small>' +
           '<div class="rd-qty" role="group" aria-label="كمية ' + p.name + '">' +
             '<button type="button" data-rd-qty="' + key + '" data-step="-1" aria-label="تقليل كمية ' + p.name + '">−</button>' +
             '<span data-rd-qty-val="' + key + '">' + number.format(qty[key] || 0) + '</span>' +

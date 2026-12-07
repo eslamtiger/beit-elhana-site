@@ -187,7 +187,7 @@ function renderBudget() {
     const image = option[4] ?? product.image ?? (product.options.find(candidate => candidate[4]) || [])[4] ?? "";
     return `<li class="budget-item">
       ${photo(image, "budget-thumb")}
-      <strong>${product.name}${units > 1 ? ` <span class="budget-qty">×${number.format(units)}</span>` : ""}</strong>
+      <strong>${transactionName(product)}${units > 1 ? ` <span class="budget-qty">×${number.format(units)}</span>` : ""}</strong>
       <small>${option[0]}</small>
       <div class="budget-item-actions">
         <button class="secondary" type="button" data-budget-swap="${key}" aria-label="بدّل ${product.name}">تبديل</button>
@@ -201,7 +201,7 @@ function renderBudget() {
   get("budget-add-choice").hidden = !addable.length;
   budgetAddChoice.replaceChildren(new Option("اختر منتجًا", ""));
   for (const item of addable) {
-    budgetAddChoice.add(new Option(`${item.product.name} · ${item.option[0]} · ${money(item.option[1])}`, choiceKey(item)));
+    budgetAddChoice.add(new Option(`${transactionName(item.product)} · ${item.option[0]} · ${money(item.option[1])}`, choiceKey(item)));
   }
   budgetAddItem.disabled = true;
   get("budget-totals").hidden = budgetLimit === null;
@@ -281,7 +281,7 @@ const starNeedIds = ["breakfast", "snacks", "kitchen", "hosting", "occasions", "
 renderBudgetCheckboxes("budget-needs", starNeedIds.map(id => { const need = budgetNeeds.find(entry => entry.id === id); return [need.id, need.label]; }), true);
 renderBudgetCheckboxes("budget-excluded-categories", categories);
 excludeProduct.add(new Option("اختر منتجًا للاستبعاد", ""));
-for (const product of products) excludeProduct.add(new Option(product.name, product.id));
+for (const product of products) excludeProduct.add(new Option(transactionName(product), product.id));
 
 budgetInput.addEventListener("input", () => {
   const parsed = parseBudget(budgetInput.value);

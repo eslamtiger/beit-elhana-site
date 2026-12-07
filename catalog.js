@@ -1854,3 +1854,380 @@ const categoryMembership = p => p.websiteCategories ?? [p.category];
 for (const p of honeyOffers) { p.websiteCategories = ['bundles']; p.nameEn = ({'honey-offer-duo':'Everyday Honey Duo','honey-offer-five':'Honey Discovery Set','honey-offer-kings':'Royal Honey Trio'})[p.id]; }
 
 const productPageRoutes = {"sku-1":"/products/buffalo-ghee.html","olive":"/products/rasha-extra-virgin-olive-oil.html","sku-5":"/products/tabkha-olive-oil.html","sku-8":"/products/zaatar-blend.html","sku-9":"/products/apple-cider-vinegar-sku-9.html","sku-11":"/products/apple-cider-vinegar-sku-11.html","sku-13":"/products/garlic-vinegar.html","sku-15":"/products/grape-vinegar.html","sku-17":"/products/dark-chocolate-spread.html","sku-18":"/products/cappuccino-spread.html","sku-19":"/products/dark-coffee-spread.html","sku-20":"/products/chocolate-hazelnut-spread.html","peanut":"/products/creamy-peanut-butter.html","sku-22":"/products/chocolate-peanut-butter.html","sku-23":"/products/sesame-tahini.html","sku-25":"/products/honeycomb.html","sku-26":"/products/sidr-honey.html","sku-28":"/products/marjoram-honey.html","clover":"/products/clover-honey.html","citrus":"/products/citrus-blossom-honey.html","sku-34":"/products/mountain-honey.html","sku-36":"/products/black-seed-honey.html","dates":"/products/royal-sukkari-dates.html","sku-40":"/products/jumbo-walnuts.html","almonds":"/products/roasted-almonds.html","sku-44":"/products/roasted-salted-cashews.html","sku-46":"/products/roasted-salted-pistachios.html","nuts":"/products/mixed-nuts.html","sku-50":"/products/seed-mix.html","sku-52":"/products/pumpkin-seeds.html","sku-54":"/products/sunflower-seeds.html","sku-56":"/products/chia-seeds.html","sku-57":"/products/flaxseeds.html","sku-59":"/products/gum-arabic.html","sku-60":"/products/psyllium-husk.html","sku-61":"/products/almond-flour.html","sku-62":"/products/talbina-barley-flour.html","sku-64":"/products/coconut-flour.html","sku-65":"/products/whole-grain-oats.html","sku-66":"/products/oat-flour.html","sku-68":"/products/herbal-tea-for-women.html","sku-69":"/products/moringa.html","sku-70":"/products/ashwagandha.html","sku-71":"/products/indian-costus.html","sku-72":"/products/sidr-powder.html","sku-74":"/products/arish-zaatar.html","sku-75":"/products/ginkgo-biloba.html","sku-76":"/products/stevia-sweetener.html","sku-77":"/products/date-powder.html","sku-78":"/products/light-cocoa-powder.html","sku-79":"/products/dark-cocoa-powder.html","sku-80":"/products/cinnamon.html","sku-81":"/products/curry-powder.html","sku-82":"/products/cumin.html","sku-83":"/products/turmeric.html","sku-84":"/products/aswan-chili.html","sku-85":"/products/black-pepper.html","sku-86":"/products/coriander.html","sku-87":"/products/ginger.html","sku-88":"/products/cardamom-powder.html","sku-89":"/products/coarse-sea-salt.html","sku-90":"/products/fine-sea-salt.html","sku-91":"/products/coarse-himalayan-salt.html","sku-92":"/products/fine-himalayan-salt.html","sku-93":"/products/coconut-oil-125ml.html","sku-94":"/products/cyperus-oil.html","sku-95":"/products/coconut-oil-250ml.html","breakfast":"/products/hana-breakfast-bundle.html","honey-offer-duo":"/products/everyday-honey-duo.html","honey-offer-five":"/products/honey-discovery-set.html","honey-offer-kings":"/products/royal-honey-trio.html"};
+
+// Commercial naming layer — stable legacy IDs and prices; approved 2026-12-07.
+const commercialNaming = {
+  "sku-1": [
+    "سمنة بلدي جاموسي",
+    "Buffalo Ghee",
+    "طعم الأكل البيتي الأصيل"
+  ],
+  "olive": [
+    "رَشّة – زيت زيتون بكر ممتاز",
+    "Rasha Extra Virgin Olive Oil",
+    "رَشّة صغيرة.. وطعم يفرق",
+    "رَشّة"
+  ],
+  "sku-5": [
+    "طَبْخة – زيت زيتون",
+    "Tabkha Olive Oil",
+    "من أول تتبيلة لآخر طبخة",
+    "طَبْخة"
+  ],
+  "sku-8": [
+    "دقة الزعتر",
+    "Za'atar Blend",
+    "نكهة تفرق في كل لقمة"
+  ],
+  "sku-9": [
+    "خل التفاح الطبيعي",
+    "Apple Cider Vinegar",
+    "لمسة مميزة لتتبيلاتك",
+    null,
+    "عبوة زجاج"
+  ],
+  "sku-11": [
+    "خل التفاح الطبيعي",
+    "Apple Cider Vinegar",
+    "لمسة مميزة لتتبيلاتك",
+    null,
+    "عبوة بلاستيك"
+  ],
+  "sku-13": [
+    "خل الثوم",
+    "Garlic Vinegar",
+    "نكهة مميزة لتتبيلات البيت",
+    null,
+    "عبوة زجاج"
+  ],
+  "sku-15": [
+    "خل العنب",
+    "Grape Vinegar",
+    "لمسة حامضية لسلطاتك",
+    null,
+    "عبوة زجاج"
+  ],
+  "sku-17": [
+    "سبريد الشوكولاتة الدارك",
+    "Dark Chocolate Spread",
+    "لعشاق الشوكولاتة الغنية"
+  ],
+  "sku-18": [
+    "سبريد الكابتشينو",
+    "Cappuccino Spread",
+    "لمحبي طعم القهوة"
+  ],
+  "sku-19": [
+    "سبريد القهوة الدارك",
+    "Dark Coffee Spread",
+    "نكهة القهوة في كل لقمة"
+  ],
+  "sku-20": [
+    "سبريد الشوكولاتة",
+    "Chocolate Spread",
+    "لمسة شوكولاتة تحلّي فطارك",
+    "حلا الهنا"
+  ],
+  "peanut": [
+    "زبدة الفول السوداني الكريمي",
+    "Creamy Peanut Butter",
+    "فطار ألذ.. واختيارات أكتر"
+  ],
+  "sku-22": [
+    "زبدة الفول السوداني بالشوكولاتة",
+    "Chocolate Peanut Butter",
+    "نكهتان في لقمة واحدة"
+  ],
+  "sku-23": [
+    "طحينة السمسم الخام",
+    "Sesame Tahini",
+    "من الفطار لأشهى الصوصات"
+  ],
+  "sku-25": [
+    "لقمة الخلية – شمع العسل",
+    "Honeycomb",
+    "استمتع بالعسل في الشمع",
+    "لقمة الخلية"
+  ],
+  "sku-26": [
+    "عسل السدر",
+    "Sidr Honey",
+    "مذاق مميز لمحبي العسل"
+  ],
+  "sku-28": [
+    "عسل البردقوش",
+    "Marjoram Honey",
+    "حلاوة بطابع مختلف"
+  ],
+  "clover": [
+    "عسل البرسيم",
+    "Clover Honey",
+    "حلاوة طبيعية لكل يوم"
+  ],
+  "citrus": [
+    "عسل زهور الموالح",
+    "Citrus Blossom Honey",
+    "حلاوة تكمل فطارك"
+  ],
+  "sku-34": [
+    "عسل الأعشاب الجبلي",
+    "Mountain Herb Honey",
+    "مذاق مختلف على سفرتك"
+  ],
+  "sku-36": [
+    "عسل حبة البركة",
+    "Black Seed Honey",
+    "اختيار مختلف لمحبي العسل"
+  ],
+  "dates": [
+    "سكري القصيم الملكي – رطب",
+    "Royal Sukkari Dates",
+    "حلاوة تستاهل الضيافة",
+    "سكري الهنا"
+  ],
+  "sku-40": [
+    "عين جمل جامبو",
+    "Jumbo Walnuts",
+    "للضيافة ووصفات البيت"
+  ],
+  "almonds": [
+    "لوز محمص",
+    "Roasted Almonds",
+    "قرمشة تحلى بيها القعدة"
+  ],
+  "sku-44": [
+    "كاجو محمص ومملح",
+    "Roasted Salted Cashews",
+    "تسالي بطعم مميز"
+  ],
+  "sku-46": [
+    "فستق محمص ومملح",
+    "Roasted Salted Pistachios",
+    "قرمشة لكل قعدة حلوة"
+  ],
+  "nuts": [
+    "ميكس المكسرات",
+    "Mixed Nuts",
+    "تسالي تحلى بيها القعدة",
+    "ضيافة الهنا"
+  ],
+  "sku-50": [
+    "ميكس البذور",
+    "Seed Mix",
+    "إضافة صغيرة لفطارك ووصفاتك",
+    "ميكس الهنا"
+  ],
+  "sku-52": [
+    "بذور اليقطين",
+    "Pumpkin Seeds",
+    "لمسة قرمشة لفطارك وسلطاتك"
+  ],
+  "sku-54": [
+    "بذور دوار الشمس",
+    "Sunflower Seeds",
+    "قرمشة تكمل سناكسك"
+  ],
+  "sku-56": [
+    "بذور الشيا",
+    "Chia Seeds",
+    "إضافة لوصفاتك المفضلة"
+  ],
+  "sku-57": [
+    "بذور الكتان",
+    "Flaxseeds",
+    "اختيار لوصفات وفطار متنوع"
+  ],
+  "sku-59": [
+    "الصمغ العربي",
+    "Gum Arabic",
+    "تعرّف على طريقة الاستخدام على العبوة"
+  ],
+  "sku-60": [
+    "قشور السيليوم",
+    "Psyllium Husk",
+    "استخدمها وفق تعليمات العبوة"
+  ],
+  "sku-61": [
+    "دقيق اللوز",
+    "Almond Flour",
+    "اختيار مختلف لمخبوزات البيت"
+  ],
+  "sku-62": [
+    "التلبينة – دقيق الشعير",
+    "Talbina Barley Flour",
+    "دفء وبساطة من مطبخنا"
+  ],
+  "sku-64": [
+    "دقيق جوز الهند",
+    "Coconut Flour",
+    "لمسة جوز الهند في وصفاتك"
+  ],
+  "sku-65": [
+    "شوفان كامل الحبة",
+    "Whole Grain Oats",
+    "بداية يوم بطريقتك"
+  ],
+  "sku-66": [
+    "دقيق الشوفان",
+    "Oat Flour",
+    "من الفطار للمخبوزات"
+  ],
+  "sku-68": [
+    "شاي الأنوثة",
+    "Women's Herbal Blend",
+    "لحظات دافئة لنفسك",
+    "شاي الأنوثة"
+  ],
+  "sku-69": [
+    "مورينجا",
+    "Moringa",
+    "من اختيارات الهنا النباتية"
+  ],
+  "sku-70": [
+    "أشواجندا",
+    "Ashwagandha",
+    "تعرّف على إرشادات الاستخدام"
+  ],
+  "sku-71": [
+    "القسط الهندي",
+    "Indian Costus",
+    "تعرّف على إرشادات الاستخدام"
+  ],
+  "sku-72": [
+    "سدر مطحون",
+    "Sidr Powder",
+    "عناية بشعرك من خيرات الطبيعة"
+  ],
+  "sku-74": [
+    "زعتر عرايشي",
+    "Arish Za'atar",
+    "نكهة تكمّل وصفاتك"
+  ],
+  "sku-75": [
+    "جينكو بيلوبا",
+    "Ginkgo Biloba",
+    "تعرّف على إرشادات الاستخدام"
+  ],
+  "sku-76": [
+    "سكر ستيفيا",
+    "Stevia Sweetener",
+    "حلّي وصفاتك بطريقتك"
+  ],
+  "sku-77": [
+    "بودرة التمر",
+    "Date Powder",
+    "حلاوة التمر في وصفاتك"
+  ],
+  "sku-78": [
+    "كاكاو طبيعي فاتح",
+    "Light Cocoa Powder",
+    "لمسة كاكاو لمشروباتك وحلوياتك"
+  ],
+  "sku-79": [
+    "كاكاو طبيعي دارك",
+    "Dark Cocoa Powder",
+    "نكهة كاكاو غنية لوصفاتك"
+  ],
+  "sku-80": [
+    "قرفة",
+    "Cinnamon",
+    "ريحة دافئة وطعم مميز"
+  ],
+  "sku-81": [
+    "كاري",
+    "Curry Powder",
+    "نكهة مختلفة لطبخاتك"
+  ],
+  "sku-82": [
+    "كمون",
+    "Cumin",
+    "لمسة أساسية في مطبخك"
+  ],
+  "sku-83": [
+    "كركم",
+    "Turmeric",
+    "لون ونكهة لوصفاتك"
+  ],
+  "sku-84": [
+    "شطة أسواني",
+    "Aswan Chili",
+    "لمحبي النكهة الحارة"
+  ],
+  "sku-85": [
+    "فلفل أسود",
+    "Black Pepper",
+    "تتبيلة تكمّل طعم الأكل"
+  ],
+  "sku-86": [
+    "كزبرة",
+    "Coriander",
+    "نكهة تكمل وصفات البيت"
+  ],
+  "sku-87": [
+    "زنجبيل",
+    "Ginger",
+    "لمسة نكهة دافئة"
+  ],
+  "sku-88": [
+    "حبهان مطحون",
+    "Ground Cardamom",
+    "رائحة مميزة لوصفاتك"
+  ],
+  "sku-89": [
+    "ملح البحر الخشن",
+    "Coarse Sea Salt",
+    "اختيار لتتبيلات المطبخ"
+  ],
+  "sku-90": [
+    "ملح البحر الناعم",
+    "Fine Sea Salt",
+    "اختيار لطبخاتك اليومية"
+  ],
+  "sku-91": [
+    "ملح الهيمالايا الخشن",
+    "Coarse Himalayan Salt",
+    "اختيار للتتبيل حسب ذوقك"
+  ],
+  "sku-92": [
+    "ملح الهيمالايا الناعم",
+    "Fine Himalayan Salt",
+    "اختيار لطبخاتك اليومية"
+  ],
+  "sku-93": [
+    "زيت جوز الهند",
+    "Coconut Oil",
+    "استخدامات متعددة من الطبيعة"
+  ],
+  "sku-94": [
+    "زيت السعد",
+    "Cyperus Oil",
+    "لمسة من العناية الطبيعية"
+  ],
+  "sku-95": [
+    "زيت جوز الهند",
+    "Coconut Oil",
+    "استخدامات متعددة من الطبيعة"
+  ],
+  "breakfast": [
+    "باقة فطور الهنا",
+    "Hana Breakfast Bundle",
+    "كل يوم بداية بطعم مختلف"
+  ],
+  "honey-offer-duo": [
+    "الاثنان اللذان لا نستغني عنهما",
+    "Everyday Honey Duo",
+    "اختياران من عسل الهنا"
+  ],
+  "honey-offer-five": [
+    "الخير كله في بيتك",
+    "Honey Discovery Set",
+    "تشكيلة من عسل الهنا"
+  ],
+  "honey-offer-kings": [
+    "ملوك العسل",
+    "Royal Honey Trio",
+    "تشكيلة مميزة لمحبي العسل"
+  ]
+};
+const commercialSearchAliases = {"sku-5":"زيت زيتون عرايشي بكر ممتاز (طبخة) زيت الطبخ","olive":"زيت زيتون عرايشي بكر ممتاز (رشة) زيت السلطات","sku-9":"خل تفاح زجاج","sku-11":"خل تفاح بلاستيك","sku-20":"بديل النوتيلا الصحي نوتيلا","dates":"تمر القصيم سكري رطب","sku-25":"شمع العسل"};
+for(const product of products){const n=commercialNaming[product.id];if(!n)continue;product.legacyName=product.name;product.legacyNameEn=product.nameEn;[product.name,product.nameEn,product.tagline,product.brandName,product.packaging]=n;product.searchAliases=[product.legacyName,product.legacyNameEn,commercialSearchAliases[product.id]].filter(Boolean).join(" ");}

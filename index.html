@@ -21,14 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://beit-elhana-preview.vercel.app/assets/og-image.jpg">
 <title>بيت الهنا | المتجر</title>
-<link rel="stylesheet" href="style.css?v=v24-20261207">
-<script src="catalog.js?v=v23-20261206" defer></script>
+<link rel="stylesheet" href="style.css?v=v25-20261207">
+<script src="catalog.js?v=v25-20261207" defer></script>
 <script src="product-images.js?v=white-catalog-21" defer></script>
 <script src="product-content.js?v=v23-20261206" defer></script>
 <script src="recipes.js?v=recipes-1" defer></script>
 <script src="cross-sell-master.js?v=v24-20261207" defer></script>
-<script src="shop.js?v=v24-20261207" defer></script>
-<script src="budget.js?v=v23-20261206" defer></script>
+<script src="shop.js?v=v25-20261207" defer></script>
+<script src="budget.js?v=v25-20261207" defer></script>
 </head>
 <body data-view="home">
 
@@ -408,8 +408,9 @@
       if(!main || main.querySelector('.recipes-strip')) return;
       var titleEl = pd.querySelector('#product-title');
       if(!titleEl) return;
-      var nums = RECIPES_BY_PRODUCT[titleEl.textContent.trim()];
-      if(!nums) return;
+      var selected = typeof catalog !== "undefined" ? catalog.get(displayedProduct) : null;
+      var nums = RECIPES_BY_PRODUCT[selected?.legacyName || titleEl.textContent.trim()] || RECIPES_BY_PRODUCT[selected?.name] || (selected && typeof recipes !== "undefined" ? recipes.filter(r=>r.products.includes(selected.id)).map(r=>r.id.slice(1)) : null);
+      if(!nums || !nums.length) return;
       var div = document.createElement('div');
       div.className = 'recipes-strip';
       var h = '<b>من وصفات بيت الهنا:</b>';
