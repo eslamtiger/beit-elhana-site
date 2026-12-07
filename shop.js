@@ -249,18 +249,25 @@ function reviewsBlock(product) {
 const shippingTimes = ["cairo", "canal", "delta", "upper", "south"].map(id => zones[id]);
 let displayedProduct;
 let returnHash = "";
-function relatedProducts(product, careContext=false) {
-  const care = product.category === "natural-oils" || (["sku-93","sku-95"].includes(product.id) && careContext);
-  if(care) return ["sku-72","sku-94","sku-93","sku-95"].filter(id=>id!==product.id).map(id=>catalog.get(id)).filter(Boolean).slice(0,4);
-  const alternatives={"olive-oil":["sku-8","sku-9","sku-23","sku-74"],pantry:["sku-5","sku-8","sku-23","sku-9"],spread:["sku-65","clover","dates","sku-77"],honey:["sku-65","peanut","sku-23","sku-80"],nuts:["sku-50","sku-52","dates","sku-65"],seeds:["sku-65","nuts","sku-52","dates"],flour:["sku-77","sku-78","peanut","sku-80"],herbs:["sku-69","sku-68","sku-75","sku-74"],sweeteners:["sku-66","peanut","dates","sku-64"],spices:["sku-5","sku-8","sku-9","sku-1"],bundles:["sku-65","clover","peanut","sku-80"]};
-  const suggested=crossSellGroups.filter(g=>g.includes(product.id)&&!g.includes("sku-72")).flat();
-  return [...new Set([...suggested,...(alternatives[product.category]??[])])].filter(id=>id!==product.id).map(id=>catalog.get(id)).filter(p=>p&&p.category!=="natural-oils").slice(0,4);
+const variantsByMaster=new Map([...variants.entries()].filter(([k,v])=>masterSkuFor(v.product,v.option)).map(([k,v])=>[masterSkuFor(v.product,v.option),{key:k,...v}]));
+function permittedCrossSell(master,context=""){
+ if(crossSellContexts[master]){const condition=context==="food"?"verified_food_grade":context==="care"?"verified_external_use":"";return condition&&crossSellVerifiedConditions[condition]===true?(crossSellContexts[master][context]??[]):[];}
+ if(crossSellConditions[master]&&crossSellVerifiedConditions[crossSellConditions[master]]!==true)return [];
+ return (crossSellMaster[master]??[]).filter(t=>!(crossSellBlockedTargets[master]??[]).includes(t)||crossSellVerifiedConditions.verified_food_grade===true);
 }
-function renderCrossSell(product) {
-  const related=relatedProducts(product,activeCategory==="natural-oils");
-  if(!related.length)return "";
-  return `<section class="pp-related"><h3>كمّل اختياراتك</h3><div class="pp-related-grid">${related.map(p=>{const o=p.options[0];return `<a data-product="${p.id}" href="${productHash(p.id)}">${photo(o[4]??p.image)}<b>${p.name}</b>${englishName(p)}<strong>${p.options.length>1?"من ":""}${money(Math.min(...p.options.map(v=>v[1])))}</strong></a>`;}).join("")}</div></section>`;
+function relatedVariants(key,context=""){const v=variants.get(key);if(!v)return [];return permittedCrossSell(masterSkuFor(v.product,v.option),context).map(code=>variantsByMaster.get(code)).filter(x=>x&&x.key!==key&&x.product.id!==v.product.id&&!cart[x.key]&&x.product.is_active!==false&&x.product.available!==false&&x.product.inStock!==false&&x.option.available!==false&&x.option.inStock!==false&&x.product.stock_quantity!==0).slice(0,3);}
+let activeCrossSellKey=null,activeCrossSellContext="";
+function renderCrossSell(key,context=""){
+ const v=variants.get(key),related=relatedVariants(key,context);if(!v||!related.length)return "";
+ const p=v.product;
+ const caption=p.id==="sku-5"||p.id==="olive"?"اختيارات تكمل تتبيلاتك وسلطاتك وسفرتك.":["honey","spread","flour","seeds"].includes(p.category)?"اختيارات تكمل وصفاتك وفطارك.":p.category==="nuts"?"كمّل سناكس وضيافة أهل البيت.":"منتجات مختارة لتكمل استخداماتك اليومية.";
+ trackShop("cross_sell_impression",{source_sku:masterSkuFor(p,v.option),items:related.map(r=>itemEvent(r.key))});
+ return `<section class="pp-related v24-cross-sell"><div class="v24-cross-head"><div><h3>كمّل اختياراتك</h3><small lang="en">Perfect Together</small></div><span>اختيارات بيت الهنا</span></div><p>${caption}</p><div class="v24-related-grid">${related.map(r=>`<article class="v24-related-card"><a data-product="${r.product.id}" href="${optionHash(r.product,r.option)}">${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b>${englishName(r.product)}</a><small>${r.option[0]}</small><strong>${money(r.option[1])}</strong><label class="v24-check"><input type="checkbox" data-cross-pick="${r.key}"> اختار المنتج</label><button type="button" class="secondary v24-cross-add" data-cross-single="${r.key}">+ أضف للسلة</button></article>`).join("")}</div><div class="v24-cross-total"><span>إجمالي الإضافات المختارة</span><strong data-cross-total>${money(0)}</strong></div><button type="button" class="primary v24-cross-group" data-cross-group disabled>أضف الأساسي والإضافات المختارة</button><small class="v24-cross-note">اختيارات مقترحة حسب الاستخدام، دون خصم تلقائي أو إضافة غير مطلوبة.</small></section>`;
 }
+function updateCrossSellTotal(host){if(!host)return;const keys=[...host.querySelectorAll("[data-cross-pick]:checked")].map(x=>x.dataset.crossPick),total=host.querySelector("[data-cross-total]"),btn=host.querySelector("[data-cross-group]");if(total)total.textContent=money(keys.reduce((n,k)=>n+(variants.get(k)?.option[1]??0),0));if(btn){btn.disabled=!keys.length;btn.textContent=cart[activeCrossSellKey]?"أضف الإضافات المختارة":"أضف الأساسي والإضافات المختارة";}}
+function refreshCrossSell(){const host=get("v24-cross-host");if(!host||!activeCrossSellKey)return;const checked=new Set([...host.querySelectorAll("[data-cross-pick]:checked")].map(x=>x.dataset.crossPick));host.innerHTML=renderCrossSell(activeCrossSellKey,activeCrossSellContext);for(const input of host.querySelectorAll("[data-cross-pick]"))input.checked=checked.has(input.dataset.crossPick);updateCrossSellTotal(host);}
+document.addEventListener("change",e=>{if(e.target.matches("[data-cross-pick]"))updateCrossSellTotal(get("v24-cross-host"));});
+document.addEventListener("click",e=>{const single=e.target.closest("[data-cross-single]"),group=e.target.closest("[data-cross-group]");if(!single&&!group)return;const allowed=new Set(relatedVariants(activeCrossSellKey,activeCrossSellContext).map(r=>r.key));const picks=single?[single.dataset.crossSingle]:[...get("v24-cross-host").querySelectorAll("[data-cross-pick]:checked")].map(x=>x.dataset.crossPick);if(!picks.length||picks.some(k=>!allowed.has(k)))return;const source=variants.get(activeCrossSellKey),keys=group&&!cart[activeCrossSellKey]?[activeCrossSellKey,...picks]:picks;if(addCartSelection(keys)){trackShop("cross_sell_add",{source_sku:masterSkuFor(source.product,source.option),items:picks.map(itemEvent)});toast("تمت إضافة اختياراتك للسلة");}});
 function showProduct(product, selectedOption) {
   displayedProduct = product.id;
   trackShop("view_item",{items:[itemEvent(skuFor(product,selectedOption??product.options[0]))]});
@@ -285,6 +292,7 @@ function showProduct(product, selectedOption) {
     </ul>
     </div>
     <div class="pp-lower">
+    <div id="v24-cross-host"></div>
     <section class="pp-specs"><h3>المواصفات</h3>
     <dl class="product-facts">
       <div><dt>العبوة</dt><dd id="spec-size"></dd></div><div id="spec-code-row"><dt>كود المنتج</dt><dd id="spec-code" dir="ltr"></dd></div>
@@ -300,7 +308,7 @@ function showProduct(product, selectedOption) {
       ${product.content.note ? `<details class="product-use-details"><summary>تفاصيل الاستخدام</summary><p>${product.content.note}</p></details>` : ""}
       ${product.content.sources.length ? `<details class="content-sources"><summary>اعرف أكثر عن المكوّن</summary><p>معلومات عامة عن المكوّن؛ مواصفات العبوة هي المرجع لتركيبة المنتج وطريقة استخدامه.</p><ul>${product.content.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${label} ↗</a></li>`).join("")}</ul></details>` : ""}
     </div>` : ""}
-    ${renderCrossSell(product)}<span id="pp-reviews-anchor"></span>${reviewsBlock(product)}<section class="pp-related"><h3>شارك تجربتك</h3><p>نرحب برأيك الحقيقي بعد تجربة المنتج.</p><a class="secondary" href="${whatsappLink("أود مشاركة تجربتي مع "+product.name)}" target="_blank" rel="noopener">أرسل رأيك على واتساب</a></section>
+    <span id="pp-reviews-anchor"></span>${reviewsBlock(product)}<section class="pp-related"><h3>شارك تجربتك</h3><p>نرحب برأيك الحقيقي بعد تجربة المنتج.</p><a class="secondary" href="${whatsappLink("أود مشاركة تجربتي مع "+product.name)}" target="_blank" rel="noopener">أرسل رأيك على واتساب</a></section>
     </div></div>`;
   const sizeButtons = [...get("product-details").querySelectorAll(".pp-size")];
   let selectedSku = selectedOption ? skuFor(product, selectedOption) : skuFor(product, product.options[0]);
@@ -339,6 +347,7 @@ function showProduct(product, selectedOption) {
     get("spec-size").textContent = label;
     get("spec-code").textContent = masterSkuFor(product, option);
     get("spec-code-row").hidden = !masterSkuFor(product, option);
+    activeCrossSellKey=selectedSku;activeCrossSellContext=activeCategory==="natural-oils"?"care":activeCategory==="pantry"?"food":"";refreshCrossSell();
   };
   sizeButtons.forEach(button => button.addEventListener("click", () => {
     selectedSku = button.dataset.sku;
@@ -378,7 +387,7 @@ function changeQuantity(key, change) {
 
 function saveCart() {
   try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch {}
-  renderCart(); refreshCardQuantities();
+  renderCart(); refreshCardQuantities(); if(get("product-dialog").open)refreshCrossSell();
 }
 
 function addCartSelection(keys) {
@@ -407,9 +416,8 @@ function renderCart() {
   get("cart-lines").innerHTML = lines.map(line => `
     <div class="cart-line v23-cart-line">${photo(line.image,"v23-cart-thumb")}<div><strong>${line.name}</strong><small>${line.label} · ${money(line.price * line.quantity)}</small></div>
     <div class="quantity"><button type="button" data-quantity="${line.key}" data-change="-1" aria-label="تقليل كمية ${line.name}">−</button><span>${number.format(line.quantity)}</span><button type="button" data-quantity="${line.key}" data-change="1" aria-label="زيادة كمية ${line.name}">+</button></div></div>`).join("") || "<p>السلة فاضية.</p>";
-  const present = new Set(lines.map(l=>variants.get(l.key)?.product.id));
-  const extra = [...new Set(lines.flatMap(l=>relatedProducts(variants.get(l.key).product).map(p=>p.id)))].filter(id=>!present.has(id)).slice(0,3).map(id=>catalog.get(id));
-  get("cart-related").innerHTML=extra.length?`<h3>ممكن تحتاج كمان</h3><div class="v23-cart-related">${extra.map(p=>{const o=p.options[0];return `<div>${photo(o[4]??p.image)}<b>${p.name}</b><small>${o[0]} · ${money(o[1])}</small><button type="button" class="secondary" data-add-card="${skuFor(p,o)}">+ أضف</button></div>`;}).join("")}</div>`:"";
+  const suggested=new Map();for(const line of lines)for(const r of relatedVariants(line.key))if(!suggested.has(r.key))suggested.set(r.key,r);const extra=[...suggested.values()].slice(0,3);
+ get("cart-related").innerHTML=extra.length?`<h3>ممكن تحتاج كمان</h3><div class="v23-cart-related">${extra.map(r=>`<div>${photo(r.option[4]??r.product.image)}<b>${r.product.name}</b><small>${r.option[0]} · ${money(r.option[1])}</small><button type="button" class="secondary" data-add-card="${r.key}" data-cross-cart="true">+ أضف</button></div>`).join("")}</div>`:"";
   get("checkout-details").hidden=!lines.length;
   get("shipping-info").textContent = zone && lines.length
     ? (needsConfirmation ? "هنأكد سعر الشحن على واتساب بعد مراجعة الوزن بالتغليف." : "مدة التوصيل: " + zone[2] + " · التقدير بيتأكد بعد وزن الشحنة بالتغليف.")
@@ -472,6 +480,8 @@ get("category-grid").innerHTML = categories.map(([id, label, image, en]) => {
   const images = [...new Set((categoryArtwork[id] ?? []).map(key => catalog.get(key)).filter(Boolean).map(p => p.image ?? p.options.find(o=>o[4])?.[4]).filter(Boolean))].slice(0,4);
   return `<button type="button" class="category master-category" data-category="${id}"><div class="cat-circle cat-composition cat-${images.length}">${images.length ? images.map(im => photo(im)).join("") : photo(image)}</div><span>${label}</span><small lang="en" dir="ltr">${en}</small></button>`;
 }).join("");
+get("v24-menu-categories").innerHTML=categories.map(([id,label,image,en])=>{const group=(websiteCategoryOrder[id]??[]).map(k=>catalog.get(k)).filter(Boolean);return `<details class="v24-menu-group"><summary><span>${label}<small lang="en">${en}</small></span><span aria-hidden="true">⌄</span></summary><button type="button" class="v24-menu-all" data-category="${id}">عرض القسم بالكامل</button><div class="v24-menu-products">${group.map(p=>`<details class="v24-menu-product"><summary>${p.name}<span>${number.format(p.options.length)}</span></summary>${p.options.map(o=>`<a data-product="${p.id}" data-menu-category="${id}" href="${optionHash(p,o)}"><span>${o[0]}</span><b>${money(o[1])}</b></a>`).join("")}</details>`).join("")}</div></details>`;}).join("");
+get("side-menu").addEventListener("click",event=>{const link=event.target.closest("[data-menu-category]"),btn=event.target.closest("[data-category]");if(link)activeCategory=link.dataset.menuCategory;if(link||btn){document.body.classList.remove("menu-open");get("menu-btn").setAttribute("aria-expanded","false");}});
 get("filters").innerHTML = [["all","الكل"], ...categories].map(([id,label]) =>
   `<button type="button" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("");
 get("catalog-category").replaceChildren(...[["all", "كل الأقسام"], ...categories].map(([id, label]) => new Option(label, id)));
@@ -574,6 +584,7 @@ document.addEventListener("click", event => {
   const key = button.dataset.addCard;
   const variant = variants.get(key);
   if (!variant || !addCartSelection([key])) return;
+  if(button.dataset.crossCart)trackShop("cross_sell_cart_add",{items:[itemEvent(key)]});
   toast("أُضيف إلى السلة: " + variant.product.name);
 });
 
@@ -937,3 +948,5 @@ get("bn-cart").addEventListener("click", openCart);
   render();
   syncFromUrl();
 })();
+
+(function(){const rail=get("category-grid"),prev=get("category-prev"),next=get("category-next"),pause=get("category-pause"),top=get("v24-back-top"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)");let paused=reduce.matches,hover=false,focus=false,visible=true,manualUntil=0;function updatePause(){pause.textContent=paused?"▶":"Ⅱ";pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"تشغيل حركة الأقسام":"إيقاف حركة الأقسام");}function move(dir,manual=false){if(manual)manualUntil=Date.now()+8000;const max=Math.max(0,rail.scrollWidth-rail.clientWidth);if(max<2)return;const pos=Math.abs(rail.scrollLeft),step=(rail.firstElementChild?.getBoundingClientRect().width??110)+12;const target=dir>0?(pos>=max-8?0:Math.min(max,pos+step)):(pos<=8?max:Math.max(0,pos-step));rail.scrollTo({left:-target,behavior:reduce.matches?"auto":"smooth"});}prev.addEventListener("click",()=>move(-1,true));next.addEventListener("click",()=>move(1,true));pause.addEventListener("click",()=>{paused=!paused;updatePause();});rail.addEventListener("pointerenter",()=>hover=true);rail.addEventListener("pointerleave",()=>hover=false);rail.addEventListener("focusin",()=>focus=true);rail.addEventListener("focusout",e=>{focus=rail.contains(e.relatedTarget);});rail.addEventListener("touchstart",()=>manualUntil=Date.now()+10000,{passive:true});if("IntersectionObserver" in window)new IntersectionObserver(e=>visible=e[0].isIntersecting,{threshold:.2}).observe(rail);setInterval(()=>{if(!paused&&!hover&&!focus&&visible&&!document.hidden&&Date.now()>manualUntil&&!document.querySelector("dialog[open]")&&!document.body.classList.contains("menu-open"))move(1);},3400);reduce.addEventListener?.("change",e=>{if(e.matches){paused=true;updatePause();}});updatePause();function updateTop(){top.hidden=window.scrollY<280;}window.addEventListener("scroll",updateTop,{passive:true});updateTop();top.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduce.matches?"auto":"smooth"}));})();

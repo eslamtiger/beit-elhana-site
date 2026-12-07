@@ -21,12 +21,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://beit-elhana-preview.vercel.app/assets/og-image.jpg">
 <title>بيت الهنا | المتجر</title>
-<link rel="stylesheet" href="style.css?v=v23-20261206">
+<link rel="stylesheet" href="style.css?v=v24-20261207">
 <script src="catalog.js?v=v23-20261206" defer></script>
 <script src="product-images.js?v=white-catalog-21" defer></script>
 <script src="product-content.js?v=v23-20261206" defer></script>
 <script src="recipes.js?v=recipes-1" defer></script>
-<script src="shop.js?v=v23-20261206" defer></script>
+<script src="cross-sell-master.js?v=v24-20261207" defer></script>
+<script src="shop.js?v=v24-20261207" defer></script>
 <script src="budget.js?v=v23-20261206" defer></script>
 </head>
 <body data-view="home">
@@ -46,6 +47,7 @@
     <button type="button" id="menu-close" class="menu-close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav>
+    <a href="#shop" data-shop-all>كل المنتجات</a><div id="v24-menu-categories"></div><a href="#budget">تسوق حسب ميزانيتك</a><a href="#help">خدمة العملاء</a>
     <a href="#recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M10 3v7M8 10v11M8 3v18" stroke-linecap="round"/><path d="M16 3c-1.800 1.800-2.500 4-2.500 6 0 1.800 1 3 2.500 3v9"/></svg><span>وصفات الهنا</span></a>
     <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span>من نحن</span></a>
   </nav>
@@ -53,6 +55,7 @@
 <div class="v23-announcement">شحن لجميع المحافظات <span aria-hidden="true">•</span> الدفع عند الاستلام <span aria-hidden="true">•</span> اطلب من غير حساب</div>
 <div class="searchbar wrap" role="search"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" id="search" placeholder="ابحث عن منتج: عسل، زيت، مكسرات" aria-label="البحث عن منتج" autocomplete="off"></label><div id="search-sugg" role="listbox" aria-label="اقتراحات البحث" hidden></div></div>
 <main class="wrap">
+<section id="categories" class="v24-carousel" aria-labelledby="category-title"><div class="v24-rail-head"><h2 id="category-title">تسوّق حسب القسم</h2><div class="v24-rail-controls"><button type="button" id="category-prev" aria-label="الأقسام السابقة">›</button><button type="button" id="category-pause" aria-label="إيقاف حركة الأقسام" aria-pressed="false">Ⅱ</button><button type="button" id="category-next" aria-label="الأقسام التالية">‹</button></div></div><div class="category-grid v24-category-rail" id="category-grid" role="group" aria-label="أقسام المنتجات المتحركة"></div><a class="v24-all-categories" href="/collections/index.html">عرض كل الأقسام</a></section>
   <section class="hero-clean v23-hero" id="hero" aria-labelledby="hero-slogan">
     <div class="v23-hero-copy"><p class="v23-eyebrow">بيت الهنا · من خيرات الأرض الطيبة</p>
       <h1 class="hero-slogan" id="hero-slogan">اختيارات تطمئن لها..<br> وطعم يحبه أهل البيت</h1>
@@ -65,10 +68,6 @@
   <section id="featured" aria-labelledby="featured-title">
     <div class="section-head"><h2 id="featured-title">اختيارات من بيت الهنا</h2></div>
     <div class="featured-grid" id="featured-products"></div>
-  </section>
-  <section id="categories" aria-labelledby="category-title">
-    <div class="section-head"><h2 id="category-title">تسوّق حسب القسم</h2></div>
-    <div class="category-grid" id="category-grid"></div>
   </section>
   <section id="honey-offers" aria-labelledby="honey-offers-title">
     <div class="section-head"><h2 id="honey-offers-title">عروض العسل</h2></div>
@@ -358,7 +357,7 @@
  var sx=0,sy=0,st=0,tracking=false;
  document.addEventListener('touchstart',function(e){
    if(e.touches.length!==1||document.querySelector('dialog[open]'))return;
-   if(e.target.closest('input,select,textarea,button,dialog,iframe,.product-gallery,.locations-map-wrap'))return;
+   if(e.target.closest('input,select,textarea,button,dialog,iframe,.product-gallery,.locations-map-wrap,.v24-category-rail,.side-menu'))return;
    tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
  },{passive:true});
  document.addEventListener('touchend',function(e){
@@ -490,6 +489,7 @@
   update();
 })();
 </script>
+<button id="v24-back-top" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </body>
 </html>
 
